@@ -169,4 +169,12 @@ await check('round 3: the RIR column title spans the button column so it wraps a
   assert.match(html, /\.set-row \.cu-head-rir \{ grid-column: span 2; \}/);
 });
 
+await check('approved B7: weight boxes start with the language number format and are read back the same way', () => {
+  const html = read('client.html');
+  assert.match(html, /value="\$\{escapeHtml\(weightInputText\(saved\?\.weight \?\? \(defaultWeight \|\| ''\)\)\)\}"/);
+  assert.match(html, /function weightInputText\(value\) \{[\s\S]*?fmtNumber\(Number\(text\.replace\(',', '\.'\)\), \{ maxFrac: 4 \}\);/);
+  assert.match(html, /const actual = Number\(normalizeSetNumber\(row\.querySelector\('\.set-weight'\)\?\.value\)\);/);
+  assert.match(html, /weight: normalizeSetNumber\(row\.querySelector\('\.set-weight'\)\.value\),/, 'saving reads "37,5" as 37.5');
+});
+
 console.log(`STUDENT_COPY_OK ${passed} passed`);

@@ -831,6 +831,17 @@ function clearLocalDraft(day, { sessionId = currentSessionId } = {}) {
   } catch (error) { /* local cleanup is best-effort; Firestore is authoritative */ }
 }
 
+/**
+ * The text a weight box starts with: a number in the app's language ("37,5" in Vietnamese,
+ * "37.5" in English, never a thousands separator), anything else as it was typed.
+ * normalizeSetNumber reads both forms back, so saving is unchanged.
+ */
+function weightInputText(value) {
+  const text = String(value ?? '').trim();
+  if (!/^\d+(?:[.,]\d+)?$/.test(text)) return String(value ?? '');
+  return fmtNumber(Number(text.replace(',', '.')), { maxFrac: 4 });
+}
+
 function collectDraft() {
   const exercises = [];
   document.querySelectorAll('.exercise-block').forEach((block) => {
@@ -2334,7 +2345,7 @@ function renderExerciseBlock(assignment, { source = 'assigned', extraWasStored =
   async function confirmLoadJump(row, setNumber) {
     if (source !== 'assigned' || block.dataset.substitutedExerciseId) return true;
     const planned = Number(row.dataset.plannedWeight);
-    const actual = Number(String(row.querySelector('.set-weight')?.value || '').replace(',', '.'));
+    const actual = Number(normalizeSetNumber(row.querySelector('.set-weight')?.value));
     const newbie = isNewbieFor({ sessions: sessionHistory, exerciseId: assignment.exerciseId, settings: loadJumpSettings, historyCapped: sessionHistory.length >= HISTORY_CAP });
     const verdict = classifyLoadJump({ planned, actual, newbie, settings: loadJumpSettings });
     if (verdict.kind === 'ok') return true;
@@ -2399,7 +2410,7 @@ function renderExerciseBlock(assignment, { source = 'assigned', extraWasStored =
         <span class="set-weight-cell">
           ${repsSetsOnly
             ? `<input type="hidden" class="set-weight" value="0"><span class="bodyweight-load-label">${t('workout.bodyweight')}</span>`
-            : `<input type="text" inputmode="decimal" autocomplete="off" class="set-weight" aria-label="${escapeHtml(t('a11y.setWeight', { i }))}" value="${escapeHtml(saved?.weight ?? (defaultWeight || ''))}" placeholder="${defaultWeight ? '' : 'kg'}">`}
+            : `<input type="text" inputmode="decimal" autocomplete="off" class="set-weight" aria-label="${escapeHtml(t('a11y.setWeight', { i }))}" value="${escapeHtml(weightInputText(saved?.weight ?? (defaultWeight || '')))}" placeholder="${defaultWeight ? '' : 'kg'}">`}
           <small class="previous-set-weight${repeatNone ? ' cu-prev-repeat' : ''}">${escapeHtml(previousWeightText)}</small>
         </span>
         <input type="text" inputmode="numeric" autocomplete="off" class="set-reps" aria-label="${escapeHtml(t('a11y.setReps', { i }))}" value="${escapeHtml(saved?.reps ?? defaultReps)}">

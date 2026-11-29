@@ -12,7 +12,7 @@ const client = read('client.html');
 
 check('set boxes and the Done button have names for screen readers, values intact', () => {
   for (const [cls, key] of [['set-weight', 'a11y.setWeight'], ['set-reps', 'a11y.setReps'], ['set-rir', 'a11y.setRir']]) {
-    assert.match(client, new RegExp(`class="${cls}" aria-label="\\$\\{escapeHtml\\(t\\('${key.replace('.', '\\.')}', \\{ i \\}\\)\\)\\}" value="\\$\\{escapeHtml\\(saved\\?\\.`), cls);
+    assert.match(client, new RegExp(`class="${cls}" aria-label="\\$\\{escapeHtml\\(t\\('${key.replace('.', '\\.')}', \\{ i \\}\\)\\)\\}" value="\\$\\{escapeHtml\\((?:weightInputText\\()?saved\\?\\.`), cls);
   }
   assert.ok(!/value=""\$\{/.test(client), 'no doubled quote before a value');
   assert.match(client, /class="set-done-btn" data-set-number="\$\{i\}" aria-label="\$\{escapeHtml\(t\('a11y\.setDone', \{ i \}\)\)\}"/);
