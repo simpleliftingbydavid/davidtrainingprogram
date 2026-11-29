@@ -182,7 +182,7 @@ export function validateSessionExerciseInputs(exercises = []) {
 
     if (exercise.skipped === true) return;
     const singleWeightText = normalizeSetNumber(exercise.stage5Raw?.singleAt8?.weight);
-    const singleRpeText = String(exercise.stage5Raw?.singleAt8?.rpe ?? '').trim();
+    const singleRpeText = normalizeSetNumber(exercise.stage5Raw?.singleAt8?.rpe);
     if (singleWeightText || singleRpeText) {
       const singleWeight = Number(singleWeightText);
       const singleRpe = Number(singleRpeText);

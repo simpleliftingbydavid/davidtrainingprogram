@@ -2031,7 +2031,7 @@ function renderExerciseBlock(assignment, { source = 'assigned', extraWasStored =
           <p class="small-note">${t('workout.s5.singleNote')}</p>
           <div class="form-row" style="margin-top:7px;">
             <div class="field"><label>${t('workout.s5.weightDone')}</label><input type="text" inputmode="decimal" autocomplete="off" data-stage5-single-weight value="${escapeHtml(weightInputText(stage5DraftState.singleAt8?.weight ?? ''))}" placeholder="${t('workout.s5.leaveEmpty')}"></div>
-            <div class="field"><label>${t('workout.s5.rpe')}</label><input type="number" min="1" max="10" step="0.5" data-stage5-single-rpe value="${escapeHtml(stage5DraftState.singleAt8?.rpe ?? '')}" placeholder="8"></div>
+            <div class="field"><label>${t('workout.s5.rpe')}</label><input type="text" inputmode="decimal" autocomplete="off" data-stage5-single-rpe value="${escapeHtml(weightInputText(stage5DraftState.singleAt8?.rpe ?? ''))}" placeholder="8"></div>
           </div>
         </div>` : ''}
         ${repOutEnabled ? `<div style="margin-top:10px;">
@@ -2055,7 +2055,7 @@ function renderExerciseBlock(assignment, { source = 'assigned', extraWasStored =
   block._setStage5Draft = (values = {}) => renderStage5Guidance(values);
   block._getStage5Metadata = () => {
     const values = stage5DraftValues();
-    const singleAt8 = { ...values.singleAt8, weight: normalizeSetNumber(values.singleAt8.weight) };
+    const singleAt8 = { ...values.singleAt8, weight: normalizeSetNumber(values.singleAt8.weight), rpe: normalizeSetNumber(values.singleAt8.rpe) };
     return stage5SessionMetadata({ schemeParams: activeContext.schemeParams, singleAt8, repOut: values.repOut });
   };
 
