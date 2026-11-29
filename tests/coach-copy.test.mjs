@@ -170,4 +170,18 @@ check('round 3 (A): an English piece that is glued onto a sentence keeps its lea
   assert.deepEqual(missing, []);
 });
 
+check('CB6: coach-only labels inside white cards on Nutrition and Habits are sentence case, no orange dash', () => {
+  const nutrition = read('nutrition.html');
+  for (const id of ['daily-log', 'coach-history', 'coach-foodlog']) {
+    assert.match(nutrition, new RegExp(`body\\[data-shell-role="coach"\\] #${id} > \\.eyebrow[,\\s{]`), id);
+    assert.match(nutrition, new RegExp(`body\\[data-shell-role="coach"\\] #${id} > \\.eyebrow::before`), `${id}::before`);
+  }
+  assert.match(nutrition, /#coach-foodlog > \.eyebrow \{[^}]*text-transform: none;/);
+  const habits = read('habits.html');
+  assert.match(habits, /\.habit-identity small \{[^}]*text-transform:none;[^}]*color:var\(--dc-navy\)/);
+  assert.doesNotMatch(habits, /\.habit-identity small \{[^}]*text-transform:uppercase/);
+  // The identity card stays hidden on the student's own Habits page, so CB6 never reaches the student.
+  assert.match(read('client-habits.css'), /body\.cu-habits #today-view > \.habit-identity,/);
+});
+
 console.log(`COACH_COPY_OK ${passed} passed`);

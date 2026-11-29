@@ -59,7 +59,9 @@
   .habit-week { margin-top:10px; font-size:var(--dc-fs-sm); color:var(--text-700); }
 
   .habit-identity { border-left:4px solid var(--accent); background:var(--core-bg); color:var(--core-text); padding:14px 16px; border-radius:8px; margin-bottom:18px; font-size:var(--dc-fs-md); }
-  .habit-identity small { display:block; font-weight:700; text-transform:uppercase; letter-spacing:.05em; font-size:var(--dc-fs-xs); margin-bottom:4px; }
+  /* CB6 (David duyệt 2026-11-29), cùng B2/CB3: nhãn trong thẻ là tiêu đề navy đậm viết thường.
+     Thẻ này chỉ hiện khi coach xem (client-habits.css ẩn nó ở phía học viên). */
+  .habit-identity small { display:block; font-weight:800; text-transform:none; letter-spacing:0; font-size:var(--dc-fs-sm); color:var(--dc-navy); margin-bottom:4px; }
 
   .day-toggle { display:inline-grid; grid-template-columns:1fr 1fr; gap:4px; padding:4px; border:1px solid var(--border); border-radius:11px; background:var(--surface-alt); margin-bottom:16px; }
   .day-toggle button { min-height:40px; padding:0 16px; border:0; border-radius:8px; background:transparent; color:var(--text-700); font:700 var(--dc-fs-sm) var(--font); cursor:pointer; }
