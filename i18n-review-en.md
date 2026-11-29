@@ -1920,8 +1920,8 @@ Tổng: 3149 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `coach.da_luu_quyet_dinh_xu_ly` | Đã lưu quyết định xử lý cảnh báo. | Alert decision saved. |
 | `coach.chua_the_xu_ly_canh_bao` | Chưa thể xử lý cảnh báo: {p0} | Couldn't handle the alert: {p0} |
 | `coach.p_class_small_note_chua_co` | <p class="small-note">Chưa có thay đổi được ghi nhận.</p> | <p class="small-note">No changes recorded yet.</p> |
-| `coach.david_dieu_chinh` |  · David điều chỉnh | · Adjusted by David |
-| `coach.an_toan` |  · An toàn | · Safety |
+| `coach.david_dieu_chinh` |  · David điều chỉnh |  · Adjusted by David |
+| `coach.an_toan` |  · An toàn |  · Safety |
 | `coach.bai_tap_ban_co_the_chinh` | {p0} bài tập · Bạn có thể chỉnh sửa trước khi kích hoạt. | {p0} exercises · You can edit them before activating. |
 | `coach.chu_ky_dang_hoat_dong` | Chu kỳ đang hoạt động | Active cycle |
 | `coach.khong_co_phase_active` | (không có Phase active) | (no active phase) |
@@ -2009,7 +2009,7 @@ Tổng: 3149 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `coach.tu_lan_dau` | · {p0}{p1}% từ lần đầu | · {p0}{p1}% since the first time |
 | `coach.tong_rep_gan_nhat` | Tổng rep gần nhất | Latest total reps |
 | `coach.e1rm_gan_nhat` | e1RM gần nhất | Latest e1RM |
-| `coach.theo_doi_bang_rep` |  Theo dõi bằng rep. | Tracked by reps. |
+| `coach.theo_doi_bang_rep` |  Theo dõi bằng rep. |  Tracked by reps. |
 | `coach.p_class_small_note_khong_co_2` | <p class="small-note">Không có bài nào ở trạng thái này.</p> | <p class="small-note">No exercises with this status.</p> |
 | `coach.can_david_xem` | Cần David xem | Needs David's review |
 | `coach.on_dinh` | Ổn định | Stable |
@@ -2205,7 +2205,7 @@ Tổng: 3149 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `coach.tang_ta_khi_het_chu_ky` | Tăng tạ khi hết chu kỳ (%) | Weight increase at the end of the cycle (%) |
 | `coach.label_muc_tai_label_input_type` | <label>Mức tải</label><input type="hidden" id="p-workingWeight" value="0"><p class="small-note">Trọng lượng cơ thể · không tự tăng tạ</p> | <label>Load</label><input type="hidden" id="p-workingWeight" value="0"><p class="small-note">Bodyweight · never adds load by itself</p> |
 | `coach.vd_10_bat_dau_bao_thu` | VD: 10 — bắt đầu bảo thủ | E.g. 10 — start conservative |
-| `coach.va_ta_hien_tai` |  (và Tạ hiện tại) | (and Current load) |
+| `coach.va_ta_hien_tai` |  (và Tạ hiện tại) |  (and Current load) |
 | `coach.set_rep_bat_dau` | Set/Rep bắt đầu | Starting sets/reps |
 | `coach.va` | và | and |
 | `coach.ket_thuc` | kết thúc | ending |
@@ -2227,7 +2227,7 @@ Tổng: 3149 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `coach.dung` | Dùng “{p0}” | Use “{p0}” |
 | `coach.buoi_khop` | Buổi khớp | Matching sessions |
 | `coach.buoi_trong_giao_an_nay` | Buổi trong giáo án này | Sessions in this program |
-| `coach.tam_nghi` |  · tạm nghỉ | · paused |
+| `coach.tam_nghi` |  · tạm nghỉ |  · paused |
 | `coach.bai_2` | {p0} bài{p1} | {p0} exercises{p1} |
 | `coach.goi_y_buoi_moi` | Gợi ý buổi mới | New session ideas |
 | `coach.tu_chu_ky_truoc` | Từ chu kỳ trước | From the last cycle |
@@ -2271,10 +2271,10 @@ Tổng: 3149 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `coach.bo_qua_trong_rieng_buoi_nay` | Bỏ qua trong riêng buổi này | Skipped in this session only |
 | `coach.nghi_giay` | · Nghỉ {p0} giây | · Rest {p0} s |
 | `coach.ly_do_3` | · Lý do: {p0}{p1} | · Reason: {p0}{p1} |
-| `coach.bai_goc_khong_tinh_vao_tien` |  (bài gốc — không tính vào tiến độ buổi này) | (original exercise — not counted in this session's progress) |
-| `coach.khong_cap_nhat_tien_trinh` |  · Không cập nhật tiến trình | · Progress not updated |
+| `coach.bai_goc_khong_tinh_vao_tien` |  (bài gốc — không tính vào tiến độ buổi này) |  (original exercise — not counted in this session's progress) |
+| `coach.khong_cap_nhat_tien_trinh` |  · Không cập nhật tiến trình |  · Progress not updated |
 | `coach.hoc_vien_dieu_chinh_con_set` | · Học viên điều chỉnh còn {p0} set trong buổi | · The client reduced it to {p0} sets in the session |
-| `coach.ta_khac_ke_hoach_kiem_tra` |  ⚠ tạ khác kế hoạch — kiểm tra lại với học viên | ⚠ load differs from the plan — check with the client |
+| `coach.ta_khac_ke_hoach_kiem_tra` |  ⚠ tạ khác kế hoạch — kiểm tra lại với học viên |  ⚠ load differs from the plan — check with the client |
 | `coach.ke_hoach_2` | Kế hoạch: {p0}{p1}{p2}{p3}{p4}{p5} | Plan: {p0}{p1}{p2}{p3}{p4}{p5} |
 | `coach.thuc_te` | Thực tế: {p0}{p1} | Actual: {p0}{p1} |
 | `coach.xem_them_20_buoi` | Xem thêm 20 buổi | Show 20 more sessions |
@@ -3024,8 +3024,8 @@ Tổng: 3149 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `nb.muc_giu_can_kcal` | mức giữ cân {p0} kcal +{p1}% ({p2}). | maintenance {p0} kcal +{p1}% ({p2}). |
 | `nb.muc_giu_can_kcal_kcal_tham` | mức giữ cân {p0} kcal − {p1} kcal (thâm hụt {p2}%, tối đa 20%). | maintenance {p0} kcal − {p1} kcal ({p2}% deficit, max 20%). |
 | `nb.muc_giu_can_kcal_2` | mức giữ cân {p0} kcal. | maintenance {p0} kcal. |
-| `nb.tap_nang_kiem_soat_tot_khong` |  (tập nặng + kiểm soát tốt, không thừa mỡ: trần 5) | (heavy training + good control, no excess fat: cap 5) |
-| `nb.tran_4_tran_5_khi_tap` |  (trần 4; trần 5 khi tập nặng + kiểm soát tốt và không thừa mỡ) | (cap 4; cap 5 with heavy training + good control and no excess fat) |
+| `nb.tap_nang_kiem_soat_tot_khong` |  (tập nặng + kiểm soát tốt, không thừa mỡ: trần 5) |  (heavy training + good control, no excess fat: cap 5) |
+| `nb.tran_4_tran_5_khi_tap` |  (trần 4; trần 5 khi tập nặng + kiểm soát tốt và không thừa mỡ) |  (cap 4; cap 5 with heavy training + good control and no excess fat) |
 | `nb.khoang_carb` | Khoảng carb: | Carb range: |
 | `nb.carb_cham_tran` | Carb chạm trần: | Carbs hit the cap: |
 | `nb.phan_du_chuyen_g_sang_protein` | phần dư chuyển {p0} g sang protein{p1} (protein tối đa {p2} g/kg). | the extra {p0} g moved to protein{p1} (protein max {p2} g/kg). |
@@ -3050,7 +3050,7 @@ Tổng: 3149 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `nb.kinh_nghiem_tap_da_doi_bam` | Kinh nghiệm tập đã đổi. Bấm “Tính mục tiêu đề xuất” để cập nhật mức dư. | Training experience changed. Tap “Calculate suggested targets” to update the surplus. |
 | `nb.div_class_notice_info_du_lieu` | <div class="notice info">Dữ liệu baseline đã đổi. Bấm “Tính mục tiêu đề xuất” để cập nhật các con số.</div> | <div class="notice info">Baseline data changed. Tap “Calculate suggested targets” to update the numbers.</div> |
 | `nb.chua_the_gui` | Chưa thể gửi: {p0} | Can't send yet: {p0} |
-| `nb.con_du_lieu_can_kiem_tra` |  Còn dữ liệu cần kiểm tra trước khi gửi. | Some data still needs checking before sending. |
+| `nb.con_du_lieu_can_kiem_tra` |  Còn dữ liệu cần kiểm tra trước khi gửi. |  Some data still needs checking before sending. |
 | `nb.da_luu_hoc_vien_chua_nhin` | Đã lưu. Học viên chưa nhìn thấy kế hoạch này. | Saved. The client can't see this plan yet. |
 | `nb.da_gui_ke_hoach_moi_cho` | Đã gửi kế hoạch mới cho học viên. | New plan sent to the client. |
 | `nb.p_class_muted_chua_co_ke` | <p class="muted">Chưa có kế hoạch nào được lưu.</p> | <p class="muted">No plans saved yet.</p> |
@@ -3176,7 +3176,7 @@ Tổng: 3149 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `cdh.p_class_small_note_chua_co` | <p class="small-note">Chưa có món nào. Thêm món đầu tiên ở trên.</p> | <p class="small-note">No dishes yet. Add the first one above.</p> |
 | `cdh.da_an_2` | Đã ẩn ({p0}) | Hidden ({p0}) |
 | `cdh.dang_hien` | ({p0}/{p1} đang hiện) | ({p0}/{p1} shown) |
-| `cdh.small_da_an_small` |  <small>· đã ẩn</small> | <small>· hidden</small> |
+| `cdh.small_da_an_small` |  <small>· đã ẩn</small> |  <small>· hidden</small> |
 | `cdh.p_class_small_note_khong_co` | <p class="small-note">Không có món nào khớp.</p> | <p class="small-note">No matching dishes.</p> |
 | `cdh.mua_san` | Mua sẵn / ăn ngoài | Bought / eaten out |
 | `cdh.mon_cua_ban` | Món của bạn | Your dishes |
@@ -3295,7 +3295,7 @@ Tổng: 3149 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `nrv.span_class_nr_tag_wait_cho` | <span class="nr-tag wait">Chờ duyệt</span> | <span class="nr-tag wait">Awaiting review</span> |
 | `nrv.chua_co_gi_hien_cho_hoc` | Chưa có gì hiện cho học viên trước khi bạn duyệt. Gửi lại cho Claude những gì muốn sửa hoặc duyệt. | Nothing shows to clients until you approve. Send Claude whatever you want changed or approved. |
 | `nrv.da_quyet` | Đã quyết | Decided |
-| `nrv.span_class_nr_tag_wait_cho_2` |  <span class="nr-tag wait">Chờ quyết</span> | <span class="nr-tag wait">Awaiting decision</span> |
+| `nrv.span_class_nr_tag_wait_cho_2` |  <span class="nr-tag wait">Chờ quyết</span> |  <span class="nr-tag wait">Awaiting decision</span> |
 | `nrv.tra_cuu_david_duyet` | Tra cứu, David duyệt | Looked up, David approves |
 | `nrv.chua_co` | Chưa có | None yet |
 | `nrv.can_ban_chot` | Cần bạn chốt: | Needs your decision: |
@@ -3323,7 +3323,7 @@ Tổng: 3149 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `nrv.rau_nam_rong_bien` | Rau, nấm, rong biển | Vegetables, mushrooms, seaweed |
 | `nrv.beo_hat_dau` | Béo: hạt, dầu | Fats: nuts, oils |
 | `nrv.gia_vi_va_do_uong` | Gia vị và đồ uống | Seasonings and drinks |
-| `nrv.span_class_nr_tag_ok_da_2` |  <span class="nr-tag ok">Đã duyệt</span> | <span class="nr-tag ok">Approved</span> |
+| `nrv.span_class_nr_tag_ok_da_2` |  <span class="nr-tag ok">Đã duyệt</span> |  <span class="nr-tag ok">Approved</span> |
 | `nrv.br_carb_carb_kha_dung_chat` | <br>Carb = carb khả dụng + chất xơ (quy đổi cho cùng kiểu bảng cũ). | <br>Carbs = available carbs + fibre (converted to match the old table). |
 | `nrv.mon_3` | {p0} · {p1} món | {p0} · {p1} foods |
 | `nrv.kiem_tra_calo_lech` | Kiểm tra calo lệch | Calorie mismatch check |
@@ -3341,7 +3341,7 @@ Tổng: 3149 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `nrv.viet_nam` | Việt Nam: {p0} | Vietnam: {p0} |
 | `nrv.khong_tach_duoc` | Không tách được | Can't be split |
 | `nrv.giu_kcal_g_dam` | {p0} Giữ {p1}–{p2} kcal, {p3} g đạm. | {p0} Keeps {p1}–{p2} kcal, {p3} g protein. |
-| `nrv.span_class_nr_tag_wait_calo` |  <span class="nr-tag wait">Calo ngoài khoảng cũ</span> | <span class="nr-tag wait">Calories outside old range</span> |
+| `nrv.span_class_nr_tag_wait_calo` |  <span class="nr-tag wait">Calo ngoài khoảng cũ</span> |  <span class="nr-tag wait">Calories outside old range</span> |
 | `nrv.claude_de_xuat` | Claude đề xuất {p0} | Claude proposes {p0} |
 | `nrv.tong_bang_cu_kcal_g_dam` | Tổng: {p0}. Bảng cũ: {p1}–{p2} kcal, {p3} g đạm.{p4} | Total: {p0}. Old table: {p1}–{p2} kcal, {p3} g protein.{p4} |
 | `nrv.x.outOfRange` | , trong đó <strong>{n}</strong> món có calo ngoài khoảng cũ (xem kỹ) | , of which <strong>{n}</strong> have calories outside the old range (check carefully) |

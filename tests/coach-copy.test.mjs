@@ -163,4 +163,11 @@ check('round 3: the student "remembered level" note for extra exercises uses the
   assert.match(read('client.html'), /t\('workout\.extra\.levelKg', \{ kg: kg\(planned\.weight \|\| 0\), per: loadPerSuffix\(ex\)/);
 });
 
+check('round 3 (A): an English piece that is glued onto a sentence keeps its leading space, like the Vietnamese one', () => {
+  const entries = (text) => new Map([...text.matchAll(/^\s*'([^']+)':\s*'((?:[^'\\]|\\.)*)'/gm)].map((m) => [m[1], m[2]]));
+  const viMap = entries(vi); const enMap = entries(en);
+  const missing = [...viMap].filter(([key, value]) => value.startsWith(' ') && enMap.has(key) && enMap.get(key) && !enMap.get(key).startsWith(' ')).map(([key]) => key);
+  assert.deepEqual(missing, []);
+});
+
 console.log(`COACH_COPY_OK ${passed} passed`);
