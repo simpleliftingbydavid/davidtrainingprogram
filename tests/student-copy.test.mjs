@@ -177,4 +177,18 @@ await check('approved B7: weight boxes start with the language number format and
   assert.match(html, /weight: normalizeSetNumber\(row\.querySelector\('\.set-weight'\)\.value\),/, 'saving reads "37,5" as 37.5');
 });
 
+await check('B7 follow-up: the single-at-8 weight box takes "37,5" and is read as 37.5', async () => {
+  const html = read('client.html');
+  assert.match(html, /<input type="text" inputmode="decimal" autocomplete="off" data-stage5-single-weight value="\$\{escapeHtml\(weightInputText\(stage5DraftState\.singleAt8\?\.weight \?\? ''\)\)\}"/);
+  assert.match(html, /const singleAt8 = \{ \.\.\.values\.singleAt8, weight: normalizeSetNumber\(values\.singleAt8\.weight\) \};/);
+  assert.match(read('session-entry-utils.js'), /const singleWeightText = normalizeSetNumber\(exercise\.stage5Raw\?\.singleAt8\?\.weight\);/);
+});
+
+await check('B7 follow-up: a single-at-8 weight typed as "37,5" passes the save check', async () => {
+  const { validateSessionExerciseInputs } = await import('../session-entry-utils.js');
+  const base = { assignmentId: 'a1', exerciseId: 'e1', exerciseNameSnapshot: { vi: 'Squat' }, sets: [{ weight: '100', reps: '5', rir: '2' }] };
+  const issuesFor = (weight) => validateSessionExerciseInputs([{ ...base, stage5Raw: { singleAt8: { weight, rpe: '8' } } }]).filter((x) => /Squat/.test(x) && /single|đơn|8/i.test(x));
+  assert.deepEqual(issuesFor('37,5'), issuesFor('37.5'));
+});
+
 console.log(`STUDENT_COPY_OK ${passed} passed`);
