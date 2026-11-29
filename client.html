@@ -2233,7 +2233,7 @@ function renderExerciseBlock(assignment, { source = 'assigned', extraWasStored =
     } else if (source === 'extra') {
       plannedLineEl.innerHTML = plannedLineFor(activeContext, planned, ex);
       if (extraWasStored) {
-        coachNoteWrap.innerHTML = `<p class="previous-performance">${t('workout.extra.remembered', { level: repsSetsOnly ? t('workout.extra.levelBw', { sets: planned.sets, reps: planned.reps }) : t('workout.extra.levelKg', { kg: planned.weight || 0, per: loadPerSuffix(ex), sets: planned.sets, reps: planned.reps }) })}</p>`;
+        coachNoteWrap.innerHTML = `<p class="previous-performance">${t('workout.extra.remembered', { level: repsSetsOnly ? t('workout.extra.levelBw', { sets: planned.sets, reps: planned.reps }) : t('workout.extra.levelKg', { kg: kg(planned.weight || 0), per: loadPerSuffix(ex), sets: planned.sets, reps: planned.reps }) })}</p>`;
       } else {
         coachNoteWrap.innerHTML = repsSetsOnly
           ? `<p class="previous-performance">${t('workout.extra.firstReps')}</p>`

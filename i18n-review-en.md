@@ -2,7 +2,7 @@
 
 File này được tạo từ `i18n-vi.js` và `i18n-en.js` bằng `node scripts/i18n-review.mjs`. Đừng sửa tay: sửa câu trong `i18n-en.js` rồi chạy lại.
 
-Tổng: 3144 câu. Cần David quyết: 2 chỗ (đánh ⚠).
+Tổng: 3149 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 
 ## ⚠ Cần David quyết
 
@@ -2520,6 +2520,11 @@ Tổng: 3144 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 |---|---|---|
 | `cx.xoa_khoi_danh_sach` | Xoá {list} khỏi danh sách?<br><br>Lịch sử buổi tập và tổng kết vẫn giữ nguyên. Bạn có thể khôi phục ở mục “Đã xoá” cuối danh sách. | Remove {list} from the list?<br><br>Session history and reviews are kept. You can restore them under “Removed” at the end of the list. |
 | `cx.kh_tt` | Kế hoạch {plan} · Thực tế {actual} | Plan {plan} · Actual {actual} |
+| `cx.set_line` | Set {n}: {kg} kg{per} × {reps} rep | Set {n}: {kg} kg{per} × {reps} reps |
+| `cx.sum_op` | TM {tm} · {pct}% · {reps} rep · khung {lo}–{hi} set | TM {tm} · {pct}% · {reps} reps · range {lo}–{hi} sets |
+| `cx.sum_lsr` | TM {tm} · {pct}% × {reps} rep × {sets} set | TM {tm} · {pct}% × {reps} reps × {sets} sets |
+| `cx.sum_rtf` | TM {tm} · {pct}% · {sets} set · rep-out {target} | TM {tm} · {pct}% · {sets} sets · rep-out {target} |
+| `cx.sum_double` | {load} × {sets} set × {reps} rep · khung {lo}–{hi}{step} | {load} × {sets} sets × {reps} reps · range {lo}–{hi}{step} |
 | `cx.dua_tro_lai_buoi` | Đưa “{name}” trở lại buổi {day}?<br><br>Bài giữ nguyên mức tạ và lịch sử tiến bộ cũ, và sẽ nằm ở cuối buổi — bạn có thể kéo lên vị trí mong muốn. | Bring “{name}” back to session {day}?<br><br>The exercise keeps its load and past progress, and goes to the end of the session — you can drag it where you want. |
 | `cx.hv_dieu_chinh_set` | Học viên điều chỉnh còn {n} set trong buổi | Client cut it to {n} sets in the session |
 | `cx.danh_dau_da_xem` | Đánh dấu đã xem {n} cảnh báo “{type}” của {name}?<br><br>Bạn vẫn mở lại được từng cảnh báo sau đó. | Mark {n} “{type}” alerts for {name} as reviewed?<br><br>You can still reopen each alert afterwards. |

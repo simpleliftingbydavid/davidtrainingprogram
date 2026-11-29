@@ -141,4 +141,26 @@ check('approved CC8: coach numbers use the decimal mark of the language', () => 
   assert.doesNotMatch(nu, /week\.(weight|changeKg)\.toFixed|number\(log\.weight\)\.toFixed/);
 });
 
+check('round 3 (CC8): the progression audit log writes numbers in the language format', () => {
+  const html = read('coach.html');
+  assert.match(html, /function auditValue\(value\) \{ return typeof value === 'number' \? fmtNumber\(value, \{ maxFrac: 3 \}\) : String\(value\); \}/);
+  assert.match(html, /\$\{auditValue\(change\.before\)\} → \$\{auditValue\(change\.after\)\}/);
+  assert.doesNotMatch(html, /String\(change\.before\)\} → \$\{String\(change\.after\)\}/);
+});
+
+check('round 3 (A): plan and history lines say "sets/reps" in English and never "khung" there', () => {
+  const html = read('coach.html');
+  assert.doesNotMatch(html, /khung \$\{a\.schemeParams|× \$\{a\.schemeParams\.plannedSets\} set|× \$\{log\.planned\.sets\} set|× \$\{s\.reps\} rep`/);
+  for (const key of ['cx.sum_op', 'cx.sum_lsr', 'cx.sum_rtf', 'cx.sum_double', 'cx.set_line']) {
+    assert.ok(vi.includes(`'${key}'`) && en.includes(`'${key}'`), key);
+  }
+  assert.match(en, /'cx\.sum_double': '\{load\} × \{sets\} sets × \{reps\} reps · range \{lo\}–\{hi\}\{step\}'/);
+  assert.match(vi, /'cx\.sum_double': '\{load\} × \{sets\} set × \{reps\} rep · khung \{lo\}–\{hi\}\{step\}'/);
+  assert.match(html, /t\('workout\.extra\.levelKg', \{ kg: kgNumber\(log\.planned\.weight\)/);
+});
+
+check('round 3: the student "remembered level" note for extra exercises uses the language number format', () => {
+  assert.match(read('client.html'), /t\('workout\.extra\.levelKg', \{ kg: kg\(planned\.weight \|\| 0\), per: loadPerSuffix\(ex\)/);
+});
+
 console.log(`COACH_COPY_OK ${passed} passed`);

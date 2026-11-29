@@ -89,7 +89,7 @@ check('the pages use the shared helper, never a label typed in place', () => {
     'home.html': [/loadPerLabel\(each\.loadPer\)/, /kg\$\{loadPerSuffix\(record\.id\)\}/],
     'program.html': [/loadPerLabel\(lift\.loadPer\)/],
     'history.html': [/const per = loadPerSuffix\(log\.substitutedExerciseId \|\| log\.exerciseId\);/],
-    'coach.html': [/const per = loadPerSuffix\(a\.exerciseId\);/, /kg\$\{loadPerSuffix\(performedId\)\} × \$\{log\.planned\.sets\} set/],
+    'coach.html': [/const per = loadPerSuffix\(a\.exerciseId\);/, /per: loadPerSuffix\(performedId\), sets: log\.planned\.sets/],
     'program-overview-utils.js': [/const per = loadPerSuffix\(assignment\.exerciseId\);/],
   };
   Object.entries(pages).forEach(([file, patterns]) => {
