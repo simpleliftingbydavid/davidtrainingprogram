@@ -147,4 +147,26 @@ await check('approved: the Vietnamese handbook writes decimals with a comma', ()
   assert.doesNotMatch(vi, /\d\.\d+[³⁶⁵]|≈ \d+\.\d/, 'no dot decimals left in the Vietnamese text');
 });
 
+await check('round 3: "Buổi trước" shows the weight in the language format, like the rest of the workout screen', () => {
+  const html = read('client.html');
+  assert.match(html, /t\('workout\.prev\.kgReps', \{ kg: kg\(previousSet\.weight\), n: previousSet\.reps \}\)/);
+  assert.match(html, /t\('workout\.prev\.kg', \{ kg: kg\(previousSet\.weight\) \}\)/);
+});
+
+await check('round 3 (B2): handbook formula labels are a bold navy title in sentence case for the student', () => {
+  assert.match(read('client-habits.css'), /body\.cu-habits \.hb-formula > strong \{[^}]*text-transform: none;[^}]*color: var\(--cu-navy\);/);
+});
+
+await check('round 3: the weekly nutrition card has one title, "7 ngày gần nhất", not two', () => {
+  const html = read('nutrition.html');
+  assert.match(html, /<h2 class="cu-week-headline">\$\{t\('nu\.wk\.last7'\)\}<\/h2>/);
+  assert.doesNotMatch(html, /<span class="eyebrow">\$\{t\('nu\.wk\.last7'\)\}<\/span>/);
+});
+
+await check('round 3: the RIR column title spans the button column so it wraps at most once at 360 px', () => {
+  const html = read('client.html');
+  assert.match(html, /<span class="small-note cu-head-rir">\$\{isRirScheme \? t\('workout\.head\.rir'\) : ''\}<\/span>`;/);
+  assert.match(html, /\.set-row \.cu-head-rir \{ grid-column: span 2; \}/);
+});
+
 console.log(`STUDENT_COPY_OK ${passed} passed`);

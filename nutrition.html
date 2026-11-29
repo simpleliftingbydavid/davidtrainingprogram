@@ -660,8 +660,7 @@ function renderSimpleWeek() {
   const weightLine = !weight || weight.weekAvg === null ? t('nu.wk.noWeigh')
     : weight.weeklyChange !== null ? t('nu.wk.vsLast', { d: signedKg(weight.weeklyChange) }) : t('nu.wk.baseline');
   $('cu-week-summary').innerHTML = `
-    <span class="eyebrow">${t('nu.wk.last7')}</span>
-    <h2 class="cu-week-headline">${t('home.week')}</h2>
+    <h2 class="cu-week-headline">${t('nu.wk.last7')}</h2>
     <div class="cu-week-stats">
       <div>
         <p class="cu-week-label">${t('nu.wk.avg')}</p>

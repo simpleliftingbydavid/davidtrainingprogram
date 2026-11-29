@@ -23,6 +23,7 @@
   .technique-details summary { cursor:pointer; font-size:var(--dc-fs-sm); font-weight:700; color:var(--accent-dark); }
   .technique-details ul { margin:8px 0 0; padding-left:18px; font-size:var(--dc-fs-sm); color:var(--text-700); line-height:1.55; }
   .set-row { display:grid; grid-template-columns: 52px 1fr 1fr 1fr 56px; gap:8px; align-items:center; margin-bottom:8px; }
+  .set-row .cu-head-rir { grid-column: span 2; }
   .set-row .set-idx { font-weight:700; color:var(--text-500); font-size:var(--dc-fs-sm); }
   .set-row input { width:100%; padding:9px 10px; border-radius:8px; border:1.5px solid var(--border); font-size:var(--dc-fs-sm); }
   .set-row input:disabled { background:var(--surface-alt); color:var(--text-500); }
@@ -2372,7 +2373,7 @@ function renderExerciseBlock(assignment, { source = 'assigned', extraWasStored =
     const header = document.createElement('div');
     header.className = 'set-row set-row-head';
     block.classList.toggle('cu-rir', isRirScheme);
-    header.innerHTML = `<span></span><span class="small-note">${repsSetsOnly ? t('workout.head.load') : t('workout.head.kg', { per: loadPerSuffix(activeExercise) })}</span><span class="small-note">${t('workout.head.reps')}</span><span class="small-note">${isRirScheme ? t('workout.head.rir') : ''}</span><span></span>`;
+    header.innerHTML = `<span></span><span class="small-note">${repsSetsOnly ? t('workout.head.load') : t('workout.head.kg', { per: loadPerSuffix(activeExercise) })}</span><span class="small-note">${t('workout.head.reps')}</span><span class="small-note cu-head-rir">${isRirScheme ? t('workout.head.rir') : ''}</span>`;
     setRowsEl.appendChild(header);
     for (let i = 1; i <= n; i++) {
       const row = document.createElement('div');
@@ -2382,7 +2383,7 @@ function renderExerciseBlock(assignment, { source = 'assigned', extraWasStored =
       const previousSet = previousSetForIndex(currentPreviousPerformance, i);
       const previousWeightText = previousSet
         ? repsSetsOnly ? t('workout.prev.reps', { n: previousSet.reps })
-          : previousSet.reps > 0 ? t('workout.prev.kgReps', { kg: previousSet.weight, n: previousSet.reps }) : t('workout.prev.kg', { kg: previousSet.weight })
+          : previousSet.reps > 0 ? t('workout.prev.kgReps', { kg: kg(previousSet.weight), n: previousSet.reps }) : t('workout.prev.kg', { kg: kg(previousSet.weight) })
         : t('workout.prev.none');
       // Bài tập lần đầu (không set nào có số buổi trước): "Buổi trước: chưa có" chỉ hiện ở set 1; các set sau
       // giữ chỗ nhưng ẩn ở chế độ Danh sách. Chế độ Tập trung chỉ thấy một set nên vẫn hiện (David duyệt C1, 2026-11-26).

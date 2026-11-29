@@ -92,7 +92,7 @@ body.cu-habits .hb-chip { min-height: 44px; background: var(--surface); }
 body.cu-habits .hb-chip:hover { border-color: var(--cu-orange); color: var(--cu-navy); }
 body.cu-habits .hb-callout,
 body.cu-habits .hb-formula { background: var(--cu-orange-soft); border-color: var(--cu-orange); color: var(--cu-navy) !important; }
-body.cu-habits .hb-formula > strong { color: var(--cu-orange-text); }
+body.cu-habits .hb-formula > strong { display: block; font-size: var(--dc-fs-sm); font-weight: 800; letter-spacing: 0; text-transform: none; color: var(--cu-navy); }
 
 @media (max-width: 380px) {
   .cu-h-count { font-size: 3.5rem; }
