@@ -222,4 +222,18 @@ await check('round 4 (A): Vietnamese tone marks sit the same way across the stud
   }
 });
 
+await check('B8: "+ Thêm món" is sentence case in the body font, like "Món gợi ý" beside it', () => {
+  const rule = read('client-nutrition.css').match(/\.cu-fl-add \{[^}]*\}/)[0];
+  assert.match(rule, /font: 700 var\(--dc-fs-md\) var\(--font\); letter-spacing: 0; text-transform: none;/);
+  assert.doesNotMatch(rule, /uppercase|--font-display/);
+});
+
+await check('C8: the Program exercise rows use the thin chevron of C4, not the orange ▾/▴', () => {
+  const css = read('client-program.css');
+  assert.doesNotMatch(css, /content: "\\00a0[▾▴]"/);
+  // The chevron rides on a no-break space so it never drops to a line of its own under a long name.
+  assert.match(css, /\.cu-day-lifts > li\.has-how \.name::after \{ content: "\\00a0"; padding-right: 11px; background: url\("data:image\/svg\+xml[^"]*M1\.5 1\.5 6 6l4\.5-4\.5/);
+  assert.match(css, /\.cu-day-lifts > li\.has-how > details\[open\] \.name::after \{ background-image: url\("data:image\/svg\+xml[^"]*M1\.5 6\.5 6 2l4\.5 4\.5/);
+});
+
 console.log(`STUDENT_COPY_OK ${passed} passed`);

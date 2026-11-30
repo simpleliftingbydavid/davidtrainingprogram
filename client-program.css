@@ -47,9 +47,11 @@ body.cu-program .cu-program-body { width: 100%; max-width: 760px; margin: 0 auto
 .cu-day-lifts > li.has-how { padding: 0; border-top: 1px solid var(--cu-rule); }
 .cu-day-lifts > li.has-how > details > summary { border-top: 0; cursor: pointer; list-style: none; }
 .cu-day-lifts > li.has-how > details > summary::-webkit-details-marker { display: none; }
-/* A small caret after the name says the row opens. */
-.cu-day-lifts > li.has-how .name::after { content: "\00a0▾"; color: var(--cu-orange-text); font-size: 1.05em; }
-.cu-day-lifts > li.has-how > details[open] .name::after { content: "\00a0▴"; }
+/* A small caret after the name says the row opens.
+   C8 (David duyệt 2026-11-30), cùng C4: mũi tên mảnh như mọi thẻ gập khác, xám như chữ phụ, quay lên khi mở. */
+/* Một khoảng trắng không ngắt + nền SVG: mũi tên luôn dính vào chữ cuối, không rơi xuống dòng riêng khi tên dài (360 px). */
+.cu-day-lifts > li.has-how .name::after { content: "\00a0"; padding-right: 11px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5' fill='none' stroke='%235b6578' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right center / 9px 6px; }
+.cu-day-lifts > li.has-how > details[open] .name::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 6.5 6 2l4.5 4.5' fill='none' stroke='%235b6578' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 .cu-how { margin: 0 0 12px 30px; padding: 12px 14px; border-radius: 12px; background: var(--bg); font-size: var(--dc-fs-sm); line-height: 1.55; color: var(--cu-navy); }
 .cu-how-title { margin: 0 0 4px; font: 700 var(--dc-fs-xs) var(--font-display); letter-spacing: .12em; text-transform: uppercase; color: var(--text-500); }
 .cu-how ol { margin: 0; padding-left: 18px; }
