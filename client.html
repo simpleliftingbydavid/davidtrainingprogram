@@ -1687,7 +1687,7 @@ function showFocusReminder(exerciseName) {
 // not bodyweight work: library defaults do not say, and 0 kg there means no added weight.
 // `exercise`: the lift being done (the substitute when swapped), for the one-side label after the kg.
 function loadText(assignment, weight, exercise = null) {
-  return Number(weight) > 0 || assignment?.schemeParams?.isBodyweight !== false ? `${weight} kg${Number(weight) > 0 ? loadPerSuffix(exercise) : ''}` : t('lift.load.choose');
+  return Number(weight) > 0 || assignment?.schemeParams?.isBodyweight !== false ? `${kg(weight)} kg${Number(weight) > 0 ? loadPerSuffix(exercise) : ''}` : t('lift.load.choose');
 }
 
 function plannedLineFor(assignment, planned, exercise = null) {
@@ -2027,7 +2027,7 @@ function renderExerciseBlock(assignment, { source = 'assigned', extraWasStored =
       <div style="margin:10px 0 14px;padding:12px;border:1px solid var(--border);border-radius:11px;background:var(--surface-alt);">
         ${standard ? `<p style="margin:0 0 8px;font-size:var(--dc-fs-sm);"><strong>${t('workout.s5.standard', { label: escapeHtml(standard.label) })}</strong><br><span class="small-note">${escapeHtml(standard.description)}</span></p>` : ''}
         ${single ? `<div style="margin-top:9px;">
-          <strong style="font-size:var(--dc-fs-sm);">${t('workout.s5.single', { kg: single.weight })}</strong>
+          <strong style="font-size:var(--dc-fs-sm);">${t('workout.s5.single', { kg: kg(single.weight) })}</strong>
           <p class="small-note">${t('workout.s5.singleNote')}</p>
           <div class="form-row" style="margin-top:7px;">
             <div class="field"><label>${t('workout.s5.weightDone')}</label><input type="text" inputmode="decimal" autocomplete="off" data-stage5-single-weight value="${escapeHtml(weightInputText(stage5DraftState.singleAt8?.weight ?? ''))}" placeholder="${t('workout.s5.leaveEmpty')}"></div>

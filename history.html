@@ -117,7 +117,7 @@ import { sessionsThisWeek } from './home-utils.js';
 import { todayIso } from './nutrition-log-utils.js';
 import { loadPerSuffix, weekdayDate } from './client-ui.js';
 import { sessionChipsMarkup, sessionTotals, setTableMarkup } from './history-view.js';
-import { fmtDate, t } from './i18n.js';
+import { fmtDate, fmtNumber, t } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -199,6 +199,9 @@ function exerciseNameForLog(log) {
   return baseName;
 }
 
+// Số tạ theo ngôn ngữ: 37,5 ở tiếng Việt, 37.5 ở tiếng Anh (như thẻ buổi và màn tập).
+const kgNum = (value) => fmtNumber(Math.round(Number(value) * 100) / 100);
+
 function formatActualSets(log) {
   const sets = log.actualSets || [];
   if (!sets.length) return '—';
@@ -206,9 +209,9 @@ function formatActualSets(log) {
   const per = loadPerSuffix(log.substitutedExerciseId || log.exerciseId);
   let text;
   if (!weightsVary) {
-    text = t('history.sameLoad', { kg: sets[0].weight, per, n: sets.length, reps: sets.map((s) => s.reps).join(', ') });
+    text = t('history.sameLoad', { kg: kgNum(sets[0].weight), per, n: sets.length, reps: sets.map((s) => s.reps).join(', ') });
   } else {
-    text = sets.map((s, i) => t('workout.next.pyramidSet', { i: i + 1, kg: s.weight, per, reps: s.reps })).join(' · ');
+    text = sets.map((s, i) => t('workout.next.pyramidSet', { i: i + 1, kg: kgNum(s.weight), per, reps: s.reps })).join(' · ');
   }
   const lastRir = sets[sets.length - 1].rir;
   if (log.scheme === SCHEME.LAST_SET_RIR && lastRir != null) text += t('history.lastRir', { n: lastRir });
@@ -285,7 +288,7 @@ function renderHistoryList() {
     (s.exerciseLogs || []).forEach((log) => {
       const outcome = log.outcome || 'hold';
       const name = exerciseNameForLog(log);
-      const plannedText = log.planned ? t('workout.extra.levelKg', { kg: log.planned.weight, per: loadPerSuffix(log.substitutedExerciseId || log.exerciseId), sets: log.planned.sets, reps: log.planned.reps }) : '—';
+      const plannedText = log.planned ? t('workout.extra.levelKg', { kg: kgNum(log.planned.weight), per: loadPerSuffix(log.substitutedExerciseId || log.exerciseId), sets: log.planned.sets, reps: log.planned.reps }) : '—';
       const isSkipped = outcome === 'skipped' || log.status === 'skipped';
       const actualText = isSkipped ? t('history.skippedOnly') : formatActualSets(log);
       const restText = log.source === 'extra' && log.restSeconds ? t('history.rest', { n: log.restSeconds }) : '';

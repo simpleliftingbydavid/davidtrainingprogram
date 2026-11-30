@@ -31,12 +31,12 @@ const PROPOSALS_RAW = [
   p('standing_calf_raise_machine', 'Standing Calf Raise Machine', 'Bắp chân', 'isolation_calves', ['machine'], [
     'Đặt vai dưới đệm, mũi chân trên bục, gót thả thấp hết cỡ.',
     'Nhón gót lên cao nhất, giữ 1 giây rồi hạ xuống chậm.',
-    'Giữ đầu gối thẳng nhưng không khóa cứng, không nảy người.',
+    'Giữ đầu gối thẳng nhưng không khoá cứng, không nảy người.',
   ], 'Bắp chân chỉ có 2 bài; thêm máy đứng chuyên dụng.'),
   p('leg_press_calf_raise', 'Leg Press Calf Raise', 'Bắp chân', 'isolation_calves', ['machine'], [
     'Ngồi vào máy, đặt phần mũi chân lên mép dưới của bệ, gối gần thẳng.',
     'Đẩy mũi chân xuống hết cỡ, rồi thả gót về chậm để bắp chân giãn.',
-    'Không khóa cứng gối, giữ nhịp chậm, không giật.',
+    'Không khoá cứng gối, giữ nhịp chậm, không giật.',
   ], 'Bắp chân chỉ có 2 bài; thêm bài dùng máy đạp đùi có sẵn ở phòng tập.'),
   p('single_leg_db_calf_raise', 'Single-leg DB Calf Raise', 'Bắp chân', 'isolation_calves', ['dumbbell'], [
     'Đứng một chân trên bục, tay cùng bên cầm tạ, tay kia vịn vào chỗ chắc.',
@@ -203,7 +203,7 @@ const PROPOSALS_RAW = [
   p('pendulum_squat', 'Pendulum Squat', 'Đùi trước', 'accessory_knee', ['machine'], [
     'Đặt vai dưới đệm, bàn chân ở giữa bệ.',
     'Hạ người xuống sâu theo quỹ đạo của máy.',
-    'Đứng lên bằng cả bàn chân, không khóa cứng gối.',
+    'Đứng lên bằng cả bàn chân, không khoá cứng gối.',
   ], 'Đùi trước chưa có máy squat quỹ đạo cung tròn.'),
 
   // ---------------- Đùi sau & Mông: chỉ 1 bài chính (Deadlift) ----------------

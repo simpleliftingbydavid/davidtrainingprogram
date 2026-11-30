@@ -224,3 +224,13 @@ body.client-ui .cu-fl-vit > summary::after { content: ''; width: 10px; height: 1
 body.client-ui .hb-section[open] > summary::after,
 body.client-ui .guide[open] > summary::after,
 body.client-ui .cu-fl-vit[open] > summary::after { content: ''; margin: 5px 6px 0; transform: rotate(-135deg); }
+/* Lần rà 4 (sót của C4): hai dòng gập dạng liên kết ở Tiến trình ("Xem tất cả … ngày cân", "Xem các mốc đã đạt")
+   còn tam giác ▶ của trình duyệt. Dùng cùng mũi tên, nhỏ hơn, đứng sau chữ và theo màu chữ. ::before đã dùng cho vùng bấm 44 px. */
+body.client-ui .weight-more > summary,
+body.client-ui .ms-earned > summary { list-style: none; display: inline-flex; align-items: center; }
+body.client-ui .weight-more > summary::-webkit-details-marker,
+body.client-ui .ms-earned > summary::-webkit-details-marker { display: none; }
+body.client-ui .weight-more > summary::after,
+body.client-ui .ms-earned > summary::after { content: ''; width: 7px; height: 7px; flex: 0 0 7px; margin: 0 4px 4px 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
+body.client-ui .weight-more[open] > summary::after,
+body.client-ui .ms-earned[open] > summary::after { margin: 4px 4px 0 9px; transform: rotate(-135deg); }

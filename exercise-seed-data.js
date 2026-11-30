@@ -68,7 +68,7 @@ export const EXERCISES = Object.freeze([
     equipmentTags: ['barbell'], isBodyweight: false, videoUrl: 'https://www.youtube.com/shorts/IqvIZ89KYc4',
     defaultScheme: SCHEME.LAST_SET_RIR, defaultParams: scheme2(87.5, 3),
     technique: [
-      'Hạ tạ xuống ngực, khuỷu tay chếch khoảng 45 độ — đừng xòe ngang như chữ T.',
+      'Hạ tạ xuống ngực, khuỷu tay chếch khoảng 45 độ — đừng xoè ngang như chữ T.',
       'Đạp chân xuống sàn, đẩy tạ thẳng lên như đẩy trần nhà ra xa.',
       'Giữ vai ép chặt xuống ghế suốt hiệp, đừng để tạ nảy trên ngực.',
     ] },
@@ -92,7 +92,7 @@ export const EXERCISES = Object.freeze([
     equipmentTags: ['barbell'], isBodyweight: false, videoUrl: 'https://www.youtube.com/shorts/IqvIZ89KYc4',
     defaultScheme: SCHEME.SET_THEN_REP_INCREASE, defaultParams: scheme8(2.5),
     technique: [
-      'Hạ tạ xuống ngực, khuỷu tay chếch khoảng 45 độ — đừng xòe ngang như chữ T.',
+      'Hạ tạ xuống ngực, khuỷu tay chếch khoảng 45 độ — đừng xoè ngang như chữ T.',
       'Đạp chân xuống sàn, đẩy tạ thẳng lên như đẩy trần nhà ra xa.',
       'Giữ vai ép chặt xuống ghế suốt hiệp, đừng để tạ nảy trên ngực.',
     ] },
@@ -101,7 +101,7 @@ export const EXERCISES = Object.freeze([
     defaultScheme: SCHEME.SET_THEN_REP_INCREASE, defaultParams: scheme8(),
     technique: [
       'Ngồi thẳng lưng, tay nắm ngang ngực, lưng tựa chắc vào đệm.',
-      'Đẩy tay ra trước từ từ, không khóa cứng khuỷu tay ở cuối.',
+      'Đẩy tay ra trước từ từ, không khoá cứng khuỷu tay ở cuối.',
       'Kéo về chậm, cảm nhận ngực căng ra chứ không phải vai gánh lực.',
     ] },
   { exerciseId: 'smith_bench_press', nameVi: 'Smith Machine Bench Press', muscleGroup: 'Ngực', movementPattern: 'accessory_pec',
@@ -378,7 +378,7 @@ export const EXERCISES = Object.freeze([
     defaultScheme: SCHEME.SET_THEN_REP_INCREASE, defaultParams: scheme8(),
     technique: [
       'Ngồi thẳng lưng, đẩy tay cầm lên trên.',
-      'Hạ xuống ngang vai, kiểm soát tốc độ, không khóa cứng khuỷu tay ở đỉnh.',
+      'Hạ xuống ngang vai, kiểm soát tốc độ, không khoá cứng khuỷu tay ở đỉnh.',
       'Ghế có tựa lưng nên tập trung hoàn toàn vào lực đẩy vai.',
     ] },
   { exerciseId: 'smith_seated_overhead_press', nameVi: 'Seated Smith Machine Overhead Press', muscleGroup: 'Vai', movementPattern: 'accessory_shoulder',
@@ -477,7 +477,7 @@ export const EXERCISES = Object.freeze([
     technique: [
       'Lưng tựa chắc vào đệm, chân đặt rộng bằng vai trên bệ.',
       'Hạ xuống đến khi đùi gần song song sàn, đẩy lên bằng gót chân.',
-      'Đừng khóa cứng đầu gối ở điểm cao nhất.',
+      'Đừng khoá cứng đầu gối ở điểm cao nhất.',
     ] },
   { exerciseId: 'leg_press', nameVi: 'Leg Press', muscleGroup: 'Đùi trước', movementPattern: 'accessory_knee',
     equipmentTags: ['machine'], isBodyweight: false, videoUrl: 'https://www.youtube.com/watch?v=yZmx_Ac3880',
@@ -485,7 +485,7 @@ export const EXERCISES = Object.freeze([
     technique: [
       'Chân đặt rộng bằng vai trên bệ đạp, lưng và hông áp sát ghế.',
       'Hạ bệ xuống đến khi đầu gối gần chạm ngực, đẩy lên bằng gót chân.',
-      'Đừng khóa cứng đầu gối ở đỉnh hay để hông nhấc khỏi ghế.',
+      'Đừng khoá cứng đầu gối ở đỉnh hay để hông nhấc khỏi ghế.',
     ] },
   { exerciseId: 'belt_squat', nameVi: 'Belt Squat', muscleGroup: 'Đùi trước', movementPattern: 'accessory_knee',
     equipmentTags: ['machine'], isBodyweight: false, videoUrl: 'https://www.youtube.com/watch?v=Zj3oT1AauYs',
@@ -493,7 +493,7 @@ export const EXERCISES = Object.freeze([
     technique: [
       'Đeo đai chắc quanh hông, đứng lên bệ với hai chân rộng bằng vai hoặc hơi rộng hơn.',
       'Ngồi xuống thẳng người, đầu gối đi cùng hướng mũi chân. Tạ kéo từ hông nên lưng không phải gánh tạ.',
-      'Đứng lên bằng lực cả bàn chân, không khóa cứng đầu gối ở đỉnh.',
+      'Đứng lên bằng lực cả bàn chân, không khoá cứng đầu gối ở đỉnh.',
     ] },
   { exerciseId: 'goblet_squat', nameVi: 'Dumbbell Goblet Squat', muscleGroup: 'Đùi trước', movementPattern: 'accessory_knee',
     equipmentTags: ['dumbbell'], isBodyweight: false, videoUrl: 'https://www.youtube.com/watch?v=xRTMjjZ76GI',
@@ -623,7 +623,7 @@ export const EXERCISES = Object.freeze([
     technique: [
       'Đặt một bàn chân chắc trên bệ, giữ đầu gối đi cùng hướng với mũi chân.',
       'Hạ bệ có kiểm soát trong biên độ mà hông và lưng vẫn áp sát ghế.',
-      'Đẩy bằng cả bàn chân, không khóa cứng gối và không để chân còn lại hỗ trợ.',
+      'Đẩy bằng cả bàn chân, không khoá cứng gối và không để chân còn lại hỗ trợ.',
     ] },
   { exerciseId: 'glute_biased_split_squat', loadPer: 'side', nameVi: 'Glute-biased Split Squat', muscleGroup: 'Đùi sau & Mông', movementPattern: 'accessory_hip',
     equipmentTags: ['dumbbell'], isBodyweight: false, videoUrl: 'https://www.youtube.com/watch?v=yuLxFEqQ-K8',
@@ -770,7 +770,7 @@ export const EXERCISES = Object.freeze([
     defaultScheme: SCHEME.SET_THEN_REP_INCREASE, defaultParams: scheme8(),
     technique: [
       'Ngồi tựa lưng trên ghế nghiêng, hai tay thả thẳng xuống.',
-      'Co tạ lên mà không đung đưa vai ra trước — ghế nghiêng giúp khóa vai lại.',
+      'Co tạ lên mà không đung đưa vai ra trước — ghế nghiêng giúp khoá vai lại.',
       'Hạ tạ xuống chậm, cảm nhận tay trước kéo giãn hết cỡ.',
     ] },
   { exerciseId: 'db_hammer_curl', loadPer: 'hand', nameVi: 'DB Hammer Curl', muscleGroup: 'Tay trước', movementPattern: 'isolation_biceps',
@@ -870,7 +870,7 @@ export const EXERCISES = Object.freeze([
     technique: [
       'Nằm chắc trên ghế, giữ thanh tạ phía trên vai với khuỷu tay hướng lên.',
       'Gập khuỷu tay để hạ thanh về gần trán, giữ cánh tay trên ổn định.',
-      'Duỗi tay đưa thanh lên lại có kiểm soát, không xòe khuỷu tay sang hai bên.',
+      'Duỗi tay đưa thanh lên lại có kiểm soát, không xoè khuỷu tay sang hai bên.',
     ] },
   { exerciseId: 'lying_cross_body_tricep_extension', loadPer: 'side', nameVi: 'Lying Cross Body Tricep Extension', muscleGroup: 'Tay sau', movementPattern: 'isolation_triceps',
     equipmentTags: ['dumbbell'], isBodyweight: false, videoUrl: 'https://www.youtube.com/watch?v=eBqCh0U9biY',
@@ -893,7 +893,7 @@ export const EXERCISES = Object.freeze([
     defaultScheme: SCHEME.SET_THEN_REP_INCREASE, defaultParams: scheme8(2.5),
     technique: [
       'Ngồi hoặc đứng thẳng, hai tay ôm một quả tạ đơn đưa thẳng lên trên đầu, siết bụng để lưng không ưỡn.',
-      'Gập khuỷu tay hạ tạ xuống sau đầu đến khi tay sau căng hết tầm; khuỷu tay hướng về trước, không xòe rộng.',
+      'Gập khuỷu tay hạ tạ xuống sau đầu đến khi tay sau căng hết tầm; khuỷu tay hướng về trước, không xoè rộng.',
       'Duỗi tay đưa tạ lên lại, siết tay sau ở đỉnh; cánh tay trên giữ yên, không dùng vai đẩy.',
     ] },
 
@@ -1137,7 +1137,7 @@ export const EXERCISES = Object.freeze([
     technique: [
       'Đặt vai dưới đệm, bàn chân ở giữa bệ.',
       'Hạ người xuống sâu theo quỹ đạo của máy.',
-      'Đứng lên bằng cả bàn chân, không khóa cứng gối.',
+      'Đứng lên bằng cả bàn chân, không khoá cứng gối.',
     ] },
   // mẫu: sumo_deadlift
   { exerciseId: 'trap_bar_deadlift', nameVi: 'Trap Bar Deadlift', muscleGroup: 'Đùi sau & Mông', movementPattern: 'compound_hip',

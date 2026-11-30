@@ -195,4 +195,31 @@ await check('B7 follow-up: a single-at-8 weight typed as "37,5" passes the save 
   assert.deepEqual(rpeIssues('8,5'), rpeIssues('8.5'), 'RPE "8,5" reads as 8.5');
 });
 
+await check('round 4: planned load lines and the single-at-8 hint use the language number format', () => {
+  const html = read('client.html');
+  assert.match(html, /function loadText\(assignment, weight, exercise = null\) \{\n  return [^\n]*`\$\{kg\(weight\)\} kg\$\{/);
+  assert.match(html, /t\('workout\.s5\.single', \{ kg: kg\(single\.weight\) \}\)/);
+  const history = read('history.html');
+  assert.match(history, /import \{ fmtDate, fmtNumber, t \} from '\.\/i18n\.js';/);
+  for (const pattern of [/t\('history\.sameLoad', \{ kg: kgNum\(sets\[0\]\.weight\)/, /t\('workout\.next\.pyramidSet', \{ i: i \+ 1, kg: kgNum\(s\.weight\)/, /t\('workout\.extra\.levelKg', \{ kg: kgNum\(log\.planned\.weight\)/]) {
+    assert.match(history, pattern);
+  }
+});
+
+await check('round 4 (C4 follow-up): the two link-style folds on Progress use the chevron, not the browser triangle', () => {
+  const css = read('client-ui.css');
+  for (const cls of ['weight-more', 'ms-earned']) {
+    assert.match(css, new RegExp(`body\\.client-ui \\.${cls} > summary::-webkit-details-marker`), cls);
+    assert.match(css, new RegExp(`body\\.client-ui \\.${cls}\\[open\\] > summary::after`), `${cls} open`);
+  }
+});
+
+await check('round 4 (A): Vietnamese tone marks sit the same way across the student pages ("hoá", "khoẻ", "thoả")', () => {
+  const oldStyle = /[ỏóòọõ]a(?![\wàáảãạ])|[ỏóòọõ]e(?!\w)|(?<![qQ])[ủúùụũ]y(?!\w)/;
+  for (const file of ['habit-handbook.js', 'exercise-seed-data.js', 'i18n-vi-habits.js', 'i18n-vi-home.js', 'i18n-vi-workout.js', 'i18n-vi-nutrition.js', 'i18n-vi-progress.js', 'i18n-vi-history.js', 'i18n-vi-program.js']) {
+    const hit = read(file).match(oldStyle);
+    assert.equal(hit, null, `${file}: ${hit?.[0]}`);
+  }
+});
+
 console.log(`STUDENT_COPY_OK ${passed} passed`);
