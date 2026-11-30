@@ -184,4 +184,27 @@ check('CB6: coach-only labels inside white cards on Nutrition and Habits are sen
   assert.match(read('client-habits.css'), /body\.cu-habits #today-view > \.habit-identity,/);
 });
 
+check('round 4: muscle credit and plan-deviation numbers/dates follow the language ("0,5" / "0.5", "03/11" / "Nov 3")', () => {
+  const coach = read('coach.html');
+  assert.match(coach, /muscleLabel\(item\.muscleGroup\)\)\} \$\{fmtNumber\(item\.credit\)\}/);
+  const deviation = read('plan-deviation.js');
+  assert.match(deviation, /import \{ fmtDate, fmtNumber, t \} from '\.\/i18n\.js';/);
+  assert.match(deviation, /const kgText = \(value\) => fmtNumber\(/);
+  assert.match(deviation, /const shortDay = \(ms\) => fmtDate\(/);
+  assert.doesNotMatch(deviation, /replace\('\.', ','\)/);
+});
+
+check('round 4: ladder step names are translated on the coach page ("Add weight", not "Tăng tạ" in English)', () => {
+  const coach = read('coach.html');
+  assert.match(coach, /function ladderStepLabel\(item\) \{ return item\?\.key \? t\(`ladder\.\$\{item\.key\}\.label`\)/);
+  assert.match(coach, /p4: ladderStepLabel\(progression\)/);
+  assert.match(coach, /\$\{item\.step\} · \$\{escapeHtml\(ladderStepLabel\(item\)\)\}/);
+});
+
+check('round 4: coach text uses the app tone-mark style (khoá, tiêu hoá, sức khoẻ)', () => {
+  assert.doesNotMatch(vi, /[Kk]hóa/);
+  const intake = read('meal-plan-intake.js');
+  assert.doesNotMatch(intake, /tiêu hóa|sức khỏe/);
+});
+
 console.log(`COACH_COPY_OK ${passed} passed`);

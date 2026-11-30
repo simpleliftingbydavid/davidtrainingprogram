@@ -76,8 +76,8 @@ export const INTAKE_SECTIONS = Object.freeze([
     id: 'health', title: 'SỨC KHỎE', defaultOn: true,
     fills: 'Tiêu hoá',
     questions: [
-      'Hệ tiêu hóa của bạn thế nào (đau dạ dày, trào ngược, đầy hơi, táo bón hoặc tiêu chảy, nhạy với sữa...)?',
-      'Bạn có bệnh lý hoặc đang theo dõi vấn đề sức khỏe nào không (tiểu đường, huyết áp, mỡ máu, gout, tuyến giáp...)? Bác sĩ có dặn gì về ăn uống không?',
+      'Hệ tiêu hoá của bạn thế nào (đau dạ dày, trào ngược, đầy hơi, táo bón hoặc tiêu chảy, nhạy với sữa...)?',
+      'Bạn có bệnh lý hoặc đang theo dõi vấn đề sức khoẻ nào không (tiểu đường, huyết áp, mỡ máu, gout, tuyến giáp...)? Bác sĩ có dặn gì về ăn uống không?',
       'Bạn đang dùng thuốc hoặc thực phẩm bổ sung nào (whey, creatine, vitamin...)?',
     ],
   },

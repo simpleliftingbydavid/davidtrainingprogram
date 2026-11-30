@@ -1473,6 +1473,8 @@ function decisionTime(value) {
 }
 
 // Số trong nhật ký điều chỉnh (Training Max, mức tạ…) theo dấu thập phân của ngôn ngữ; chữ giữ nguyên.
+// Tên bước của thang tăng tiến theo ngôn ngữ ("Tăng tạ" / "Add weight"), như trang học viên; progression-engine.js chỉ có chữ Việt.
+function ladderStepLabel(item) { return item?.key ? t(`ladder.${item.key}.label`) : (item?.label || ''); }
 function auditValue(value) { return typeof value === 'number' ? fmtNumber(value, { maxFrac: 3 }) : String(value); }
 
 function auditFieldLabel(field) {
@@ -1814,7 +1816,7 @@ $('view-phase-history-btn').addEventListener('click', () => {
 });
 
 // Removing archived cycles from the list. Nothing is erased (setPhasesDeleted), so every
-// removal can be undone from "Đã xóa".
+// removal can be undone from "Đã xoá".
 let phaseSelectMode = false;
 const pickedPhaseIds = new Set();
 
@@ -2619,7 +2621,7 @@ function renderAssignmentGroups({ openDayLabel = null } = {}) {
                   ? t('cx.sum_double', { load: a.schemeParams.isBodyweight === true ? t('workout.bodyweight') : Number(a.state.workingWeight) > 0 ? `${round1(a.state.workingWeight)} kg${per}` : t('coach.ta_tu_chon_buoi_dau'), sets: a.schemeParams.plannedSets, reps: a.state.currentReps || a.schemeParams.repsMin, lo: a.schemeParams.repsMin, hi: a.schemeParams.repsMax, step: a.schemeParams.isBodyweight === true ? '' : ` ${t('coach.kg_khi_du_rep', { p0: round1(a.schemeParams.weightStepKg) })}` })
                   : a.scheme === SCHEME.APRE
                     ? apreCoachSummary(a, per)
-          : `${t('coach.set_rep_nac', { p0: repsSetsOnly ? t('workout.bodyweight') : `${round1(a.state.workingWeight)} kg${per}`, p1: a.state.currentSets, p2: a.state.currentReps, p3: progression.step, p4: progression.label })}`;
+          : `${t('coach.set_rep_nac', { p0: repsSetsOnly ? t('workout.bodyweight') : `${round1(a.state.workingWeight)} kg${per}`, p1: a.state.currentSets, p2: a.state.currentReps, p3: progression.step, p4: ladderStepLabel(progression) })}`;
     const trendIcon = a.state.lastOutcome ? TREND_ICON[a.state.lastOutcome] : '<span class="small-note">—</span>';
     const spark = repsSetsOnly ? '' : sparkSvg(weightSeries[a.id] || []);
     const exVideoUrl = getExerciseById(a.exerciseId)?.videoUrl;
@@ -2634,7 +2636,7 @@ function renderAssignmentGroups({ openDayLabel = null } = {}) {
     tr.innerHTML = `
       <td class="assignment-drag-cell"></td>
       <td class="trend-cell" title="${a.state.lastOutcome ? TREND_TITLE[a.state.lastOutcome] : t('history.noSessions')}">${trendIcon}</td>
-      <td><strong>${escapeHtml(a.exerciseNameSnapshot.vi)}</strong>${videoLink}<span class="volume-suggestion">${volumeCredits.map((item) => `${escapeHtml(muscleLabel(item.muscleGroup))} ${item.credit}`).join(' · ')}</span></td>
+      <td><strong>${escapeHtml(a.exerciseNameSnapshot.vi)}</strong>${videoLink}<span class="volume-suggestion">${volumeCredits.map((item) => `${escapeHtml(muscleLabel(item.muscleGroup))} ${fmtNumber(item.credit)}`).join(' · ')}</span></td>
       <td><span class="pill-scheme">${schemeLabel}</span></td>
       <td class="state-summary">${stateSummary}${spark ? `<br>${spark}` : ''}${a.state.consecutiveMisses > 0 ? `<br><span class="bucket-down">${t('coach.buoi_lien_tiep_chua_dat_can', { p0: a.state.consecutiveMisses })}</span>` : ''}<span class="volume-suggestion"><strong>${escapeHtml(suggestion.label)}:</strong> ${escapeHtml(suggestion.reason)}</span></td>
       <td class="row-actions"></td>
@@ -3619,7 +3621,7 @@ function renderSchemeFields(exercise, existing, schemeOverride = null) {
       <div class="field" style="margin-bottom:14px;max-width:320px;">
         <label>${t('coach.nac_progression_hien_tai')}</label>
         <select id="p-progressionStep">
-          ${progressionSteps.map((item) => `<option value="${item.step}" ${progression.step === item.step ? 'selected' : ''}>${item.step} · ${item.label}</option>`).join('')}
+          ${progressionSteps.map((item) => `<option value="${item.step}" ${progression.step === item.step ? 'selected' : ''}>${item.step} · ${escapeHtml(ladderStepLabel(item))}</option>`).join('')}
         </select>
         <p class="small-note">${t('coach.david_co_the_chinh_thu_cong')}</p>
       </div>

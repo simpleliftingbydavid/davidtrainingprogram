@@ -7,7 +7,7 @@
 // So số giáo án của buổi đó (log.planned) với mức đã tập (mức có nhiều set nhất). Kim tự tháp
 // ngược so set đầu. Bỏ qua: bài bỏ qua, bài thay thế, bài không có tạ, số lệch quá xa (gõ nhầm).
 
-import { t } from './i18n.js';
+import { fmtDate, fmtNumber, t } from './i18n.js';
 import { performedWorkingWeight, LOAD_REBASE_MIN_RATIO, LOAD_REBASE_MAX_RATIO } from './workout-session-utils.js';
 
 export const DEVIATION_WINDOW = 4;
@@ -27,11 +27,9 @@ function timestampMs(value) {
   const ms = value instanceof Date ? value.getTime() : Date.parse(value);
   return Number.isFinite(ms) ? ms : 0;
 }
-const kgText = (value) => String(Math.round(Number(value) * 100) / 100).replace('.', ',');
-const shortDay = (ms) => {
-  const iso = new Date(ms + VN_OFFSET_MS).toISOString();
-  return `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
-};
+// Số và ngày theo ngôn ngữ đang dùng: "62,5" và "03/11" ở tiếng Việt, "62.5" và "Nov 3" ở tiếng Anh.
+const kgText = (value) => fmtNumber(Math.round(Number(value) * 100) / 100);
+const shortDay = (ms) => fmtDate(new Date(ms + VN_OFFSET_MS).toISOString().slice(0, 10));
 
 /** Một lần tập so với giáo án: { planned, actual, dir: 'heavier'|'lighter'|'same' } hoặc null khi không so được. */
 export function exposureDeviation(log) {

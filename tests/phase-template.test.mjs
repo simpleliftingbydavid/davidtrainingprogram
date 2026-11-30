@@ -86,7 +86,7 @@ try {
     assert.ok((await student.getActivePhaseAssignments(uid)).every((row) => row.phaseId === a));
   });
   await check('phase switch is blocked until the current activation review is locked', async () => {
-    await assert.rejects(coach.activatePhaseDraft(uid, b), /khóa tổng kết/);
+    await assert.rejects(coach.activatePhaseDraft(uid, b), /khoá tổng kết/);
     assert.equal((await coach.getActivePhase(uid)).id, a);
   });
   await check('A → B → A preserves A state, checklist and a single active phase', async () => {
@@ -108,7 +108,7 @@ try {
     await student.deleteActiveWorkoutDraft(uid, draft.sessionId);
   });
   await check('reactivated phase requires a fresh review, not the prior locked review', async () => {
-    await assert.rejects(coach.activatePhaseDraft(uid, b), /khóa tổng kết/);
+    await assert.rejects(coach.activatePhaseDraft(uid, b), /khoá tổng kết/);
     assert.equal((await coach.getActivePhase(uid)).id, a);
   });
   await check('a stale workout tab cannot recreate a draft after switching', async () => {

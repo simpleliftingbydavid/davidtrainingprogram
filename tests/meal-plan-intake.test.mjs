@@ -26,7 +26,7 @@ check('every section has an id, a title and at least one question, and no id is 
 
 check('the questionnaire covers what the meal plan needs to know', () => {
   const text = intakeText(INTAKE_SECTIONS.map((section) => section.id)).toLowerCase();
-  for (const topic of ['giới tính', 'tuổi', 'chiều cao', 'cân nặng', 'mục tiêu', 'tập', 'thức dậy', 'bữa', 'dị ứng', 'tiêu hóa', 'bệnh lý', 'kinh nguyệt', 'ngân sách', 'bếp']) {
+  for (const topic of ['giới tính', 'tuổi', 'chiều cao', 'cân nặng', 'mục tiêu', 'tập', 'thức dậy', 'bữa', 'dị ứng', 'tiêu hoá', 'bệnh lý', 'kinh nguyệt', 'ngân sách', 'bếp']) {
     assert.ok(text.includes(topic), `missing: ${topic}`);
   }
 });

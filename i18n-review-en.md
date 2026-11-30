@@ -1975,7 +1975,7 @@ Tổng: 3149 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `coach.chua_kich_hoat` | Chưa kích hoạt | Not activated |
 | `coach.ban_nhap` | Bản nháp | Draft |
 | `coach.chon` | Chọn {p0} | Select {p0} |
-| `coach.da_khoa_tong_ket` | Đã khóa tổng kết | Review locked |
+| `coach.da_khoa_tong_ket` | Đã khoá tổng kết | Review locked |
 | `coach.chua_co_tong_ket_cho_lan` | Chưa có tổng kết cho lần chạy này | No review for this run yet |
 | `coach.kich_hoat_lai_chu_ky_nay` | Kích hoạt lại chu kỳ này | Reactivate this cycle |
 | `coach.bai_tap_3` | {p0} bài tập: {p1} | {p0} exercises: {p1} |
@@ -2039,7 +2039,7 @@ Tổng: 3149 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `coach.thieu_du_lieu` | Thiếu dữ liệu: {p0} | Missing data: {p0} |
 | `coach.p_class_small_note_chua_co_8` | <p class="small-note">Chưa có quyết định deload được lưu.</p> | <p class="small-note">No deload decision saved yet.</p> |
 | `coach.tong_ket_bat_buoc_truoc_khi` | Tổng kết bắt buộc trước khi đổi chu kỳ | Required review before changing cycle |
-| `coach.snapshot_se_khoa_du_lieu_tai` | Snapshot sẽ khóa dữ liệu tại thời điểm xác nhận. Sau đó chỉ có thể thêm phụ lục có lý do và thời gian. | The snapshot locks the data at the moment you confirm. After that you can only add addenda with a reason and a time. |
+| `coach.snapshot_se_khoa_du_lieu_tai` | Snapshot sẽ khoá dữ liệu tại thời điểm xác nhận. Sau đó chỉ có thể thêm phụ lục có lý do và thời gian. | The snapshot locks the data at the moment you confirm. After that you can only add addenda with a reason and a time. |
 | `coach.dieu_da_hieu_qua` | Điều đã hiệu quả | What worked |
 | `coach.bai_tap_cau_truc_hoac_cach` | Bài tập, cấu trúc hoặc cách hướng dẫn đã phát huy hiệu quả | Exercises, structure or coaching cues that worked |
 | `coach.dieu_can_thay_doi` | Điều cần thay đổi | What to change |
@@ -2047,7 +2047,7 @@ Tổng: 3149 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `coach.quyet_dinh_cho_chu_ky_tiep` | Quyết định cho chu kỳ tiếp theo | Decision for the next cycle |
 | `coach.giu_tang_giam_hoac_doi_cau` | Giữ, tăng, giảm hoặc đổi cấu trúc — và lý do | Keep, increase, decrease or restructure — and why |
 | `coach.ghi_chu_them_tuy_chon` | Ghi chú thêm (tuỳ chọn) | Extra notes (optional) |
-| `coach.xem_lai_va_khoa_tong_ket` | Xem lại và khóa tổng kết | Review and lock |
+| `coach.xem_lai_va_khoa_tong_ket` | Xem lại và khoá tổng kết | Review and lock |
 | `coach.lich_chu_ky` | Lịch chu kỳ | Cycle schedule |
 | `coach.ket_thuc_du_kien` | Kết thúc dự kiến | Planned end |
 | `coach.luu_lich` | Lưu lịch | Save schedule |
@@ -2060,7 +2060,7 @@ Tổng: 3149 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `coach.phu_luc` | Phụ lục | Addenda |
 | `coach.ly_do_2` | Lý do: {p0} | Reason: {p0} |
 | `coach.p_class_small_note_chua_co_9` | <p class="small-note">Chưa có phụ lục.</p> | <p class="small-note">No addenda yet.</p> |
-| `coach.tong_ket_da_khoa` | Tổng kết đã khóa | Locked review |
+| `coach.tong_ket_da_khoa` | Tổng kết đã khoá | Locked review |
 | `coach.buoi` | {p0} / {p1} buổi{p2} | {p0} / {p1} sessions{p2} |
 | `coach.hieu_qua` | Hiệu quả: | Worked: |
 | `coach.can_doi` | Cần đổi: | To change: |
@@ -2070,10 +2070,10 @@ Tổng: 3149 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `coach.them_phu_luc` | Thêm phụ lục | Add addendum |
 | `coach.da_luu_lich_chu_ky` | Đã lưu lịch chu kỳ. | Cycle schedule saved. |
 | `coach.da_luu_quyet_dinh_cua_david` | Đã lưu quyết định của David. Giáo án không bị tự động thay đổi. | David's decision saved. The program doesn't change automatically. |
-| `coach.khoa_ban_tong_ket_nay_sau` | Khóa bản tổng kết này? Sau khi xác nhận không thể sửa nội dung gốc; chỉ có thể thêm phụ lục có lý do. | Lock this review? Once confirmed the original can't be edited; you can only add addenda with a reason. |
-| `coach.khoa_tong_ket` | Khóa tổng kết | Lock review |
-| `coach.chua_khoa` | Chưa khóa | Not yet |
-| `coach.da_khoa_tong_ket_chu_ky` | Đã khóa tổng kết chu kỳ. | Cycle review locked. |
+| `coach.khoa_ban_tong_ket_nay_sau` | Khoá bản tổng kết này? Sau khi xác nhận không thể sửa nội dung gốc; chỉ có thể thêm phụ lục có lý do. | Lock this review? Once confirmed the original can't be edited; you can only add addenda with a reason. |
+| `coach.khoa_tong_ket` | Khoá tổng kết | Lock review |
+| `coach.chua_khoa` | Chưa khoá | Not yet |
+| `coach.da_khoa_tong_ket_chu_ky` | Đã khoá tổng kết chu kỳ. | Cycle review locked. |
 | `coach.da_them_phu_luc_ban_tong` | Đã thêm phụ lục. Bản tổng kết gốc vẫn giữ nguyên. | Addendum added. The original review stays as it was. |
 | `coach.da_luu_tan_suat_tuan_cho` | Đã lưu tần suất tuần cho chu kỳ này. | Weekly frequency saved for this cycle. |
 | `coach.chua_the_sap_xep` | Chưa thể sắp xếp | Couldn't reorder |
@@ -2342,7 +2342,7 @@ Tổng: 3149 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `cj.chua_dat_ngay_du_kien_ket` | Chưa đặt ngày dự kiến kết thúc chu kỳ. | No planned end date for the cycle. |
 | `cj.hay_hoan_thanh_ba_phan_dieu` | Hãy hoàn thành ba phần: điều hiệu quả, điều cần thay đổi và quyết định cho chu kỳ tiếp theo. | Fill in all three parts: what worked, what to change, and the decision for the next cycle. |
 | `cj.chu_ky_hien_tai` | chu kỳ hiện tại | the current cycle |
-| `cj.hay_hoan_thanh_va_khoa_tong` | Hãy hoàn thành và khóa tổng kết “{p0}” trước khi kích hoạt chu kỳ khác. | Complete and lock the review of “{p0}” before activating another cycle. |
+| `cj.hay_hoan_thanh_va_khoa_tong` | Hãy hoàn thành và khoá tổng kết “{p0}” trước khi kích hoạt chu kỳ khác. | Complete and lock the review of “{p0}” before activating another cycle. |
 | `cj.con_canh_bao_dau_nghiem_trong` | Còn {p0} cảnh báo đau nghiêm trọng chưa xử lý. | {p0} serious pain alerts still open. |
 | `cj.buoi_tap_khong_hop_le` | Buổi tập không hợp lệ. | Invalid session. |
 | `cj.day_la_buoi_tap_duy_nhat` | Đây là buổi tập duy nhất còn lại. Ẩn nốt thì học viên mở app ra sẽ không còn gì để tập. | This is the only session left. Hide it and the client will have nothing to train when they open the app. |
@@ -3505,10 +3505,10 @@ Tổng: 3149 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `td.canh_bao_nay_khong_con_ton` | Cảnh báo này không còn tồn tại. | This alert no longer exists. |
 | `td.canh_bao_vua_duoc_cap_nhat` | Cảnh báo vừa được cập nhật ở thiết bị khác. Hãy thử lại. | The alert was just updated on another device. Try again. |
 | `td.chi_co_the_tong_ket_chu` | Chỉ có thể tổng kết chu kỳ đang hoạt động. | Only an active cycle can be reviewed. |
-| `td.tong_ket_chu_ky_da_duoc` | Tổng kết chu kỳ đã được khóa trước đó. | The cycle review was already locked. |
+| `td.tong_ket_chu_ky_da_duoc` | Tổng kết chu kỳ đã được khoá trước đó. | The cycle review was already locked. |
 | `td.snapshot_tong_ket_khong_hop_le` | Snapshot tổng kết không hợp lệ. | Invalid review snapshot. |
 | `td.phu_luc_can_co_noi_dung` | Phụ lục cần có nội dung và lý do. | An appendix needs content and a reason. |
-| `td.tong_ket_chua_duoc_khoa` | Tổng kết chưa được khóa. | The review isn't locked yet. |
+| `td.tong_ket_chua_duoc_khoa` | Tổng kết chưa được khoá. | The review isn't locked yet. |
 | `td.quyet_dinh_deload_khong_hop_le` | Quyết định deload không hợp lệ. | Invalid deload decision. |
 | `td.hay_ghi_ly_do_cho_quyet` | Hãy ghi lý do cho quyết định deload. | Enter a reason for the deload decision. |
 | `td.hay_chon_ngay_du_kien_deload` | Hãy chọn ngày dự kiến deload. | Choose the planned deload date. |
