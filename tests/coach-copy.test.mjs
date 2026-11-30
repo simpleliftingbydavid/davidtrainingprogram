@@ -207,4 +207,21 @@ check('round 4: coach text uses the app tone-mark style (khoá, tiêu hoá, sứ
   assert.doesNotMatch(intake, /tiêu hóa|sức khỏe/);
 });
 
+check('CB7: coach back links use "←", not "◀" (like "← Danh sách học viên")', () => {
+  for (const key of ['exrev.bang_dieu_khien', 'ov.tat_ca_hoc_vien', 'dp.thu_vien_giao_an']) {
+    const re = new RegExp(`'${key.replace('.', '\\.')}': '← `);
+    assert.match(vi, re, `vi ${key}`); assert.match(en, re, `en ${key}`);
+  }
+  for (const page of ['overview.html', 'nutrition-review.html', 'coach-dishes.html', 'meal-plan-intake.html', 'program-library.html', 'dose-planner.html', 'label-foods.html']) {
+    assert.doesNotMatch(read(page), /◀/, page);
+  }
+});
+
+check('CC9: "Cài đặt dinh dưỡng" on Overview uses the CC7 chevron, not "▾"', () => {
+  const css = read('overview.css');
+  assert.doesNotMatch(css, /\.ov-settings-card > summary::after \{[^}]*"▾"/);
+  assert.match(css, /\.ov-settings-card > summary::after \{[^}]*border-right: 2px solid currentColor;[^}]*rotate\(45deg\)/);
+  assert.match(css, /\.ov-settings-card\[open\] > summary::after \{[^}]*rotate\(-135deg\)/);
+});
+
 console.log(`COACH_COPY_OK ${passed} passed`);

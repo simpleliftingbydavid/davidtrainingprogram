@@ -179,8 +179,9 @@ a.ov-trow:focus-visible { outline: 3px solid var(--cu-orange); outline-offset: -
 /* The nutrition settings, folded under the results (2026-11-03). */
 .ov-settings-card > summary { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; cursor: pointer; list-style: none; }
 .ov-settings-card > summary::-webkit-details-marker { display: none; }
-.ov-settings-card > summary::after { content: "▾"; margin-left: auto; color: var(--text-500); transition: transform .15s; }
-.ov-settings-card[open] > summary::after { transform: rotate(180deg); }
+/* CC9 (David duyệt 2026-11-30): mũi tên gập giống CC7 của các trang coach khác, thay cho tam giác "▾". */
+.ov-settings-card > summary::after { content: ""; width: 8px; height: 8px; flex: 0 0 8px; margin: 0 2px 4px auto; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); opacity: .75; color: var(--text-500); }
+.ov-settings-card[open] > summary::after { margin: 4px 2px 0 auto; transform: rotate(-135deg); }
 .ov-settings-now { font-size: var(--dc-fs-xs); color: var(--text-500); }
 .ov-settings-card[open] > summary { margin-bottom: 10px; }
 

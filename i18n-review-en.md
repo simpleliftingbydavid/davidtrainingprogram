@@ -1655,7 +1655,7 @@ Tổng: 3149 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 |---|---|---|
 | `exrev.duyet_bai_tap_moi_david_coaching` | Duyệt bài tập mới — David Coaching | Review new exercises — David Coaching |
 | `exrev.duyet_bai_tap_moi` | Duyệt bài tập mới | Review new exercises |
-| `exrev.bang_dieu_khien` | ◀ Bảng điều khiển | ◀ Dashboard |
+| `exrev.bang_dieu_khien` | ← Bảng điều khiển | ← Dashboard |
 | `exrev.dang_xuat` | Đăng xuất | Log out |
 | `exrev.dang_tai` | Đang tải | Loading |
 | `exrev.danh_cho_coach` | Dành cho coach | For the coach |
@@ -2542,7 +2542,7 @@ Tổng: 3149 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `ov.che_do_xem` | Chế độ xem | View |
 | `ov.dang_tai_du_lieu_hoc_vien` | Đang tải dữ liệu {p0} học viên… | Loading data for {p0} clients… |
 | `ov.ngay` | {p0} ngày | {p0} days |
-| `ov.tat_ca_hoc_vien` | ◀ Tất cả học viên | ◀ All clients |
+| `ov.tat_ca_hoc_vien` | ← Tất cả học viên | ← All clients |
 | `ov.tat_ca_hoc_vien_2` | Tất cả học viên | All clients |
 | `ov.hoc_vien` | học viên · | clients · |
 | `ov.can_chu_y_ngay_gan_nhat` | cần chú ý · {p0} ngày gần nhất | need attention · last {p0} days |
@@ -2777,7 +2777,7 @@ Tổng: 3149 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `dp.vai_sau_face_pull` | Vai sau · face pull | Rear delts · face pull |
 | `dp.bo_dung_giao_an_david_coaching` | Bộ dựng giáo án — David Coaching | Program builder — David Coaching |
 | `dp.bo_dung_giao_an` | Bộ dựng giáo án | Program builder |
-| `dp.thu_vien_giao_an` | ◀ Thư viện giáo án | ◀ Program library |
+| `dp.thu_vien_giao_an` | ← Thư viện giáo án | ← Program library |
 | `dp.chon_muc_tieu_cap_do_kieu` | Chọn mục tiêu, cấp độ, kiểu tập và số buổi mỗi tuần để dựng sẵn bộ khung từ quy tắc của David. Mọi ô đều sửa được. Khi ổn, lưu thành bản nháp cho một học viên: bản nháp chưa kích hoạt và học viên chưa thấy. | Choose a goal, level, training style and sessions per week to build a framework from David's rules. Every field can be edited. When it looks right, save it as a draft for a client: the draft isn't active and the client can't see it. |
 | `dp.cap_do` | Cấp độ | Level |
 | `dp.kieu_tap` | Kiểu tập | Training style |

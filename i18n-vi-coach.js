@@ -2,7 +2,7 @@
 export default {
   'exrev.duyet_bai_tap_moi_david_coaching': 'Duyệt bài tập mới — David Coaching',
   'exrev.duyet_bai_tap_moi': 'Duyệt bài tập mới',
-  'exrev.bang_dieu_khien': '◀ Bảng điều khiển',
+  'exrev.bang_dieu_khien': '← Bảng điều khiển',
   'exrev.dang_xuat': 'Đăng xuất',
   'exrev.dang_tai': 'Đang tải',
   'exrev.danh_cho_coach': 'Dành cho coach',
@@ -867,7 +867,7 @@ export default {
   'ov.che_do_xem': 'Chế độ xem',
   'ov.dang_tai_du_lieu_hoc_vien': 'Đang tải dữ liệu {p0} học viên…',
   'ov.ngay': '{p0} ngày',
-  'ov.tat_ca_hoc_vien': '◀ Tất cả học viên',
+  'ov.tat_ca_hoc_vien': '← Tất cả học viên',
   'ov.tat_ca_hoc_vien_2': 'Tất cả học viên',
   'ov.hoc_vien': 'học viên ·',
   'ov.can_chu_y_ngay_gan_nhat': 'cần chú ý · {p0} ngày gần nhất',
@@ -1099,7 +1099,7 @@ export default {
 
   'dp.bo_dung_giao_an_david_coaching': 'Bộ dựng giáo án — David Coaching',
   'dp.bo_dung_giao_an': 'Bộ dựng giáo án',
-  'dp.thu_vien_giao_an': '◀ Thư viện giáo án',
+  'dp.thu_vien_giao_an': '← Thư viện giáo án',
   'dp.chon_muc_tieu_cap_do_kieu': 'Chọn mục tiêu, cấp độ, kiểu tập và số buổi mỗi tuần để dựng sẵn bộ khung từ quy tắc của David. Mọi ô đều sửa được. Khi ổn, lưu thành bản nháp cho một học viên: bản nháp chưa kích hoạt và học viên chưa thấy.',
   'dp.cap_do': 'Cấp độ',
   'dp.kieu_tap': 'Kiểu tập',
