@@ -96,6 +96,10 @@
   .hb-section > summary::-webkit-details-marker { display:none; }
   .hb-section > summary::after { content:'＋'; color:var(--text-500); font-weight:500; }
   .hb-section[open] > summary::after { content:'–'; }
+  /* CC10 (David duyệt 2026-12-01): khi coach xem, Cẩm nang dùng mũi tên gập như CC7 và như học viên (C4), thay cho "＋/–". */
+  body[data-shell-role="coach"] .hb-section > summary { align-items:center; }
+  body[data-shell-role="coach"] .hb-section > summary::after { content:''; width:8px; height:8px; flex:0 0 8px; margin:0 2px 4px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; color:var(--text-500); transform:rotate(45deg); opacity:.75; }
+  body[data-shell-role="coach"] .hb-section[open] > summary::after { content:''; margin:4px 2px 0; transform:rotate(-135deg); }
   .hb-body { padding:0 18px 18px; max-width:68ch; }
   .hb-body p, .hb-body li { line-height:1.72; color:var(--text-700); font-size:var(--dc-fs-md); }
   .hb-body h4 { margin:20px 0 6px; font-size:var(--dc-fs-md); color:var(--navy-900); }

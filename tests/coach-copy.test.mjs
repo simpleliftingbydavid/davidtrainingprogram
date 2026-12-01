@@ -224,4 +224,11 @@ check('CC9: "Cài đặt dinh dưỡng" on Overview uses the CC7 chevron, not "�
   assert.match(css, /\.ov-settings-card\[open\] > summary::after \{[^}]*rotate\(-135deg\)/);
 });
 
+check('CC10: coach view of the habits handbook uses the chevron, the student keeps C4', () => {
+  const habits = read('habits.html');
+  assert.match(habits, /body\[data-shell-role="coach"\] \.hb-section > summary::after \{[^}]*border-right:2px solid currentColor;[^}]*rotate\(45deg\)/);
+  assert.match(habits, /body\[data-shell-role="coach"\] \.hb-section\[open\] > summary::after \{[^}]*rotate\(-135deg\)/);
+  assert.match(read('client-ui.css'), /body\.client-ui \.hb-section > summary::after,/);
+});
+
 console.log(`COACH_COPY_OK ${passed} passed`);
