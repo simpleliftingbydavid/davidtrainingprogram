@@ -2,7 +2,7 @@
 // adds their own packaged products; their coach can read them; nobody else can do either.
 import { readFileSync } from 'node:fs';
 import { initializeTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
-import { deleteDoc, doc, getDoc, setDoc, updateDoc, serverTimestamp } from 'firebase/firestore';
+import { collection, deleteDoc, doc, getDoc, getDocs, setDoc, updateDoc, serverTimestamp } from 'firebase/firestore';
 
 const projectId = 'demo-david-my-label-foods';
 const rules = readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8');
@@ -57,6 +57,16 @@ try {
     for (const bad of [{ name: '' }, { name: 'x'.repeat(81) }, { unit: 'kg' }, { servingAmount: 0 }, { per100: { ...per100, kcal: null } }, { per100: { ...per100, vitaminC: 1 } }, { image: 'data' }]) {
       await assertFails(setDoc(ref(own, 'bad'), product(bad)));
     }
+  });
+  // Học viên đã thêm (2026-12-01): David xem cả danh sách của từng học viên, chép một sản phẩm vào
+  // danh sách chung (đúng dạng saveLabelFood ghi) và lưu các sản phẩm đã bỏ qua trên doc coach.
+  await check('the coach lists a student products, shares one and remembers the skipped ones', async () => {
+    await assertSucceeds(getDocs(collection(coach, 'students', 'student-1', 'myLabelFoods')));
+    await assertFails(getDocs(collection(otherCoach, 'students', 'student-1', 'myLabelFoods')));
+    const { createdAt, ...shared } = product();
+    await assertSucceeds(setDoc(doc(coach, 'coaches', 'coach-1', 'labelFoods', 'from-client'), { ...shared, createdAt: serverTimestamp() }));
+    await assertSucceeds(updateDoc(doc(coach, 'coaches', 'coach-1'), { dismissedClientLabelFoods: ['student-1/p2'] }));
+    await assertFails(updateDoc(doc(otherCoach, 'coaches', 'coach-1'), { dismissedClientLabelFoods: [] }));
   });
 } finally {
   await env.cleanup();

@@ -97,3 +97,47 @@ export function labelNutrients(per100, amount) {
 
 /** Tên hiển thị: "Sữa tươi không đường · Vinamilk". */
 export const labelFoodTitle = (food) => (food?.brand ? `${food.name} · ${food.brand}` : String(food?.name || ''));
+
+const plain = (value) => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  .replace(/[\u0110\u0111]/g, 'd').toLowerCase().replace(/\s+/g, ' ').trim();
+
+/** Khoá so trùng: tên + hãng + đơn vị, bỏ dấu, không phân biệt hoa thường. */
+export const labelFoodKey = (food) => `${plain(food?.name)}|${plain(food?.brand)}|${food?.unit === 'ml' ? 'ml' : 'g'}`;
+
+/** Khoá "đã bỏ qua" của một sản phẩm khách thêm: mã học viên / mã sản phẩm. */
+export const clientLabelFoodRef = (food) => `${food?.studentId || ''}/${food?.id || ''}`;
+
+/**
+ * Sản phẩm khách tự thêm, chia nhóm cho trang Món theo nhãn của David (2026-12-01).
+ * - pending: chưa có trong danh sách chung (kể cả bản đã ẩn) và David chưa bỏ qua.
+ * - shared: đã có trong danh sách chung (trùng tên, hãng, đơn vị).
+ * - dismissed: David đã bỏ qua.
+ * Khách đã ẩn sản phẩm của mình thì không hiện.
+ */
+export function clientLabelFoodsForReview(clientFoods = [], sharedFoods = [], dismissed = []) {
+  const sharedKeys = new Set(sharedFoods.map(labelFoodKey));
+  const dismissedRefs = new Set(dismissed);
+  const groups = { pending: [], shared: [], dismissed: [] };
+  clientFoods.filter((food) => food && food.name && !food.archived).forEach((food) => {
+    if (sharedKeys.has(labelFoodKey(food))) groups.shared.push(food);
+    else if (dismissedRefs.has(clientLabelFoodRef(food))) groups.dismissed.push(food);
+    else groups.pending.push(food);
+  });
+  return groups;
+}
+
+/** Món theo nhãn để học viên tìm: sản phẩm của mình trước, rồi của David. Sản phẩm David đã đưa vào
+ *  danh sách chung (trùng tên, hãng, đơn vị) chỉ hiện một lần, bản của David (số đã được David xem). */
+export function mergeLabelFoodsForSearch(mine = [], shared = []) {
+  const sharedKeys = new Set(shared.filter((food) => !food.archived).map(labelFoodKey));
+  return [...mine.filter((food) => !sharedKeys.has(labelFoodKey(food))), ...shared];
+}
+
+/** Dữ liệu form (cho normalizeLabelFood) từ một sản phẩm đã lưu: số đã ở dạng 100 g/ml. */
+export function labelFoodRaw(food = {}) {
+  return {
+    name: food.name, brand: food.brand, unit: food.unit,
+    servingLabel: food.servingLabel, servingAmount: food.servingAmount ?? '',
+    basis: 'per100', values: { ...(food.per100 || {}) },
+  };
+}

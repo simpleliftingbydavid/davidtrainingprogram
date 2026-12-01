@@ -3,7 +3,7 @@
 //   node tests/nutrition-label-foods.test.mjs
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { labelFoodTitle, labelNumber, labelNutrients, normalizeLabelFood } from '../nutrition-label-foods.js';
+import { clientLabelFoodRef, clientLabelFoodsForReview, labelFoodKey, labelFoodRaw, labelFoodTitle, labelNumber, labelNutrients, mergeLabelFoodsForSearch, normalizeLabelFood } from '../nutrition-label-foods.js';
 import { copyMeal, dayTotals, entryAmountLabel, frequentFoods, normalizeFoodEntry, searchFoods } from '../nutrition-food-log.js';
 
 let passed = 0;
@@ -80,6 +80,41 @@ check('per100 saved holds only the keys firestore.rules allows', () => {
   assert.ok(result.ok);
   const extra = Object.keys(result.food.per100).filter((key) => !allowed.includes(key));
   assert.deepEqual(extra, [], `keys the rules reject: ${extra.join(', ')}`);
+});
+
+// Khách đã thêm (2026-12-01): David xem sản phẩm học viên tự nhập và chia sẻ cho mọi học viên.
+check('a client product is matched to the shared list by name, brand and unit, ignoring accents and case', () => {
+  assert.equal(labelFoodKey({ name: 'Sữa tươi  không đường', brand: 'Vinamilk', unit: 'ml' }), labelFoodKey({ name: 'sua tuoi khong duong', brand: 'VINAMILK', unit: 'ml' }));
+  assert.notEqual(labelFoodKey({ name: 'Sữa', brand: 'A', unit: 'ml' }), labelFoodKey({ name: 'Sữa', brand: 'A', unit: 'g' }));
+});
+
+check('client products split into waiting, already shared and skipped', () => {
+  const mine = [
+    { id: 'p1', studentId: 's1', name: 'Whey Gold', brand: 'ON', unit: 'g' },
+    { id: 'p2', studentId: 's2', name: 'Sữa chua', brand: 'TH', unit: 'g' },
+    { id: 'p3', studentId: 's2', name: 'Bánh', brand: '', unit: 'g' },
+    { id: 'p4', studentId: 's3', name: 'Ẩn', brand: '', unit: 'g', archived: true },
+  ];
+  const shared = [{ id: 'c1', name: 'whey gold', brand: 'on', unit: 'g', archived: true }];
+  const groups = clientLabelFoodsForReview(mine, shared, ['s2/p3']);
+  assert.deepEqual(groups.pending.map((f) => f.id), ['p2']);
+  assert.deepEqual(groups.shared.map((f) => f.id), ['p1'], 'a hidden shared copy still counts: it does not come back for review');
+  assert.deepEqual(groups.dismissed.map((f) => f.id), ['p3']);
+  assert.equal(clientLabelFoodRef(mine[2]), 's2/p3');
+});
+
+check('sharing saves the client numbers unchanged', () => {
+  const stored = normalizeLabelFood(milkRaw).food;
+  const again = normalizeLabelFood(labelFoodRaw({ ...stored, id: 'x', studentId: 's1', mine: true }));
+  assert.equal(again.ok, true);
+  assert.deepEqual(again.food, stored);
+});
+
+check('in the client search a shared product shows once, as the coach copy', () => {
+  const mine = [{ id: 'm1', name: 'Whey', brand: 'ON', unit: 'g', mine: true }, { id: 'm2', name: 'Bánh', unit: 'g', mine: true }];
+  const shared = [{ id: 'c1', name: 'Whey', brand: 'ON', unit: 'g' }];
+  assert.deepEqual(mergeLabelFoodsForSearch(mine, shared).map((f) => f.id), ['m2', 'c1']);
+  assert.deepEqual(mergeLabelFoodsForSearch(mine, [{ ...shared[0], archived: true }]).map((f) => f.id), ['m1', 'm2', 'c1']);
 });
 
 console.log(`NUTRITION_LABEL_FOODS_OK ${passed} passed`);

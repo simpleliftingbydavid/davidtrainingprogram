@@ -202,7 +202,7 @@ import {
 } from './training-data.js';
 import { createMyProductsSheet } from './label-food-form.js';
 import { callReadFoodLabel } from './label-photo-reader.js';
-import { labelFoodTitle, labelNutrients } from './nutrition-label-foods.js';
+import { labelFoodTitle, labelNutrients, mergeLabelFoodsForSearch } from './nutrition-label-foods.js';
 import {
   MAX_MY_DISHES, MY_DISH_PORTIONS, dishFromMeal, myDishEntries, myDishNutrients, normalizeMyDish, portionLabel, suggestDishName,
 } from './nutrition-my-dishes.js';
@@ -698,8 +698,8 @@ let flTargets = targetsFromPlan(null);
 let flLabelFoods = [];      // món theo nhãn của David (nutrition-label-foods.js)
 let flMyLabelFoods = [];    // Sản phẩm của tôi: sản phẩm đóng gói học viên tự thêm (label-food-form.js)
 let myProductsSheet = null;
-/** Món theo nhãn để tìm: của học viên trước, rồi của David. */
-const allLabelFoods = () => [...flMyLabelFoods, ...flLabelFoods];
+/** Món theo nhãn để tìm: của học viên trước, rồi của David; sản phẩm David đã đưa vào danh sách chung chỉ hiện bản của David. */
+const allLabelFoods = () => mergeLabelFoodsForSearch(flMyLabelFoods, flLabelFoods);
 let flWeights = [];
 let flSave = Promise.resolve();
 let flEditor = null;      // { meal, entryId|null, pick|null, query }

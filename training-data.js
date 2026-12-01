@@ -2442,6 +2442,29 @@ export async function saveLabelFood(coachUid, raw, foodId = null) {
   return ref.id;
 }
 
+/** Sản phẩm các học viên của David tự thêm (2026-12-01), để David xem và đưa vào danh sách chung.
+ *  Học viên nào không đọc được thì bỏ qua, phần còn lại vẫn hiện. */
+export async function listClientLabelFoods(coachUid) {
+  if (!coachUid) return [];
+  const students = await listMyStudents(coachUid);
+  const results = await Promise.allSettled(students.map(async (student) => (await listMyLabelFoods(student.id))
+    .map((food) => ({ ...food, studentId: student.id, studentName: student.displayName || student.email || '' }))));
+  return results.flatMap((result) => (result.status === 'fulfilled' ? result.value : []));
+}
+
+/** Sản phẩm khách thêm mà David đã bỏ qua ("mã học viên/mã sản phẩm"), lưu trên doc coach. */
+export async function getDismissedClientLabelFoods(coachUid) {
+  const snap = await getDoc(doc(db, 'coaches', coachUid));
+  const list = snap.exists() ? snap.data().dismissedClientLabelFoods : null;
+  return Array.isArray(list) ? list.filter((ref) => typeof ref === 'string') : [];
+}
+
+export async function setDismissedClientLabelFoods(coachUid, refs) {
+  const list = [...new Set(refs.filter((ref) => typeof ref === 'string' && ref))].slice(-300);
+  await updateDoc(doc(db, 'coaches', coachUid), { dismissedClientLabelFoods: list });
+  return list;
+}
+
 /** Ẩn (hoặc hiện lại) một sản phẩm: học viên không chọn được nữa, món đã ghi vẫn giữ số liệu. */
 export async function setLabelFoodArchived(coachUid, foodId, archived = true) {
   await updateDoc(doc(db, 'coaches', coachUid, 'labelFoods', foodId), { archived: archived === true, updatedAt: serverTimestamp() });

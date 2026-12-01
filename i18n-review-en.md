@@ -2,7 +2,7 @@
 
 File này được tạo từ `i18n-vi.js` và `i18n-en.js` bằng `node scripts/i18n-review.mjs`. Đừng sửa tay: sửa câu trong `i18n-en.js` rồi chạy lại.
 
-Tổng: 3149 câu. Cần David quyết: 2 chỗ (đánh ⚠).
+Tổng: 3159 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 
 ## ⚠ Cần David quyết
 
@@ -3222,6 +3222,16 @@ Tổng: 3149 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `lfh.ml_do_uong` | ml (đồ uống) | ml (drinks) |
 | `lfh.mot_khau_phan` | 1 khẩu phần | 1 serving |
 | `lfh.san_pham_da_nhap` | Sản phẩm đã nhập | Products entered |
+| `lfh.client.title` | Học viên đã thêm | Added by clients |
+| `lfh.client.intro` | Sản phẩm học viên tự nhập từ nhãn, hiện chỉ người đó dùng. Xem số liệu rồi bấm "Chia sẻ cho mọi học viên" để đưa vào danh sách chung. | Products clients entered from a label; right now only that client uses them. Check the numbers, then tap "Share with all clients" to add one to the shared list. |
+| `lfh.client.by` | Do {name} thêm | Added by {name} |
+| `lfh.client.share` | Chia sẻ cho mọi học viên | Share with all clients |
+| `lfh.client.dismiss` | Bỏ qua | Skip |
+| `lfh.client.undismiss` | Xem lại | Review again |
+| `lfh.client.inList` | Đã có trong danh sách chung | Already in the shared list |
+| `lfh.client.none` | Không còn sản phẩm nào chờ xem. | Nothing waiting for review. |
+| `lfh.client.done` | Đã chia sẻ hoặc bỏ qua ({n}) | Shared or skipped ({n}) |
+| `lfh.client.shared` | Đã chia sẻ "{name}". Mọi học viên tìm thấy khi ghi món. | Shared "{name}". All clients will find it when logging food. |
 | `lfh.gram_do_an` | Gram (đồ ăn) | Grams (food) |
 | `lfh.x.more` |  · thêm {n} chất |  · {n} more nutrients |
 
