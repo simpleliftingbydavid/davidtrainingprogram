@@ -222,6 +222,11 @@ export function fmtDate(value, { year = false, weekday = false, pad = true, time
 
 // Cho các script cổ điển (không import được module này), như rir-calibration-engine.js.
 if (typeof globalThis !== 'undefined') globalThis.dcT = (key, params) => t(key, params);
+// Cho progression-review-core.js (script cổ điển, dùng chung với Cloud Functions): số và ngày theo ngôn ngữ đang dùng.
+if (typeof globalThis !== 'undefined') {
+  globalThis.dcNum = (value) => fmtNumber(value, { maxFrac: 1 });
+  globalThis.dcDate = (iso) => fmtDate(iso);
+}
 
 /** Nút VI / EN. Đặt vào một khung rồi gọi bindLangSwitch(khung). */
 export function langSwitchMarkup() {

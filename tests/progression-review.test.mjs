@@ -125,4 +125,22 @@ check('coach page: card on the Theo dõi tab, filter, opened from the alert; que
   assert.doesNotMatch(read('progression-review-core.js'), /updateDoc|setDoc|addDoc|trainingMax =/, 'chỉ đọc, không đổi giáo án');
 });
 
+check('e1RM numbers and dates follow the page language; the server (no hooks) keeps "177,7" and "23/11"', () => {
+  const rows = [['2026-11-01', 100, 5], ['2026-11-04', 102.5, 5], ['2026-11-07', 105, 5], ['2026-11-10', 107.5, 5]];
+  const server = statusFor(rows).evidence;
+  assert.match(server, /\d+,\d/);
+  assert.match(server, /\(10\/11\)\.$/);
+  globalThis.dcNum = (value) => String(value);
+  globalThis.dcDate = (iso) => `D${iso}`;
+  try {
+    const page = statusFor(rows).evidence;
+    assert.doesNotMatch(page, /\d,\d/);
+    assert.match(page, /\(D2026-11-10\)\.$/);
+  } finally { delete globalThis.dcNum; delete globalThis.dcDate; }
+  assert.equal(statusFor(rows).evidence, server);
+  const i18n = read('i18n.js');
+  assert.match(i18n, /globalThis\.dcNum = \(value\) => fmtNumber\(value, \{ maxFrac: 1 \}\);/);
+  assert.match(i18n, /globalThis\.dcDate = \(iso\) => fmtDate\(iso\);/);
+});
+
 console.log(`PROGRESSION_REVIEW_OK ${passed} passed`);

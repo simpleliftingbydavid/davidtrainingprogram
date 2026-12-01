@@ -50,9 +50,12 @@ function dcTr(key, vi, params = {}) {
     return Number.isFinite(ms) ? ms : 0;
   }
   const vnDay = (ms) => new Date(ms + VN_OFFSET_MS).toISOString().slice(0, 10);
-  const shortDay = (iso) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
+  // Số và ngày theo ngôn ngữ trang: i18n.js đặt globalThis.dcNum / dcDate ("177,7", "23/11" ở tiếng Việt;
+  // "177.7", "Nov 23" ở tiếng Anh). Máy chủ (Cloud Functions) không có hai hàm này nên giữ cách viết cũ.
+  const pageFn = (name) => (typeof globalThis !== 'undefined' && typeof globalThis[name] === 'function' ? globalThis[name] : null);
+  const shortDay = (iso) => { const fmt = pageFn('dcDate'); return fmt ? fmt(iso) : `${iso.slice(8, 10)}/${iso.slice(5, 7)}`; };
   const round1 = (value) => Math.round(value * 10) / 10;
-  const num = (value) => String(round1(value)).replace('.', ',');
+  const num = (value) => { const fmt = pageFn('dcNum'); return fmt ? fmt(round1(value)) : String(round1(value)).replace('.', ','); };
 
   function rirOf(set) {
     if (set?.rir === '' || set?.rir === null || set?.rir === undefined) return 0;
