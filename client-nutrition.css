@@ -263,6 +263,13 @@ body.cu-nutri .cu-week-next p:last-child { margin: 4px 0 0; font-size: var(--dc-
   .cu-fl-micros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .cu-fl-sources { margin: 4px 4px 0; font-size: var(--dc-fs-xs); line-height: 1.5; color: var(--text-500); }
+/* Thẻ "Mới": báo có nút chụp nhãn (2026-12-01). */
+.cu-fl-tip { border: 1.5px solid var(--cu-orange-text); }
+.cu-card p.cu-fl-tip-tag { display: inline-block; margin: 0 0 6px; padding: 2px 10px; border-radius: 999px; background: var(--cu-navy); color: var(--cu-on-navy); font: 800 var(--dc-fs-xs) var(--font); }
+.cu-fl-tip h3 { margin: 0; }
+.cu-fl-tip p:not(.cu-fl-tip-tag) { margin: 6px 0 0; font-size: var(--dc-fs-sm); line-height: 1.5; color: var(--text-700); }
+.cu-fl-tip .cu-fl-meal-actions { margin-top: 12px; }
+.cu-fl-tip .cu-fl-tip-try { background: var(--cu-navy); border-color: var(--cu-navy); color: var(--cu-on-navy); }
 
 /* Món gợi ý (nutrition-dish-suggest.js, 2026-11-04): chọn một món, sửa gram, ghi cả món. */
 .cu-fl-chip.on { background: var(--cu-navy); border-color: var(--cu-navy); color: var(--cu-on-navy); }

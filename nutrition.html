@@ -1196,11 +1196,27 @@ function weightCard() {
   </section>`;
 }
 
+// Thẻ "Mới" (2026-12-01): báo học viên có nút chụp nhãn sản phẩm đóng gói. Hiện đến khi bấm "Đã hiểu"
+// hoặc "Thử ngay" (nhớ trên máy này), và không hiện cho ai đã có sản phẩm của mình.
+const LABEL_TIP_KEY = 'dc.tip.labelPhoto';
+function labelTipSeen() { try { return localStorage.getItem(LABEL_TIP_KEY) === '1'; } catch { return false; } }
+function markLabelTipSeen() { try { localStorage.setItem(LABEL_TIP_KEY, '1'); } catch { /* chế độ riêng tư: chỉ ẩn lần này */ } labelTipHidden = true; }
+let labelTipHidden = false;
+function labelTipMarkup() {
+  if (labelTipHidden || flMyLabelFoods.length || labelTipSeen()) return '';
+  return `<section class="cu-card cu-fl-tip" aria-labelledby="fl-tip-title">
+    <p class="cu-fl-tip-tag">${t('nu.tip.new')}</p>
+    <h3 id="fl-tip-title">${t('nu.tip.labelTitle')}</h3>
+    <p>${t('nu.tip.labelText')}</p>
+    <div class="cu-fl-meal-actions"><button type="button" class="cu-fl-btn cu-fl-tip-try" data-fl-tip-try>${t('nu.tip.try')}</button><button type="button" class="cu-fl-btn" data-fl-tip-ok>${t('nu.tip.ok')}</button></div>
+  </section>`;
+}
+
 function renderFoodLogBody() {
   const root = $('fl-root');
   if (!root) return;
   const totals = flTotals();
-  root.innerHTML = `${FOOD_LOG_MEALS.map((meal) => mealCard(meal, totals)).join('')}
+  root.innerHTML = `${labelTipMarkup()}${FOOD_LOG_MEALS.map((meal) => mealCard(meal, totals)).join('')}
     ${snackCard(totals)}
     ${microCard(totals)}
     ${weightCard()}
@@ -1249,6 +1265,8 @@ function bindFoodLog() {
   }));
   root.querySelector('[data-fl-cancel]')?.addEventListener('click', () => { flEditor = null; renderFoodLogBody(); });
   root.querySelector('[data-fl-myproduct]')?.addEventListener('click', () => openMyProducts());
+  root.querySelector('[data-fl-tip-ok]')?.addEventListener('click', () => { markLabelTipSeen(); renderFoodLogBody(); });
+  root.querySelector('[data-fl-tip-try]')?.addEventListener('click', () => { markLabelTipSeen(); renderFoodLogBody(); openMyProducts(); });
   const search = $('fl-search');
   let searchTimer = null;
   search?.addEventListener('input', () => {

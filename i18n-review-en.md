@@ -2,7 +2,7 @@
 
 File này được tạo từ `i18n-vi.js` và `i18n-en.js` bằng `node scripts/i18n-review.mjs`. Đừng sửa tay: sửa câu trong `i18n-en.js` rồi chạy lại.
 
-Tổng: 3159 câu. Cần David quyết: 2 chỗ (đánh ⚠).
+Tổng: 3164 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 
 ## ⚠ Cần David quyết
 
@@ -1447,6 +1447,11 @@ Tổng: 3159 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `nu.fl.size.M` | Vừa | Regular |
 | `nu.fl.size.L` | Lớn | Large |
 | `nu.fl.sizeNote` | Lớn: tô đặc biệt hoặc đĩa thêm thịt. Ăn 2 tô thì sửa số phần. | Large: a special bowl or a plate with extra meat. Had 2 bowls? Change the number of servings. |
+| `nu.tip.new` | Mới | New |
+| `nu.tip.labelTitle` | Chụp nhãn để ghi đúng số | Snap the label for exact numbers |
+| `nu.tip.labelText` | Sữa, sữa chua, whey, đồ đóng gói… Bấm "+ Thêm món", rồi "+ Sản phẩm đóng gói (chụp nhãn)". Chụp bảng dinh dưỡng trên bao bì, app tự điền số. Lần sau chỉ cần gõ tên để ghi. | Milk, yogurt, whey, packaged food… Tap "+ Add food", then "+ Packaged product (snap the label)". Photograph the nutrition panel and the app fills in the numbers. Next time just type the name to log it. |
+| `nu.tip.try` | Thử ngay | Try it now |
+| `nu.tip.ok` | Đã hiểu | Got it |
 | `nu.cv.logLoadFailed` | Chưa tải được nhật ký ăn uống của học viên. | Couldn't load the client's food log. |
 | `nu.headerBrand` | David Coaching · Dinh dưỡng | David Coaching · Nutrition |
 | `nu.headerCoach` | Dinh dưỡng · {name} | Nutrition · {name} |
