@@ -132,7 +132,9 @@ try {
     assert.equal(step.scheme, 8);
     assert.deepEqual([step.planned.sets, step.planned.reps, step.planned.weight], [5, 10, 22.5], 'the 5 × 10 level carried over');
     assert.deepEqual(step.carriedState, JSON.parse(JSON.stringify(expectedNext('step', 'chest_supported_row', stepSets))));
-    assert.equal(step.carriedState.progressionStep, 4, 'the reps step was passed, so next comes the load');
+    assert.deepEqual(
+      [step.carriedState.progressionStep, step.carriedState.workingWeight, step.carriedState.currentSets, step.carriedState.currentReps],
+      [1, 25, 3, 8], 'every set hit on the load step: more weight, back to 3 × 8, a new cycle');
     assert.deepEqual(outcomes.filter((item) => item.source === 'substitute').map((item) => item.carriedProgression), [true, true, false]);
   });
 
