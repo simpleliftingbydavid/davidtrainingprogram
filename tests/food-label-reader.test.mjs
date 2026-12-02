@@ -147,4 +147,44 @@ await check('web: photos shrink to a 1568 px long edge, errors read plainly, the
   assert.ok(readingSummary({ found: { table: false, name: false } }, 0).length > 10);
 });
 
+await check('Claude replies that give no numbers are told apart, with a short reason the server can log', () => {
+  const reasonOf = (response) => { try { reader.parseResponse(response); return null; } catch (error) { return [error.code, error.reason]; } };
+  const good = JSON.stringify({ nutritionTableFound: false, productNameFound: false, name: null, brand: null, unit: null, basis: null, servingLabel: null, servingAmount: null, values: emptyValues() });
+  assert.deepEqual(reasonOf({ stop_reason: 'refusal', content: [] }), ['failed-precondition', 'refused']);
+  assert.deepEqual(reasonOf({ stop_reason: 'max_tokens', content: [{ type: 'text', text: '{"nutritionTableFound": tr' }] }), ['internal', 'truncated']);
+  assert.deepEqual(reasonOf({ stop_reason: 'end_turn', content: [{ type: 'thinking', thinking: '' }] }), ['internal', 'empty']);
+  assert.deepEqual(reasonOf({ stop_reason: 'end_turn', content: [{ type: 'text', text: 'not json' }] }), ['internal', 'badJson']);
+  // A thinking block before the text (Opus 5.5 always thinks) is fine.
+  assert.equal(reasonOf({ stop_reason: 'end_turn', content: [{ type: 'thinking', thinking: '' }, { type: 'text', text: good }] }), null);
+  // Room for the thinking that Opus 5.5 always does before the JSON.
+  assert.ok(reader.buildRequest([{ mediaType: 'image/jpeg', data: 'QUJD' }]).max_tokens >= 16000);
+});
+
+await check('the Cloud Function sends the reason along and turns unexpected errors into "server", never into "unreadable"', () => {
+  const source = read('functions/index.js');
+  assert.match(source, /throw new HttpsError\(error\.code === 'failed-precondition' \? 'failed-precondition' : 'internal', 'unreadable', \{ reason \}\);/);
+  assert.match(source, /if \(error instanceof HttpsError\) throw error;/);
+  assert.match(source, /throw new HttpsError\('internal', 'server', \{ reason: 'server' \}\);/);
+  assert.match(source, /console\.error\('readFoodLabel: unreadable', \{ uid, reason, stopReason:/);
+});
+
+await check('web: "internal" is split into unreadable / server error / cannot reach the reader', () => {
+  const unreadable = readErrorText({ code: 'functions/failed-precondition' });
+  // The function answered: it read the photo but found no numbers (new server with a reason, and the server deployed today).
+  for (const reason of ['refused', 'truncated', 'empty', 'badJson']) assert.equal(readErrorText({ code: 'functions/internal', message: 'unreadable', details: { reason } }), unreadable, reason);
+  assert.equal(readErrorText({ code: 'functions/internal', message: 'unreadable' }), unreadable);
+  // Unexpected server error.
+  const server = readErrorText({ code: 'functions/internal', message: 'server', details: { reason: 'server' } });
+  assert.notEqual(server, unreadable);
+  assert.equal(readErrorText({ code: 'functions/internal', message: 'INTERNAL' }), server);
+  // What the Firebase SDK gives when the browser cannot reach the function at all (not deployed, CORS, offline).
+  const offline = readErrorText({ code: 'functions/internal', message: 'internal' });
+  assert.notEqual(offline, unreadable);
+  assert.notEqual(offline, server);
+  for (const key of ['lp.err.server', 'lp.err.offline']) {
+    assert.match(read('i18n-vi-nutrition.js'), new RegExp(`'${key.replace(/\./g, '\\.')}': '`), key);
+    assert.match(read('i18n-en-nutrition.js'), new RegExp(`'${key.replace(/\./g, '\\.')}': '`), key);
+  }
+});
+
 console.log(`FOOD_LABEL_READER_OK ${passed} passed`);

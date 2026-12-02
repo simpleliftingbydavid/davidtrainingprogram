@@ -176,7 +176,8 @@ async function reserveRead(db, uid, now = new Date(), limit = MAX_READS_PER_DAY)
 function buildRequest(images) {
   return {
     model: MODEL,
-    max_tokens: 4000,
+    // Opus 5.5 luôn suy nghĩ trước khi trả lời; phần suy nghĩ tính vào max_tokens. 4000 có thể cắt giữa JSON.
+    max_tokens: 16000,
     betas: ['server-side-fallback-2026-07-01'],
     fallbacks: 'default',
     output_config: { effort: 'low', format: { type: 'json_schema', schema: LABEL_SCHEMA } },
@@ -190,12 +191,17 @@ function buildRequest(images) {
   };
 }
 
-/** Lấy JSON từ câu trả lời của Claude. */
+/**
+ * Lấy JSON từ câu trả lời của Claude. Lỗi có code (mã gửi về app) và reason (lý do ngắn, ghi log được):
+ * refused (Claude từ chối), truncated (hết max_tokens giữa chừng), empty (không có chữ), badJson (JSON hỏng).
+ */
 function parseResponse(response) {
-  if (response?.stop_reason === 'refusal') throw Object.assign(new Error('refusal'), { code: 'failed-precondition' });
+  const fail = (code, reason) => { throw Object.assign(new Error(reason), { code, reason }); };
+  if (response?.stop_reason === 'refusal') fail('failed-precondition', 'refused');
+  if (response?.stop_reason === 'max_tokens') fail('internal', 'truncated');
   const textBlock = (response?.content || []).find((block) => block.type === 'text');
-  if (!textBlock) throw Object.assign(new Error('no text'), { code: 'internal' });
-  return JSON.parse(textBlock.text);
+  if (!textBlock) fail('internal', 'empty');
+  try { return JSON.parse(textBlock.text); } catch (error) { return fail('internal', 'badJson'); }
 }
 
 module.exports = {

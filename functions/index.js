@@ -574,6 +574,17 @@ const ANTHROPIC_API_KEY = defineSecret('ANTHROPIC_API_KEY');
 exports.readFoodLabel = onCall({
   region: 'asia-southeast1', timeoutSeconds: 90, memory: '512MiB', secrets: [ANTHROPIC_API_KEY],
 }, async (request) => {
+  try {
+    return await readFoodLabelFor(request);
+  } catch (error) {
+    if (error instanceof HttpsError) throw error;
+    // Lỗi bất ngờ: chỉ ghi loại lỗi, không ghi ảnh hay nội dung nhãn. App báo "lỗi máy chủ" thay vì "không đọc được nhãn".
+    console.error('readFoodLabel: unexpected error', { uid: request.auth?.uid || null, name: error?.name || null, code: error?.code || null });
+    throw new HttpsError('internal', 'server', { reason: 'server' });
+  }
+});
+
+async function readFoodLabelFor(request) {
   const uid = request.auth?.uid;
   if (!uid) throw new HttpsError('unauthenticated', 'login');
   const [coach, student] = await Promise.all([db.doc(`coaches/${uid}`).get(), db.doc(`students/${uid}`).get()]);
@@ -601,7 +612,9 @@ exports.readFoodLabel = onCall({
   });
   let raw;
   try { raw = foodLabel.parseResponse(response); } catch (error) {
-    throw new HttpsError(error.code === 'failed-precondition' ? 'failed-precondition' : 'internal', 'unreadable');
+    const reason = error.reason || 'badJson';
+    console.error('readFoodLabel: unreadable', { uid, reason, stopReason: response?.stop_reason ?? null });
+    throw new HttpsError(error.code === 'failed-precondition' ? 'failed-precondition' : 'internal', 'unreadable', { reason });
   }
   return { ...foodLabel.normalizeLabelReading(raw), quota };
-});
+}

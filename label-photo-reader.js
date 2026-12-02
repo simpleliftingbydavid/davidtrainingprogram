@@ -49,12 +49,27 @@ function loadImage(file) {
   });
 }
 
-/** Lời báo cho từng mã lỗi của Cloud Function. */
+/** Lý do máy chủ gửi kèm khi đã gọi Claude xong mà không ra số (functions/food-label-reader.js parseResponse). */
+const UNREADABLE_REASONS = new Set(['refused', 'truncated', 'empty', 'badJson']);
+
+/**
+ * Lời báo cho từng mã lỗi của Cloud Function.
+ * Mã "internal" có ba nguồn, phải tách ra (trước đây đều báo "Chưa đọc được nhãn này"):
+ * - máy chủ đọc xong mà không ra số: message "unreadable" hoặc details.reason trong UNREADABLE_REASONS;
+ * - lỗi bất ngờ trên máy chủ: details.reason "server" (hoặc message "INTERNAL" của Firebase);
+ * - trình duyệt không gọi được hàm (hàm chưa deploy, chặn CORS, mất mạng): Firebase SDK báo message "internal", không có details.
+ */
 export function readErrorText(error) {
   const code = String(error?.code || '').replace(/^functions\//, '');
+  const reason = error?.details?.reason;
   if (code === 'resource-exhausted') return t('lp.err.quota', { n: error?.details?.limit ?? 10 });
   if (code === 'invalid-argument') return t('lp.err.image');
-  if (code === 'failed-precondition' || code === 'internal') return t('lp.err.unreadable');
+  if (code === 'failed-precondition') return t('lp.err.unreadable');
+  if (code === 'internal') {
+    if (UNREADABLE_REASONS.has(reason) || error?.message === 'unreadable') return t('lp.err.unreadable');
+    if (reason === 'server' || error?.message === 'INTERNAL') return t('lp.err.server');
+    return t('lp.err.offline');
+  }
   if (code === 'unavailable' || code === 'deadline-exceeded') return t('lp.err.busy');
   if (code === 'not-found') return t('lp.err.notReady');
   if (code === 'unauthenticated' || code === 'permission-denied') return t('lp.err.rights');
@@ -172,7 +187,7 @@ export function bindPhotoBar(root, { form, call }) {
       picked.nutrition = null; picked.front = null;
       root.querySelectorAll('[data-lp-input]').forEach((input) => { input.value = ''; });
     } catch (error) {
-      console.error('readFoodLabel', error?.code || error);
+      console.error('readFoodLabel', error?.code || error, error?.message || '', error?.details?.reason || '');
       status.textContent = readErrorText(error);
     } finally {
       refresh();

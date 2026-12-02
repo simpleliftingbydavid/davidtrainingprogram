@@ -364,6 +364,8 @@ export default {
   'lp.err.busy': 'Dịch vụ đọc nhãn đang bận. Thử lại sau ít phút.',
   'lp.err.notReady': 'Chức năng đọc nhãn chưa được bật. Báo David giúp nhé.',
   'lp.err.rights': 'Hãy đăng nhập lại rồi thử.',
+  'lp.err.server': 'Máy chủ đọc nhãn gặp lỗi. Thử lại sau ít phút hoặc nhập tay.',
+  'lp.err.offline': 'Chưa kết nối được chức năng đọc nhãn. Kiểm tra mạng rồi thử lại; nếu vẫn vậy, báo David giúp nhé.',
   'lp.err.generic': 'Không đọc được nhãn lúc này. Thử lại hoặc nhập tay.',
   'lp.f.kcal': 'Calo (kcal)',
   'lp.f.protein': 'Đạm (g)',
