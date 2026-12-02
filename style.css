@@ -856,3 +856,5 @@ td strong { color: var(--text-900); }
   padding-left: 20px;
   margin: 28px 0 0;
 }
+/* Món học viên cần thêm (2026-12-02): dòng dẫn tới Món theo nhãn trong khung chuông. */
+a.notification-item.notification-food { text-decoration:none; }

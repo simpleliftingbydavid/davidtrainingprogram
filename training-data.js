@@ -2452,6 +2452,42 @@ export async function listClientLabelFoods(coachUid) {
   return results.flatMap((result) => (result.status === 'fulfilled' ? result.value : []));
 }
 
+// ---- Món học viên cần thêm (2026-12-02, food-requests.js) ----
+
+/** Yêu cầu thêm món của một học viên, mới nhất trước. */
+export async function listMyFoodRequests(studentUid) {
+  if (!studentUid) return [];
+  const snap = await getDocs(collection(db, 'students', studentUid, 'foodRequests'));
+  return snap.docs.map((d) => ({ id: d.id, ...d.data() }))
+    .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+}
+
+/** Học viên gửi một yêu cầu. data từ newFoodRequest(). Trả về id. */
+export async function sendFoodRequest(studentUid, data) {
+  const ref = await addDoc(collection(db, 'students', studentUid, 'foodRequests'), {
+    query: String(data.query || ''), note: String(data.note || ''), status: 'open',
+    coachReply: '', handledAt: null, createdAt: serverTimestamp(),
+  });
+  return ref.id;
+}
+
+/** Mọi yêu cầu của các học viên của coach, kèm studentId và studentName. Học viên nào lỗi thì bỏ qua. */
+export async function listCoachFoodRequests(coachUid) {
+  if (!coachUid) return [];
+  const students = await listMyStudents(coachUid);
+  const results = await Promise.allSettled(students.map(async (student) => (await listMyFoodRequests(student.id))
+    .map((item) => ({ ...item, studentId: student.id, studentName: student.displayName || student.email || '' }))));
+  return results.flatMap((result) => (result.status === 'fulfilled' ? result.value : []));
+}
+
+/** Coach đánh dấu một yêu cầu: status 'added' | 'skipped' | 'open' (mở lại), kèm lời trả lời ngắn. */
+export async function setFoodRequestStatus(studentId, requestId, status, coachReply = '') {
+  await updateDoc(doc(db, 'students', studentId, 'foodRequests', requestId), {
+    status, coachReply: String(coachReply || '').slice(0, 200),
+    handledAt: status === 'open' ? null : serverTimestamp(),
+  });
+}
+
 /** Sản phẩm khách thêm mà David đã bỏ qua ("mã học viên/mã sản phẩm"), lưu trên doc coach. */
 export async function getDismissedClientLabelFoods(coachUid) {
   const snap = await getDoc(doc(db, 'coaches', coachUid));

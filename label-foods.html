@@ -55,6 +55,14 @@
   .lf-item .lf-who { display:inline-block; margin-top:4px; font-size:var(--dc-fs-xs, 12px); font-weight:700; color:var(--text-500); }
   .lf-clients-more { margin-top:10px; }
   .lf-clients-more summary { cursor:pointer; font-weight:700; color:var(--text-500); }
+  /* Món học viên cần thêm (2026-12-02) */
+  .lf-req-main { flex:1 1 280px; min-width:0; }
+  .lf-req-main h4 { overflow-wrap:anywhere; }
+  .lf-req-notes { list-style:none; margin:6px 0 0; padding:0; }
+  .lf-req-notes li { margin-top:4px; font-size:var(--dc-fs-sm); color:var(--text-700); overflow-wrap:anywhere; }
+  .lf-req-reply { width:100%; box-sizing:border-box; margin-top:10px; padding:9px 12px; border-radius:10px; border:1.5px solid var(--border); font:inherit; font-size:var(--dc-fs-sm); background:var(--surface); }
+  .lf-req-state { display:block; margin-top:6px; font-size:var(--dc-fs-sm); color:var(--text-700); }
+  .lf-req .lf-item-actions { align-self:flex-end; flex-wrap:wrap; }
   @media (max-width:620px) { .lf-grid, .lf-grid.four { grid-template-columns:repeat(2, minmax(0,1fr)); } }
 </style>
 <link rel="stylesheet" href="polish.css">
@@ -77,6 +85,16 @@
   <span class="eyebrow" data-i18n="cdh.dinh_duong">Dinh dưỡng</span>
   <h1 style="font-size:var(--dc-fs-xl);" data-i18n="lfh.mon_theo_nhan_dinh_duong">Món theo nhãn dinh dưỡng</h1>
   <p class="small-note" style="margin:-6px 0 20px;" data-i18n="lfh.san_pham_dong_goi_hoc_vien">Sản phẩm đóng gói học viên hay dùng (sữa, sữa chua, ức gà đóng gói, whey…), nhập đúng số trên nhãn của nhà sản xuất. Học viên của bạn thấy các sản phẩm này đầu tiên khi tìm món ở chế độ chi tiết.</p>
+
+  <section class="lf-clients lf-requests" id="lf-requests" hidden>
+    <h3><span data-i18n="lfh.req.title">Món học viên cần thêm</span> <span class="small-note" id="lf-req-count"></span></h3>
+    <p class="small-note" style="margin:0 0 12px;" data-i18n="lfh.req.intro">Học viên tìm món mà app chưa có. Thêm món ở trang này (đồ đóng gói) hoặc ở Món gợi ý, rồi bấm "Đã thêm" để báo lại học viên.</p>
+    <div id="lf-req-list"></div>
+    <details class="lf-clients-more" id="lf-req-done-wrap" hidden>
+      <summary id="lf-req-done-summary"></summary>
+      <div id="lf-req-done-list"></div>
+    </details>
+  </section>
 
   <form class="card lf-form" id="lf-form" novalidate>
     <h3 id="lf-form-title" data-i18n-init="lfh.them_san_pham">Thêm sản phẩm</h3>
@@ -147,11 +165,12 @@
 
 <script type="module">
 import { auth } from './firebase-init.js';
-import { t, fmtNumber } from './i18n.js';
+import { t, fmtDate, fmtNumber } from './i18n.js';
 import { mountAppShell } from './app-shell.js';
 import { toast } from './app-dialog.js';
 import { onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js';
-import { getMyRole, listLabelFoods, saveLabelFood, setLabelFoodArchived, listClientLabelFoods, getDismissedClientLabelFoods, setDismissedClientLabelFoods } from './training-data.js';
+import { getMyRole, listLabelFoods, saveLabelFood, setLabelFoodArchived, listClientLabelFoods, getDismissedClientLabelFoods, setDismissedClientLabelFoods, listCoachFoodRequests, setFoodRequestStatus } from './training-data.js';
+import { MAX_REPLY, groupFoodRequests, timeMs } from './food-requests.js';
 import { labelFoodTitle, labelNutrients, normalizeLabelFood, clientLabelFoodsForReview, clientLabelFoodRef, labelFoodRaw } from './nutrition-label-foods.js';
 import { NUTRIENT_KEYS } from './nutrition-composition.js';
 import { redirectForUnexpectedRole } from './auth-session-utils.js';
@@ -180,6 +199,7 @@ onAuthStateChanged(auth, async (user) => {
     coachUid = user.uid;
     await refresh();
     loadClients();
+    loadRequests();
     $('boot-status').style.display = 'none';
     $('app-content').style.display = 'block';
   } catch (error) {
@@ -204,6 +224,83 @@ async function loadClients() {
   dismissedRefs = dismissedResult.status === 'fulfilled' ? dismissedResult.value : [];
   renderClients();
 }
+
+// ---- Món học viên cần thêm (2026-12-02, food-requests.js) ----
+let foodRequests = [];
+
+/** Tải một lần lúc mở trang; lỗi thì chỉ ẩn mục này. */
+async function loadRequests() {
+  try { foodRequests = await listCoachFoodRequests(coachUid); }
+  catch (error) { console.error(error); foodRequests = []; }
+  renderRequests();
+  if (location.hash === '#lf-requests' && !$('lf-requests').hidden) $('lf-requests').scrollIntoView({ block: 'start' });
+}
+
+const vnIso = (ms) => new Date(ms + 7 * 3600 * 1000).toISOString().slice(0, 10);
+
+function requestMarkup(group) {
+  const open = group.status === 'open';
+  const people = open ? group.open : group.items;
+  const names = [...new Set(people.map((item) => item.studentName || t('workout.clientFallback')))];
+  const notes = people.filter((item) => item.note);
+  const quiet = names.filter((name) => !notes.some((item) => (item.studentName || t('workout.clientFallback')) === name));
+  const lastMs = open ? timeMs(group.open[0]?.createdAt) : timeMs(group.handled[0]?.handledAt);
+  return `<div class="lf-item lf-req" data-req-key="${escapeHtml(group.key)}">
+    <div class="lf-req-main">
+      <h4>“${escapeHtml(group.query)}”</h4>
+      <p><small>${t(names.length === 1 ? 'lfh.req.meta1' : 'lfh.req.meta', { n: names.length, date: lastMs ? fmtDate(vnIso(lastMs)) : '' })}</small></p>
+      <ul class="lf-req-notes">
+        ${notes.map((item) => `<li><b>${escapeHtml(item.studentName || t('workout.clientFallback'))}:</b> ${escapeHtml(item.note)}</li>`).join('')}
+        ${quiet.length ? `<li>${t('lfh.req.from', { names: escapeHtml(quiet.join(', ')) })}</li>` : ''}
+      </ul>
+      ${open ? `<input type="text" class="lf-req-reply" maxlength="${MAX_REPLY}" placeholder="${t('lfh.req.replyPh')}" aria-label="${t('lfh.req.replyPh')}">`
+        : `<span class="lf-req-state">${t(group.status === 'added' ? 'lfh.req.wasAdded' : 'lfh.req.wasSkipped')}${group.reply ? ` · ${escapeHtml(group.reply)}` : ''}</span>`}
+    </div>
+    <div class="lf-item-actions">
+      ${open ? `<button type="button" class="btn btn-primary" data-req-set="added">${t('lfh.req.added')}</button><button type="button" class="btn btn-outline" data-req-set="skipped">${t('lfh.client.dismiss')}</button>`
+        : `<button type="button" class="btn btn-outline" data-req-set="open">${t('lfh.client.undismiss')}</button>`}
+    </div>
+  </div>`;
+}
+
+function renderRequests() {
+  const groups = groupFoodRequests(foodRequests);
+  const open = groups.filter((group) => group.status === 'open');
+  const done = groups.filter((group) => group.status !== 'open');
+  $('lf-requests').hidden = !groups.length;
+  $('lf-req-count').textContent = open.length ? `(${open.length})` : '';
+  $('lf-req-list').innerHTML = open.length ? open.map(requestMarkup).join('') : `<p class="small-note">${t('lfh.req.none')}</p>`;
+  $('lf-req-done-wrap').hidden = !done.length;
+  $('lf-req-done-summary').textContent = t('lfh.req.done', { n: done.length });
+  $('lf-req-done-list').innerHTML = done.map(requestMarkup).join('');
+}
+
+$('lf-requests').addEventListener('click', async (event) => {
+  const button = event.target.closest('[data-req-set]');
+  if (!button || button.disabled) return;
+  const item = button.closest('[data-req-key]');
+  const group = groupFoodRequests(foodRequests).find((g) => g.key === item.dataset.reqKey);
+  if (!group) return;
+  const status = button.dataset.reqSet;
+  const reply = status === 'open' ? '' : (item.querySelector('.lf-req-reply')?.value || '').trim().slice(0, MAX_REPLY);
+  const targets = status === 'open' ? group.handled : group.open;
+  item.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+  const results = await Promise.allSettled(targets.map((request) => setFoodRequestStatus(request.studentId, request.id, status, reply)));
+  const now = new Date();
+  results.forEach((result, index) => {
+    if (result.status !== 'fulfilled') return;
+    const request = targets[index];
+    Object.assign(request, { status, coachReply: reply, handledAt: status === 'open' ? null : now });
+  });
+  const failed = results.filter((result) => result.status === 'rejected');
+  if (failed.length) {
+    console.error(failed[0].reason);
+    toast(t('cdh.chua_luu_duoc', { p0: failed[0].reason?.message || '' }), 'error');
+  } else if (status !== 'open') {
+    toast(t(status === 'added' ? 'lfh.req.toastAdded' : 'lfh.req.toastSkipped', { q: group.query }), 'success');
+  }
+  renderRequests();
+});
 
 // ---- Chụp nhãn để điền sẵn (label-photo-reader.js) ----
 $('lf-form-title').insertAdjacentHTML('afterend', photoBarMarkup());

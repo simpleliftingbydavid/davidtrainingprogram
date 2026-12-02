@@ -331,3 +331,18 @@ body.cu-nutri :where(.cu-fl-chip)::before {
 
 /* Giảm chuyển động (rà theo "reduced-motion", 2026-11-25): thanh tiến độ không chạy hiệu ứng. */
 @media (prefers-reduced-motion: reduce) { .cu-n-track span { transition: none; } }
+
+/* Món học viên cần thêm (2026-12-02): tìm không ra thì báo David; David xử lý xong thì có dòng báo lại. */
+.cu-fl-ask { margin-top: 10px; }
+.cu-fl-ask-btn { width: 100%; text-align: left; overflow-wrap: anywhere; padding: 10px 16px; line-height: 1.35; }
+.cu-fl-ask.is-open { padding: 12px; border: 1.5px solid var(--border); border-radius: 14px; background: var(--surface); }
+.cu-fl-ask-title { margin: 0 !important; font: 700 var(--dc-fs-sm) var(--font); color: var(--cu-navy); overflow-wrap: anywhere; }
+.cu-fl-ask-note { display: block; width: 100%; box-sizing: border-box; min-height: 64px; margin-top: 8px; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--cu-navy); font: 500 var(--dc-fs-sm) var(--font); resize: vertical; }
+.cu-fl-ask-send { background: var(--cu-navy); border-color: var(--cu-navy); color: var(--cu-on-navy); }
+.cu-fl-ask-send:disabled { opacity: .6; cursor: default; }
+.cu-fl-ask-error { margin: 8px 0 0 !important; font-size: var(--dc-fs-sm); color: var(--caution-text); }
+.cu-fl-ask-done { margin: 10px 0 0 !important; font-size: var(--dc-fs-sm); color: var(--cu-navy); }
+.cu-fl-notice { display: flex; align-items: flex-start; gap: 10px; border: 1.5px solid var(--cu-orange-text); }
+.cu-fl-notice p { flex: 1; margin: 0 !important; font-size: var(--dc-fs-sm); line-height: 1.5; color: var(--cu-navy); overflow-wrap: anywhere; }
+.cu-fl-notice-reply { display: block; margin-top: 4px; color: var(--text-700); }
+.cu-fl-notice-close { flex: none; width: 44px; height: 44px; margin: -10px -10px -10px 0; border: 0; background: transparent; color: var(--text-500); font: 400 var(--dc-fs-2xl)/1 var(--font); cursor: pointer; }

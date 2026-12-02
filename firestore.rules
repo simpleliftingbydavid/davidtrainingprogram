@@ -571,6 +571,30 @@ service cloud.firestore {
         allow update: if isStudent(studentId) && validLabelFood()
           && request.resource.data.createdAt == resource.data.createdAt;
       }
+      // Món học viên cần thêm (2026-12-02): học viên tìm món không có thì báo David.
+      // Học viên tạo và đọc yêu cầu của mình; coach của học viên đọc và đánh dấu đã thêm / bỏ qua.
+      // Không ai xoá. Chặn gửi trùng và giới hạn mỗi ngày làm ở app (food-requests.js).
+      match /foodRequests/{requestId} {
+        allow read: if canAccessStudent(studentId);
+        allow create: if isStudent(studentId)
+          && request.resource.data.keys().hasOnly(['query', 'note', 'status', 'coachReply', 'handledAt', 'createdAt'])
+          && request.resource.data.keys().hasAll(['query', 'note', 'status', 'coachReply', 'handledAt', 'createdAt'])
+          && request.resource.data.query is string
+          && request.resource.data.query.size() > 0 && request.resource.data.query.size() <= 60
+          && request.resource.data.note is string && request.resource.data.note.size() <= 200
+          && request.resource.data.status == 'open'
+          && request.resource.data.coachReply == ''
+          && request.resource.data.handledAt == null
+          && request.resource.data.createdAt == request.time;
+        allow update: if isAssignedCoach(studentId)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'coachReply', 'handledAt'])
+          && request.resource.data.status in ['open', 'added', 'skipped']
+          && request.resource.data.coachReply is string && request.resource.data.coachReply.size() <= 200
+          && (request.resource.data.status == 'open'
+            ? request.resource.data.handledAt == null
+            : request.resource.data.handledAt == request.time);
+        allow delete: if false;
+      }
       // Thiết bị nhận lời nhắc ghi dinh dưỡng (2026-11-04): của chính học viên.
       match /notificationDevices/{deviceId} {
         allow read, delete: if isStudent(studentId);

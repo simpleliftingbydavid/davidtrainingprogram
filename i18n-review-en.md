@@ -2,7 +2,7 @@
 
 File này được tạo từ `i18n-vi.js` và `i18n-en.js` bằng `node scripts/i18n-review.mjs`. Đừng sửa tay: sửa câu trong `i18n-en.js` rồi chạy lại.
 
-Tổng: 3166 câu. Cần David quyết: 2 chỗ (đánh ⚠).
+Tổng: 3193 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 
 ## ⚠ Cần David quyết
 
@@ -1334,6 +1334,19 @@ Tổng: 3166 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `nu.fl.kept` | Đã lưu "{name}" vào món của tôi. | Saved "{name}" to my dishes. |
 | `nu.fl.keepFailed` | Chưa lưu được món. Kiểm tra kết nối rồi thử lại. | Couldn't save the dish. Check your connection and try again. |
 | `nu.fl.noResults` | Không thấy món này. Thử tên ngắn hơn, hoặc chọn món gần giống. | No match. Try a shorter name, or pick something similar. |
+| `nu.fr.ask` | Báo David thêm “{q}” | Ask David to add “{q}” |
+| `nu.fr.notePh` | Ghi thêm nếu muốn: quán nào, ăn bao nhiêu… | Add a note if you like: which place, how much… |
+| `nu.fr.noteAria` | Ghi chú cho David | Note for David |
+| `nu.fr.send` | Gửi David | Send to David |
+| `nu.fr.sending` | Đang gửi… | Sending… |
+| `nu.fr.sent` | Đã gửi David. Trong lúc chờ, hãy ghi tạm một món gần giống. | Sent to David. Meanwhile, log something similar. |
+| `nu.fr.duplicate` | Bạn đã báo món này, David đang xem. | You've already asked for this one. David is on it. |
+| `nu.fr.daily` | Hôm nay bạn đã báo đủ {n} món. Mai báo tiếp nhé. | You've asked for {n} foods today. You can ask for more tomorrow. |
+| `nu.fr.failed` | Chưa gửi được. Kiểm tra mạng rồi thử lại. | Couldn't send. Check your connection and try again. |
+| `nu.fr.added` | David đã thêm “{q}”. Giờ tìm là có. | David added “{q}”. Search for it now. |
+| `nu.fr.skipped` | David đã xem món “{q}” bạn báo. | David has seen “{q}”, the food you asked for. |
+| `nu.fr.reply` | David nhắn: {reply} | David says: {reply} |
+| `nu.fr.close` | Đóng | Close |
 | `nu.fl.streetTag` | Món ăn ngoài · ước tính | Eating out · estimate |
 | `nu.fl.noDishes` | Không có món nào khớp. Thử chữ khác. | No matching dishes. Try another word. |
 | `nu.fl.about` | khoảng {kcal} kcal · {p} g đạm | about {kcal} kcal · {p} g protein |
@@ -2287,6 +2300,7 @@ Tổng: 3166 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `coach.xem_them_20_buoi` | Xem thêm 20 buổi | Show 20 more sessions |
 | `coach.tab_track` | Theo dõi | Tracking |
 | `coach.goal_label` | Mục tiêu | Goal |
+| `coach.fr.bell` | Món học viên cần thêm ({n}) | Foods clients asked for ({n}) |
 | `coach.cach_tinh` | Cách tính | How it is measured |
 
 ## cj
@@ -3229,6 +3243,19 @@ Tổng: 3166 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `lfh.ml_do_uong` | ml (đồ uống) | ml (drinks) |
 | `lfh.mot_khau_phan` | 1 khẩu phần | 1 serving |
 | `lfh.san_pham_da_nhap` | Sản phẩm đã nhập | Products entered |
+| `lfh.req.title` | Món học viên cần thêm | Foods clients asked for |
+| `lfh.req.intro` | Học viên tìm món mà app chưa có. Thêm món ở trang này (đồ đóng gói) hoặc ở Món gợi ý, rồi bấm "Đã thêm" để báo lại học viên. | Clients searched for foods the app doesn't have yet. Add them here (packaged products) or in Suggested dishes, then tap "Added" to let the client know. |
+| `lfh.req.meta` | {n} học viên · {date} | {n} clients · {date} |
+| `lfh.req.meta1` | 1 học viên · {date} | 1 client · {date} |
+| `lfh.req.from` | Từ: {names} | From: {names} |
+| `lfh.req.replyPh` | Trả lời học viên (không bắt buộc) | Reply to the client (optional) |
+| `lfh.req.added` | Đã thêm | Added |
+| `lfh.req.wasAdded` | Đã thêm | Added |
+| `lfh.req.wasSkipped` | Đã bỏ qua | Skipped |
+| `lfh.req.none` | Không còn món nào chờ thêm. | No foods waiting to be added. |
+| `lfh.req.done` | Đã thêm hoặc bỏ qua ({n}) | Added or skipped ({n}) |
+| `lfh.req.toastAdded` | Đã báo học viên: “{q}” đã có. | Client told: “{q}” is now available. |
+| `lfh.req.toastSkipped` | Đã bỏ qua “{q}”. | Skipped “{q}”. |
 | `lfh.client.title` | Học viên đã thêm | Added by clients |
 | `lfh.client.intro` | Sản phẩm học viên tự nhập từ nhãn, hiện chỉ người đó dùng. Xem số liệu rồi bấm "Chia sẻ cho mọi học viên" để đưa vào danh sách chung. | Products clients entered from a label; right now only that client uses them. Check the numbers, then tap "Share with all clients" to add one to the shared list. |
 | `lfh.client.by` | Do {name} thêm | Added by {name} |

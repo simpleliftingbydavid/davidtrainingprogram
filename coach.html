@@ -727,7 +727,8 @@ import {
   getExerciseNote, subscribeCoachNotifications, markCoachNotificationRead, markAllCoachNotificationsRead,
   getHabitPlan, listHabitLogs, setStudentNickname,
 } from './training-data.js';
-import { saveLoadJumpSettings } from './training-data.js';
+import { saveLoadJumpSettings, listCoachFoodRequests } from './training-data.js';
+import { groupFoodRequests } from './food-requests.js';
 import {
   PROGRESSION_MODE, REVERSE_PYRAMID_SET_RANGE, SCHEME, getInitialPrescription, nextReversePyramidSet, progressionStepsForSchemeParams,
   skillProgressionInfo, validateReversePyramidSets,
@@ -849,17 +850,32 @@ function notificationTime(value) {
   return date ? date.toLocaleString(locale(), { dateStyle: 'short', timeStyle: 'short' }) : t('notes.justNow');
 }
 
+// Món học viên cần thêm (2026-12-02): đếm vào chuông, một dòng dẫn tới Món theo nhãn.
+let openFoodRequestGroups = [];
+async function loadFoodRequestsForBell() {
+  try { openFoodRequestGroups = groupFoodRequests(await listCoachFoodRequests(coachUid)).filter((group) => group.status === 'open'); }
+  catch (error) { console.warn('Chưa tải được món học viên cần thêm:', error); openFoodRequestGroups = []; }
+  renderCoachNotifications();
+}
+
+function foodRequestBellItem() {
+  const n = openFoodRequestGroups.length;
+  if (!n) return '';
+  const names = openFoodRequestGroups.slice(0, 3).map((group) => `“${escapeHtml(group.query)}”`).join(', ');
+  return `<a class="notification-item unread notification-food" href="label-foods.html#lf-requests"><span class="notification-item-title"><span>${t('coach.fr.bell', { n })}</span></span><p>${names}${n > 3 ? '…' : ''}</p></a>`;
+}
+
 function renderCoachNotifications() {
-  const unread = unreadNotificationCount(coachNotifications);
+  const unread = unreadNotificationCount(coachNotifications) + openFoodRequestGroups.length;
   $('notification-count').hidden = unread === 0;
   $('notification-count').textContent = unread > 99 ? '99+' : String(unread);
-  $('notification-mark-all').disabled = unread === 0;
+  $('notification-mark-all').disabled = unreadNotificationCount(coachNotifications) === 0;
   const root = $('notification-list');
   if (!coachNotifications.length) {
-    root.innerHTML = t('coach.p_class_notification_empty_chua_co');
+    root.innerHTML = foodRequestBellItem() || t('coach.p_class_notification_empty_chua_co');
     return;
   }
-  root.innerHTML = '';
+  root.innerHTML = foodRequestBellItem();
   coachNotifications.forEach((item) => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -909,6 +925,7 @@ function initializeNotificationCenter() {
     $('notification-list').innerHTML = t('coach.p_class_notification_empty_chua_the');
   });
   void renderPushState();
+  void loadFoodRequestsForBell();
 }
 
 $('notification-bell').addEventListener('click', () => {
