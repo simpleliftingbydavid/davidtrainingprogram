@@ -172,6 +172,47 @@ async function reserveRead(db, uid, now = new Date(), limit = MAX_READS_PER_DAY)
   });
 }
 
+/**
+ * Trả lại lượt đã giữ khi gọi Claude thất bại (Claude chưa trả lời, không tốn tiền đọc).
+ * Cùng ngày với lúc giữ lượt (truyền cùng `now`). Không xuống dưới 0.
+ */
+async function releaseRead(db, uid, now = new Date()) {
+  const day = vietnamDayKey(now);
+  const ref = db.collection('labelReadUsage').doc(`${uid}_${day}`);
+  return db.runTransaction(async (tx) => {
+    const snap = await tx.get(ref);
+    if (!snap.exists) return { used: 0 };
+    const count = Math.max(0, (Number(snap.data().count) || 0) - 1);
+    tx.set(ref, { count, updatedAt: now }, { merge: true });
+    return { used: count };
+  });
+}
+
+/** Lời báo hết tiền của Claude API (400 invalid_request_error, "Your credit balance is too low…"). */
+const BILLING_PATTERN = /credit balance|billing|purchase credits/i;
+
+/**
+ * Phân loại lỗi khi gọi Claude API (lỗi của SDK @anthropic-ai/sdk: status, type, apiMessage, errorCode).
+ * Trả { code, reason, log }:
+ * - code: mã HttpsError gửi về app; reason: lý do ngắn app dùng để chọn câu báo.
+ *   'config'  (failed-precondition): key sai/đã xoá (401), không có quyền (403), model hay tham số không dùng được (400, 404).
+ *   'billing' (failed-precondition): tài khoản API hết tiền (400, lời báo nhắc credit balance / billing).
+ *   'busy'    (unavailable): quá tải, giới hạn tốc độ, lỗi phía Anthropic, mất kết nối, hết thời gian.
+ * - log: thông tin để ghi log. Không có key, ảnh hay nội dung nhãn (chỉ mã lỗi và lời báo của API).
+ */
+function classifyApiError(error) {
+  const status = Number(error?.status) || null;
+  const type = error?.type || error?.error?.error?.type || null;
+  const message = String(error?.apiMessage || error?.error?.error?.message || error?.message || '').slice(0, 300);
+  const errorCode = error?.errorCode || null;
+  let code = 'unavailable';
+  let reason = 'busy';
+  if (status === 401 || status === 403) { code = 'failed-precondition'; reason = 'config'; }
+  else if (status === 400 && (BILLING_PATTERN.test(message) || /credit|billing/i.test(String(errorCode || '')))) { code = 'failed-precondition'; reason = 'billing'; }
+  else if (status === 400 || status === 404) { code = 'failed-precondition'; reason = 'config'; }
+  return { code, reason, log: { status, type, errorCode, message, name: error?.name || null } };
+}
+
 /** Nội dung gửi Claude: các ảnh rồi lời dặn. */
 function buildRequest(images) {
   return {
@@ -206,5 +247,5 @@ function parseResponse(response) {
 
 module.exports = {
   MODEL, MAX_READS_PER_DAY, MAX_IMAGES, LABEL_KEYS, APP_UNITS, LABEL_SCHEMA, PROMPT,
-  toAppUnit, normalizeLabelReading, validateImages, vietnamDayKey, reserveRead, buildRequest, parseResponse,
+  toAppUnit, normalizeLabelReading, validateImages, vietnamDayKey, reserveRead, releaseRead, classifyApiError, buildRequest, parseResponse,
 };

@@ -58,13 +58,18 @@ const UNREADABLE_REASONS = new Set(['refused', 'truncated', 'empty', 'badJson'])
  * - máy chủ đọc xong mà không ra số: message "unreadable" hoặc details.reason trong UNREADABLE_REASONS;
  * - lỗi bất ngờ trên máy chủ: details.reason "server" (hoặc message "INTERNAL" của Firebase);
  * - trình duyệt không gọi được hàm (hàm chưa deploy, chặn CORS, mất mạng): Firebase SDK báo message "internal", không có details.
+ * Mã "failed-precondition" khi gọi Claude lỗi (2026-12-03): details.reason 'config' (key, quyền, model) hoặc 'billing' (hết tiền API).
  */
 export function readErrorText(error) {
   const code = String(error?.code || '').replace(/^functions\//, '');
   const reason = error?.details?.reason;
   if (code === 'resource-exhausted') return t('lp.err.quota', { n: error?.details?.limit ?? 10 });
   if (code === 'invalid-argument') return t('lp.err.image');
-  if (code === 'failed-precondition') return t('lp.err.unreadable');
+  if (code === 'failed-precondition') {
+    if (reason === 'billing') return t('lp.err.billing');
+    if (reason === 'config') return t('lp.err.config');
+    return t('lp.err.unreadable');
+  }
   if (code === 'internal') {
     if (UNREADABLE_REASONS.has(reason) || error?.message === 'unreadable') return t('lp.err.unreadable');
     if (reason === 'server' || error?.message === 'INTERNAL') return t('lp.err.server');

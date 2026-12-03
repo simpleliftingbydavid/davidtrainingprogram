@@ -592,7 +592,8 @@ async function readFoodLabelFor(request) {
   let images;
   try { images = foodLabel.validateImages(request.data?.images); } catch (error) { throw new HttpsError('invalid-argument', 'images'); }
   let quota;
-  try { quota = await foodLabel.reserveRead(db, uid); } catch (error) {
+  const now = new Date();
+  try { quota = await foodLabel.reserveRead(db, uid, now); } catch (error) {
     if (error.code === 'resource-exhausted') throw new HttpsError('resource-exhausted', 'quota', { limit: foodLabel.MAX_READS_PER_DAY });
     throw error;
   }
@@ -601,8 +602,13 @@ async function readFoodLabelFor(request) {
   try {
     response = await client.beta.messages.create(foodLabel.buildRequest(images));
   } catch (error) {
-    console.error('readFoodLabel: Claude API error', { uid, status: error?.status || null, type: error?.error?.type || error?.name || null });
-    throw new HttpsError('unavailable', 'api');
+    // Claude chưa trả lời: trả lại lượt, báo đúng lý do (key/cài đặt, hết tiền, hay đang bận).
+    const failure = foodLabel.classifyApiError(error);
+    console.error('readFoodLabel: Claude API error', { uid, reason: failure.reason, ...failure.log });
+    try { await foodLabel.releaseRead(db, uid, now); } catch (releaseError) {
+      console.error('readFoodLabel: could not release the read', { uid, name: releaseError?.name || null });
+    }
+    throw new HttpsError(failure.code, 'api', { reason: failure.reason });
   }
   // Chỉ ghi số lượng dùng, không ghi ảnh hay nội dung nhãn.
   console.log('readFoodLabel usage', {

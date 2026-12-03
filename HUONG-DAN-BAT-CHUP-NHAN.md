@@ -98,11 +98,15 @@ Xong là dùng được ngay: vào trang **Món theo nhãn**, bấm "Chụp bả
 
 Từ bản này, app báo riêng từng nguyên nhân:
 
+Xem log nhanh: `firebase functions:log --only readFoodLabel --project david-training-program`.
+
 | App báo | Nghĩa là | Làm gì |
 |---|---|---|
 | "Chưa kết nối được chức năng đọc nhãn…" | Trình duyệt không gọi được hàm: hàm `readFoodLabel` **chưa deploy**, hoặc mất mạng. | Làm lại Bước 1–3 ở trên (nhất là Bước 3). Có mạng mà vẫn báo thì kiểm tra Firebase Console → Functions có hàm `readFoodLabel` ở vùng `asia-southeast1` không. |
 | "Máy chủ đọc nhãn gặp lỗi…" | Hàm chạy nhưng gặp lỗi bất ngờ. | Xem Logs của `readFoodLabel`, dòng "readFoodLabel: unexpected error". |
-| "Dịch vụ đọc nhãn đang bận…" | Gọi Claude không được (key sai, hết tiền, Claude quá tải). | Xem Logs, dòng "Claude API error" (có mã status: 401 là key sai, 402/400 về billing là hết tiền). |
+| "Chức năng đọc nhãn chưa được cài đặt đúng…" | Claude từ chối key hoặc yêu cầu (key sai / đã xoá, key không có quyền, model chưa dùng được). | Tạo key mới ở platform.claude.com → **API Keys**, chạy lại `firebase functions:secrets:set ANTHROPIC_API_KEY …`, rồi **deploy lại hàm** (`firebase deploy --only functions:readFoodLabel …`). Logs dòng "Claude API error" ghi `status` (401, 403, 400, 404) và lời báo của Claude. |
+| "Chức năng đọc nhãn đang tạm ngừng…" | Tài khoản API **hết tiền**. | Nạp tiền ở platform.claude.com → **Billing**. Không cần deploy lại. |
+| "Dịch vụ đọc nhãn đang bận…" | Claude quá tải hoặc chạm giới hạn tốc độ (429, 529, 5xx), hoặc không kết nối được. | Chờ vài phút rồi thử lại. Lần lỗi này **không trừ lượt** đọc trong ngày. |
 | "Chưa đọc được nhãn này…" | Claude đã đọc ảnh nhưng không ra số. | Chụp lại rõ hơn. Logs ghi lý do ở dòng "readFoodLabel: unreadable" (`refused`, `truncated`, `empty`, `badJson`). |
 
 **Sau khi lấy code mới, cần deploy lại hàm** để có các lý do mới và chỗ cho Claude trả lời dài hơn:

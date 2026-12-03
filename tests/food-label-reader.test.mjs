@@ -187,4 +187,77 @@ await check('web: "internal" is split into unreadable / server error / cannot re
   }
 });
 
+// 2026-12-03: mọi lỗi Claude API từng hiện "đang bận". Giờ tách key/cài đặt, hết tiền, bận thật; lượt được trả lại.
+const apiError = async (status, body, headers = {}) => {
+  const client = new Anthropic({
+    apiKey: 'test-key', maxRetries: 0,
+    fetch: async () => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', ...headers } }),
+  });
+  try { await client.beta.messages.create(reader.buildRequest([{ mediaType: 'image/jpeg', data: 'QUJD' }])); } catch (error) { return error; }
+  throw new Error('no error thrown');
+};
+const errBody = (type, message) => ({ type: 'error', error: { type, message } });
+
+await check('Claude API errors (real SDK errors from a fake network) are told apart: setup, billing, busy', async () => {
+  const cases = [
+    [401, errBody('authentication_error', 'invalid x-api-key'), 'failed-precondition', 'config'],
+    [403, errBody('permission_error', 'Your API key does not have permission to use the specified resource.'), 'failed-precondition', 'config'],
+    [400, errBody('invalid_request_error', 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'), 'failed-precondition', 'billing'],
+    [400, errBody('invalid_request_error', 'output_config: Extra inputs are not permitted'), 'failed-precondition', 'config'],
+    [404, errBody('not_found_error', 'model: claude-opus-5-5'), 'failed-precondition', 'config'],
+    [429, errBody('rate_limit_error', 'Number of request tokens has exceeded your per-minute rate limit'), 'unavailable', 'busy'],
+    [529, errBody('overloaded_error', 'Overloaded'), 'unavailable', 'busy'],
+    [500, errBody('api_error', 'Internal server error'), 'unavailable', 'busy'],
+  ];
+  for (const [status, body, code, reason] of cases) {
+    const failure = reader.classifyApiError(await apiError(status, body));
+    assert.deepEqual([failure.code, failure.reason], [code, reason], `${status} ${body.error.message}`);
+    assert.equal(failure.log.status, status);
+    assert.equal(failure.log.type, body.error.type, 'the API error type is logged (not the generic "error")');
+    assert.equal(failure.log.message, body.error.message);
+  }
+  // No answer at all (network down, timeout): busy.
+  const offline = new Anthropic({ apiKey: 'test-key', maxRetries: 0, fetch: async () => { throw new TypeError('fetch failed'); } });
+  const connection = await offline.beta.messages.create(reader.buildRequest([{ mediaType: 'image/jpeg', data: 'QUJD' }])).catch((error) => error);
+  assert.deepEqual([reader.classifyApiError(connection).code, reader.classifyApiError(connection).reason], ['unavailable', 'busy']);
+  // The log never holds the key.
+  assert.ok(!JSON.stringify(reader.classifyApiError(await apiError(401, errBody('authentication_error', 'invalid x-api-key')))).includes('test-key'));
+});
+
+await check('a failed Claude call gives the read back; a reply from Claude (even unreadable) keeps it used', async () => {
+  const store = new Map();
+  const db = {
+    collection: (name) => ({ doc: (id) => ({ path: `${name}/${id}` }) }),
+    runTransaction: async (fn) => fn({
+      get: async (ref) => ({ exists: store.has(ref.path), data: () => store.get(ref.path) }),
+      set: (ref, value) => store.set(ref.path, { ...(store.get(ref.path) || {}), ...value }),
+    }),
+  };
+  const now = new Date('2026-12-03T03:00:00Z');
+  for (let i = 0; i < 10; i++) { await reader.reserveRead(db, 'u1', now); await reader.releaseRead(db, 'u1', now); }
+  assert.equal((await reader.reserveRead(db, 'u1', now)).used, 1, '10 failed calls did not use up the day');
+  assert.equal((await reader.releaseRead(db, 'u1', now)).used, 0);
+  assert.equal((await reader.releaseRead(db, 'u1', now)).used, 0, 'never below zero');
+  assert.equal((await reader.releaseRead(db, 'nobody', now)).used, 0, 'nothing to give back');
+  const source = read('functions/index.js');
+  const block = source.slice(source.indexOf('async function readFoodLabelFor'));
+  assert.match(block, /const now = new Date\(\);\n  try \{ quota = await foodLabel\.reserveRead\(db, uid, now\); \}/);
+  assert.match(block, /const failure = foodLabel\.classifyApiError\(error\);[\s\S]*?await foodLabel\.releaseRead\(db, uid, now\);[\s\S]*?throw new HttpsError\(failure\.code, 'api', \{ reason: failure\.reason \}\);/);
+  // releaseRead only in the Claude-call catch: an unreadable reply was a real (paid) read.
+  assert.equal(block.split('releaseRead').length - 1, 1);
+});
+
+await check('web: setup and billing problems say so, instead of "busy"', () => {
+  const config = readErrorText({ code: 'functions/failed-precondition', message: 'api', details: { reason: 'config' } });
+  const billing = readErrorText({ code: 'functions/failed-precondition', message: 'api', details: { reason: 'billing' } });
+  const busy = readErrorText({ code: 'functions/unavailable', message: 'api', details: { reason: 'busy' } });
+  const unreadable = readErrorText({ code: 'functions/failed-precondition' });
+  assert.equal(new Set([config, billing, busy, unreadable]).size, 4);
+  assert.ok(!/tiền|money|credit/i.test(billing), 'clients do not see a money message');
+  for (const key of ['lp.err.config', 'lp.err.billing']) {
+    assert.match(read('i18n-vi-nutrition.js'), new RegExp(`'${key.replace(/\./g, '\\.')}': '`), key);
+    assert.match(read('i18n-en-nutrition.js'), new RegExp(`'${key.replace(/\./g, '\\.')}': '`), key);
+  }
+});
+
 console.log(`FOOD_LABEL_READER_OK ${passed} passed`);

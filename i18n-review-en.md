@@ -2,7 +2,7 @@
 
 File này được tạo từ `i18n-vi.js` và `i18n-en.js` bằng `node scripts/i18n-review.mjs`. Đừng sửa tay: sửa câu trong `i18n-en.js` rồi chạy lại.
 
-Tổng: 3193 câu. Cần David quyết: 2 chỗ (đánh ⚠).
+Tổng: 3195 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 
 ## ⚠ Cần David quyết
 
@@ -1636,6 +1636,8 @@ Tổng: 3193 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `lp.err.server` | Máy chủ đọc nhãn gặp lỗi. Thử lại sau ít phút hoặc nhập tay. | The label reader hit a server error. Try again in a few minutes or type it in. |
 | `lp.err.offline` | Chưa kết nối được chức năng đọc nhãn. Kiểm tra mạng rồi thử lại; nếu vẫn vậy, báo David giúp nhé. | Couldn't reach the label reader. Check your connection and retry; if it keeps happening, please let David know. |
 | `lp.err.generic` | Không đọc được nhãn lúc này. Thử lại hoặc nhập tay. | Couldn't read the label right now. Try again or type it in. |
+| `lp.err.config` | Chức năng đọc nhãn chưa được cài đặt đúng. Báo David kiểm tra giúp nhé; bạn vẫn nhập tay được. | Label reading isn't set up correctly. Please let David know; you can still type the numbers in. |
+| `lp.err.billing` | Chức năng đọc nhãn đang tạm ngừng. Báo David kiểm tra tài khoản đọc nhãn giúp nhé; bạn vẫn nhập tay được. | Label reading is paused for now. Please let David check the label-reading account; you can still type the numbers in. |
 | `lp.f.kcal` | Calo (kcal) | Calories (kcal) |
 | `lp.f.protein` | Đạm (g) | Protein (g) |
 | `lp.f.carb` | Carb (g) | Carbs (g) |

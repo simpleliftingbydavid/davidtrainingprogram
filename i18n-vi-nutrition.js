@@ -380,6 +380,8 @@ export default {
   'lp.err.server': 'Máy chủ đọc nhãn gặp lỗi. Thử lại sau ít phút hoặc nhập tay.',
   'lp.err.offline': 'Chưa kết nối được chức năng đọc nhãn. Kiểm tra mạng rồi thử lại; nếu vẫn vậy, báo David giúp nhé.',
   'lp.err.generic': 'Không đọc được nhãn lúc này. Thử lại hoặc nhập tay.',
+  'lp.err.config': 'Chức năng đọc nhãn chưa được cài đặt đúng. Báo David kiểm tra giúp nhé; bạn vẫn nhập tay được.',
+  'lp.err.billing': 'Chức năng đọc nhãn đang tạm ngừng. Báo David kiểm tra tài khoản đọc nhãn giúp nhé; bạn vẫn nhập tay được.',
   'lp.f.kcal': 'Calo (kcal)',
   'lp.f.protein': 'Đạm (g)',
   'lp.f.carb': 'Carb (g)',
