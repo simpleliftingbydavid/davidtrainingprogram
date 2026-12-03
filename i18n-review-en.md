@@ -2,7 +2,7 @@
 
 File này được tạo từ `i18n-vi.js` và `i18n-en.js` bằng `node scripts/i18n-review.mjs`. Đừng sửa tay: sửa câu trong `i18n-en.js` rồi chạy lại.
 
-Tổng: 3195 câu. Cần David quyết: 2 chỗ (đánh ⚠).
+Tổng: 3199 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 
 ## ⚠ Cần David quyết
 
@@ -17,6 +17,15 @@ Tổng: 3195 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 |---|---|---|
 | ⚠ `lang.label` | Ngôn ngữ | Language |
 | `lang.laterNote` | Đã đổi ngôn ngữ. Phần bạn đang nhập được giữ nguyên; cả trang sẽ đổi khi bạn mở lại trang. | Language changed. What you are entering is kept; the whole page switches the next time you open it. |
+
+## err
+
+| Key | Tiếng Việt | Tiếng Anh |
+|---|---|---|
+| `err.permission` | Tài khoản chưa được phép làm việc này. Đăng nhập lại rồi thử lại; nếu vẫn lỗi, báo David. | Your account isn't allowed to do this. Log in again and retry; if it still fails, tell David. |
+| `err.offline` | Mạng đang chập chờn. Kiểm tra kết nối rồi thử lại. | The connection is unstable. Check it and try again. |
+| `err.notFound` | Không còn thấy dữ liệu này, có thể đã bị xoá. Tải lại trang rồi thử lại. | This data is no longer there; it may have been deleted. Reload the page and try again. |
+| `err.generic` | Có lỗi chưa rõ. Thử lại; nếu vẫn lỗi, chụp màn hình gửi David. | Something went wrong. Try again; if it still fails, send David a screenshot. |
 
 ## date
 

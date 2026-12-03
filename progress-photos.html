@@ -374,6 +374,7 @@ import {
 } from './progress-views.js';
 import { kg, weekdayDate } from './client-ui.js';
 import { fmtDate, t } from './i18n.js';
+import { errorText } from './error-text.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -620,7 +621,7 @@ $('weight-save-btn').addEventListener('click', async () => {
     await refreshWeightLog();
   } catch (err) {
     console.error(err);
-    status.textContent = t('progress.saveError', { error: err.message });
+    status.textContent = t('progress.saveError', { error: errorText(err) });
   } finally {
     btn.disabled = false;
   }
@@ -652,7 +653,7 @@ $('lightbox-angle').addEventListener('change', async (event) => {
   } catch (err) {
     console.error(err);
     event.target.value = normalizeAngle(photo.angle);
-    toast(t('progress.angleSaveError', { error: err.message }), 'error');
+    toast(t('progress.angleSaveError', { error: errorText(err) }), 'error');
   }
 });
 $('lightbox-close').addEventListener('click', () => $('lightbox').classList.remove('show'));
@@ -666,7 +667,7 @@ async function deletePhoto(p) {
     $('lightbox').classList.remove('show');
     await refreshGallery();
   } catch (err) {
-    toast(t('progress.deleteError', { error: err.message }), 'error');
+    toast(t('progress.deleteError', { error: errorText(err) }), 'error');
   }
 }
 
@@ -833,7 +834,7 @@ $('upload-btn').addEventListener('click', async () => {
         await uploadOnePhoto(item, i, { dateVal, note });
         item.state = 'done'; saved += 1; lastSavedAngle = item.angle;
       } catch (err) {
-        item.state = 'error'; item.message = err.message || t('progress.uploadFailed');
+        item.state = 'error'; item.message = err?.message ? errorText(err) : t('progress.uploadFailed');
       }
       renderQueue();
     }
@@ -901,7 +902,7 @@ $('measure-save-btn').addEventListener('click', async () => {
     await refreshMeasurements();
   } catch (err) {
     console.error(err);
-    status.textContent = t('progress.saveError', { error: err.message });
+    status.textContent = t('progress.saveError', { error: errorText(err) });
   } finally {
     btn.disabled = false;
   }

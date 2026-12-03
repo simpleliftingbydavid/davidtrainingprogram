@@ -135,6 +135,7 @@
 <script type="module">
 import { auth } from './firebase-init.js';
 import { t, fmtNumber } from './i18n.js';
+import { errorText } from './error-text.js';
 import { dishName, foodName } from './food-text.js';
 import { mountAppShell } from './app-shell.js';
 import { toast } from './app-dialog.js';
@@ -325,7 +326,7 @@ $('cd-form').addEventListener('submit', async (event) => {
     await refresh();
   } catch (error) {
     console.error(error);
-    $('cd-errors').textContent = `${t('cdh.chua_luu_duoc', { p0: error.message })}`;
+    $('cd-errors').textContent = `${t('cdh.chua_luu_duoc', { p0: errorText(error) })}`;
     $('cd-errors').hidden = false;
   } finally {
     saving = false;
@@ -367,7 +368,7 @@ function renderList() {
     } catch (error) {
       console.error(error);
       button.disabled = false;
-      toast(`${t('cdh.chua_luu_duoc', { p0: error.message })}`, 'error');
+      toast(`${t('cdh.chua_luu_duoc', { p0: errorText(error) })}`, 'error');
     }
   }));
 }
@@ -401,7 +402,7 @@ function renderBuiltIn() {
     } catch (error) {
       console.error(error);
       button.disabled = false;
-      toast(`${t('cdh.chua_luu_duoc', { p0: error.message })}`, 'error');
+      toast(`${t('cdh.chua_luu_duoc', { p0: errorText(error) })}`, 'error');
     }
   }));
 }

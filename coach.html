@@ -703,6 +703,7 @@
 <script src="./progression-review-core.js"></script>
 <script type="module">
 import { t, locale, getLang, fmtNumber } from './i18n.js';
+import { errorText } from './error-text.js';
 import { muscleLabel } from './muscle-labels.js';
 import { auth } from './firebase-init.js';
 import { mountAppShell } from './app-shell.js';
@@ -949,7 +950,7 @@ $('push-toggle').addEventListener('click', async () => {
     await renderPushState();
   } catch (error) {
     console.error(error);
-    $('push-status').textContent = error.message;
+    $('push-status').textContent = errorText(error);
     await renderPushState();
   }
 });
@@ -1091,7 +1092,7 @@ $('save-detail-category-btn').addEventListener('click', async () => {
     showToast(`${t('coach.da_chuyen_sang_nhom', { p0: student.displayName, p1: CLIENT_CATEGORIES[nextCategory] })}`);
   } catch (error) {
     console.error(error);
-    showToast(`${t('coach.chua_the_doi_nhom', { p0: error.message })}`, 'error');
+    showToast(`${t('coach.chua_the_doi_nhom', { p0: errorText(error) })}`, 'error');
   } finally {
     button.disabled = false; button.textContent = t('coach.luu_nhom');
   }
@@ -1129,7 +1130,7 @@ $('confirm-delete-student-btn').addEventListener('click', async () => {
     showToast(`${t('coach.da_xoa_toan_bo_du_lieu', { p0: student.displayName })}`);
   } catch (error) {
     console.error(error);
-    showToast(`${t('coach.chua_the_xoa_du_lieu', { p0: error.message })}`, 'error');
+    showToast(`${t('coach.chua_the_xoa_du_lieu', { p0: errorText(error) })}`, 'error');
   } finally {
     button.disabled = false;
     button.textContent = t('coach.xoa_toan_bo_du_lieu');
@@ -1262,7 +1263,7 @@ function renderLegacyClassification() {
         renderStudentDirectory();
         withoutSmoothScroll(() => window.scrollTo(0, scrollTop));
         showToast(`${t('coach.da_dua_vao_nhom', { p0: student.displayName, p1: CLIENT_CATEGORIES[select.value] })}`);
-      } catch (error) { console.error(error); showToast(`Chưa thể lưu nhóm: ${error.message}`, 'error'); }
+      } catch (error) { console.error(error); showToast(`Chưa thể lưu nhóm: ${errorText(error)}`, 'error'); }
       finally { button.disabled = false; button.textContent = t('coach.luu_nhom'); }
     });
     row.append(name, select, button); list.appendChild(row);
@@ -1283,7 +1284,7 @@ $('add-student-form').addEventListener('submit', async (e) => {
     await loadStudents();
     await selectStudent(uid);
     showToast(`${t('coach.da_tao_ho_so_trong_nhom', { p0: CLIENT_CATEGORIES[clientCategory] })}`);
-  } catch (error) { console.error(error); showToast(`Chưa thể tạo học viên: ${error.message}`, 'error'); }
+  } catch (error) { console.error(error); showToast(`Chưa thể tạo học viên: ${errorText(error)}`, 'error'); }
 });
 
 let sessionHistoryCache = [];
@@ -1562,7 +1563,7 @@ function renderCoachingFoundation() {
             showToast(t('coach.da_luu_quyet_dinh_xu_ly'));
           } catch (error) {
             console.error(error);
-            showToast(`${t('coach.chua_the_xu_ly_canh_bao', { p0: error.message })}`, 'error');
+            showToast(`${t('coach.chua_the_xu_ly_canh_bao', { p0: errorText(error) })}`, 'error');
           } finally { button.disabled = false; }
         });
         actions.appendChild(button);
@@ -1607,7 +1608,7 @@ async function loadPhaseInfo(studentId = selectedStudentId, retryOptions = {}) {
     console.error(error);
     activePhase = null;
     draftPhase = null;
-    showToast(error.message, 'error');
+    showToast(errorText(error), 'error');
   }
   renderPhaseBar();
   return true;
@@ -1663,7 +1664,7 @@ $('phase-goal-select').addEventListener('change', async (event) => {
   } catch (error) {
     console.error(error);
     event.target.value = previous;
-    showToast(`${t('coach.chua_luu_duoc_muc_tieu', { p0: error.message })}`, 'error');
+    showToast(`${t('coach.chua_luu_duoc_muc_tieu', { p0: errorText(error) })}`, 'error');
   } finally {
     event.target.disabled = false;
   }
@@ -1782,7 +1783,7 @@ $('phase-form-save-btn').addEventListener('click', async () => {
     showToast(phaseFormMode === 'append' ? t('coach.da_them_buoi_vao_ban_nhap') : t('coach.da_tao_ban_nhap_hay_kiem'));
   } catch (err) {
     console.error(err);
-    showToast((phaseFormMode === 'append' ? t('coach.chua_the_them_buoi') : t('coach.chua_the_tao_ban_nhap')) + err.message, 'error');
+    showToast((phaseFormMode === 'append' ? t('coach.chua_the_them_buoi') : t('coach.chua_the_tao_ban_nhap')) + errorText(err), 'error');
   } finally {
     btn.disabled = false;
     btn.textContent = phaseFormMode === 'append' ? t('coach.them_vao_ban_nhap') : t('coach.tao_ban_nhap');
@@ -1806,7 +1807,7 @@ $('activate-draft-phase-btn').addEventListener('click', async () => {
     await loadPhaseInfo(); await loadAssignments(); await loadStage4Data();
     showToast(t('coach.da_kich_hoat_chu_ky_moi'));
   } catch (error) {
-    console.error(error); showToast(error.message, 'error');
+    console.error(error); showToast(errorText(error), 'error');
     if (error.code === 'phase-review-required') showTrackCard('stage4-dashboard');
     if (error.code === 'safety-alert-open') showTrackCard('coaching-foundation-card');
   }
@@ -1821,7 +1822,7 @@ $('delete-draft-phase-btn').addEventListener('click', async () => {
     editingDraftPhaseId = null;
     await loadPhaseInfo(); await loadAssignments();
     showToast(t('coach.da_huy_ban_nhap_giao_an'));
-  } catch (error) { console.error(error); showToast(error.message, 'error'); }
+  } catch (error) { console.error(error); showToast(errorText(error), 'error'); }
   finally { button.disabled = false; button.textContent = t('coach.huy_ban_nhap'); }
 });
 
@@ -1865,7 +1866,7 @@ async function changePhasesDeleted(ids, deleted) {
     showToast(deleted ? `${t('coach.da_xoa_chu_ky_co_the', { p0: ids.length })}` : `${t('coach.da_khoi_phuc', { p0: names.join(', ') })}`);
     return true;
   } catch (error) {
-    console.error(error); showToast(error.message || 'Không lưu được thay đổi. Hãy thử lại.', 'error');
+    console.error(error); showToast(error?.message ? errorText(error) : 'Không lưu được thay đổi. Hãy thử lại.', 'error');
     return false;
   }
 }
@@ -1965,7 +1966,7 @@ function renderPhaseHistory() {
         await loadPhaseInfo(); await loadAssignments(); await loadStage4Data(); renderPhaseHistory();
         showToast(t('coach.da_kich_hoat_lai_chu_ky'));
       } catch (error) {
-        console.error(error); showToast(error.message, 'error');
+        console.error(error); showToast(errorText(error), 'error');
         if (error.code === 'phase-review-required') showTrackCard('stage4-dashboard');
         if (error.code === 'safety-alert-open') showTrackCard('coaching-foundation-card');
       } finally { button.disabled = false; button.textContent = t('coach.kich_hoat_lai_chu_ky_nay'); }
@@ -2185,7 +2186,7 @@ function renderLoadJumpSettings() {
       $('lj-status').textContent = t('lj.settings.saved');
     } catch (error) {
       console.error(error);
-      box.textContent = t('lj.settings.failed', { error: error.message }); box.hidden = false;
+      box.textContent = t('lj.settings.failed', { error: errorText(error) }); box.hidden = false;
     } finally { button.disabled = false; }
   });
 }
@@ -2361,7 +2362,7 @@ function wireStage4Actions(recommendation) {
     try {
       await setPhaseSchedule(selectedStudentId, activePhase.id, { plannedStartDate: $('stage4-start-date').value, plannedEndDate: $('stage4-end-date').value });
       await loadPhaseInfo(); await loadStage4Data(); showToast(t('coach.da_luu_lich_chu_ky'));
-    } catch (error) { showToast(error.message, 'error'); }
+    } catch (error) { showToast(errorText(error), 'error'); }
     finally { button.disabled = false; }
   });
   $('save-deload-decision-btn')?.addEventListener('click', async () => {
@@ -2372,7 +2373,7 @@ function wireStage4Actions(recommendation) {
         scheduledDate: $('deload-scheduled-date').value, recommendationSnapshot: recommendation,
       }, coachUid);
       await loadStage4Data(); showToast(t('coach.da_luu_quyet_dinh_cua_david'));
-    } catch (error) { showToast(error.message, 'error'); }
+    } catch (error) { showToast(errorText(error), 'error'); }
     finally { button.disabled = false; }
   });
   $('lock-phase-review-btn')?.addEventListener('click', async () => {
@@ -2393,11 +2394,11 @@ function wireStage4Actions(recommendation) {
         coachReflection: { workedWell: $('phase-review-worked').value, needsChange: $('phase-review-change').value, nextCycleDecision: $('phase-review-next').value, notes: $('phase-review-notes').value },
         hiddenDays: studentHiddenDays(),
       });
-    } catch (error) { showToast(error.message, 'error'); return; }
+    } catch (error) { showToast(errorText(error), 'error'); return; }
     if (!await confirmDialog({ message: t('coach.khoa_ban_tong_ket_nay_sau'), confirmLabel: t('coach.khoa_tong_ket'), cancelLabel: t('coach.chua_khoa') })) return;
     const button = $('lock-phase-review-btn'); button.disabled = true;
     try { await createLockedPhaseReview(selectedStudentId, activePhase.id, snapshot, coachUid); await loadStage4Data(); showToast(t('coach.da_khoa_tong_ket_chu_ky')); }
-    catch (error) { showToast(error.message, 'error'); }
+    catch (error) { showToast(errorText(error), 'error'); }
     finally { button.disabled = false; }
   });
   $('add-phase-review-appendix-btn')?.addEventListener('click', async () => {
@@ -2405,7 +2406,7 @@ function wireStage4Actions(recommendation) {
     try {
       await addPhaseReviewAppendix(selectedStudentId, activePhaseReview.id, { body: $('phase-review-appendix-body').value, reason: $('phase-review-appendix-reason').value }, coachUid);
       await loadStage4Data(); showToast(t('coach.da_them_phu_luc_ban_tong'));
-    } catch (error) { showToast(error.message, 'error'); }
+    } catch (error) { showToast(errorText(error), 'error'); }
     finally { button.disabled = false; }
   });
 }
@@ -2420,7 +2421,7 @@ $('save-volume-frequency-btn').addEventListener('click', async () => {
     await loadPhaseInfo();
     renderVolumeDashboard();
     showToast(t('coach.da_luu_tan_suat_tuan_cho'));
-  } catch (error) { console.error(error); showToast(`Chưa thể lưu tần suất: ${error.message}`, 'error'); }
+  } catch (error) { console.error(error); showToast(`Chưa thể lưu tần suất: ${errorText(error)}`, 'error'); }
   finally { button.disabled = false; button.textContent = t('coach.luu_tan_suat_tuan'); }
 });
 
@@ -2738,7 +2739,7 @@ function renderAssignmentGroups({ openDayLabel = null } = {}) {
             : `${t('coach.da_an_buoi_hoc_vien_thay', { p0: dayLabel })}`);
         } catch (error) {
           console.error(error);
-          showToast(`${t('coach.chua_the_doi_trang_thai_buoi', { p0: error.message })}`, 'error');
+          showToast(`${t('coach.chua_the_doi_trang_thai_buoi', { p0: errorText(error) })}`, 'error');
           pauseBtn.disabled = false; pauseBtn.textContent = pauseLabel;
         }
       });
@@ -2879,7 +2880,7 @@ async function restoreRemovedAssignment(assignment, button) {
     console.error(error);
     button.disabled = false;
     button.textContent = original;
-    showToast(error.message || t('coach.chua_the_khoi_phuc_bai_tap'), 'error');
+    showToast(error?.message ? errorText(error) : t('coach.chua_the_khoi_phuc_bai_tap'), 'error');
   }
 }
 
@@ -3086,7 +3087,7 @@ $('confirm-delete-assignment-btn').addEventListener('click', async () => {
     showToast(`${t('coach.da_xoa_khoi_buoi', { p0: target.exerciseName, p1: target.dayLabel })}`);
   } catch (error) {
     console.error(error);
-    showToast(`${t('coach.chua_the_xoa_bai_tap', { p0: error.message })}`, 'error');
+    showToast(`${t('coach.chua_the_xoa_bai_tap', { p0: errorText(error) })}`, 'error');
   } finally {
     button.disabled = false; button.textContent = t('coach.xoa_bai_tap');
   }
@@ -3134,7 +3135,7 @@ function submitRenameDay() {
     showToast(`${t('coach.da_doi_ten_buoi_thanh', { p0: target.from, p1: check.label })}`, 'success');
   }).catch((error) => {
     console.error(error);
-    $('rename-day-error').textContent = error.code === 'day-rename-conflict' ? error.message : `${t('coach.chua_the_doi_ten_buoi', { p0: error.message })}`;
+    $('rename-day-error').textContent = error.code === 'day-rename-conflict' ? error.message : `${t('coach.chua_the_doi_ten_buoi', { p0: errorText(error) })}`;
   }).finally(() => {
     button.disabled = false; button.textContent = t('coach.doi_ten');
   });
@@ -4055,7 +4056,7 @@ async function saveAssignmentFromForm() {
     focusAssignmentRow(savedAssignmentId);
   } catch (err) {
     console.error(err);
-    showToast(t('coach.loi_khi_luu_bai_tap') + err.message, 'error');
+    showToast(t('coach.loi_khi_luu_bai_tap') + errorText(err), 'error');
   }
 }
 
@@ -4126,7 +4127,7 @@ async function loadMoreSessionHistory() {
     sessionHistoryHasMore = page.hasMore;
   } catch (error) {
     console.error(error);
-    showToast(`${t('coach.chua_the_tai_them_lich_su', { p0: error.message })}`, 'error');
+    showToast(`${t('coach.chua_the_tai_them_lich_su', { p0: errorText(error) })}`, 'error');
   } finally {
     sessionHistoryLoadingMore = false;
     if (selectedStudentId === studentId) renderSessionHistory();

@@ -76,6 +76,7 @@
 <script type="module">
 import { auth } from './firebase-init.js';
 import { t, fmtNumber } from './i18n.js';
+import { errorText } from './error-text.js';
 import { mountAppShell } from './app-shell.js';
 import { confirmDialog } from './app-dialog.js';
 import { onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js';
@@ -257,7 +258,7 @@ $('send-btn').addEventListener('click', async () => {
     } catch (err) {
       console.error(err);
       row.status = t('nup.gui_chua_duoc_thu_lai_sau');
-      failed.push(`${name}: ${err?.message || t('nup.loi_ket_noi')}`);
+      failed.push(`${name}: ${err?.message ? errorText(err) : t('nup.loi_ket_noi')}`);
     }
   }
   sending = false;

@@ -359,6 +359,7 @@ import { saveStudentExerciseOrder } from './training-data.js';
 import { confirmDialog, noticeDialog, toast } from './app-dialog.js';
 import { kg, liftLoadText, liftSetsReps, loadPerLabel, loadPerSuffix, plateStrip, weekdayDate } from './client-ui.js';
 import { fmtDate, fmtNumber, getLang, t } from './i18n.js';
+import { errorText } from './error-text.js';
 import { muscleLabel } from './muscle-labels.js';
 import { exerciseTechnique } from './exercise-text.js';
 import { resultBucketText } from './result-bucket-text.js';
@@ -2624,7 +2625,7 @@ $('save-recovery-checkin').addEventListener('click', async () => {
     renderRecoveryCheckIn();
     $('recovery-checkin').open = false;
     toast(t('workout.recovery.sent'));
-  } catch (error) { console.error(error); toast(t('workout.recovery.failed', { error: error.message }), 'error'); }
+  } catch (error) { console.error(error); toast(t('workout.recovery.failed', { error: errorText(error) }), 'error'); }
   finally { button.disabled = false; button.textContent = t('workout.gui_check_in'); }
 });
 

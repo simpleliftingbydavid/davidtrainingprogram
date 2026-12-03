@@ -1,4 +1,5 @@
 import { locale, t } from './i18n.js';
+import { errorText } from './error-text.js';
 import {
   createExerciseNote, listExerciseNotesForExercise,
 } from './training-data.js';
@@ -158,7 +159,7 @@ export function createExerciseNotesController({ role, authorUid, authorName = ''
       onSaved(note);
     } catch (error) {
       console.error(error);
-      status.textContent = t('notes.sendFailed', { error: error.message });
+      status.textContent = t('notes.sendFailed', { error: errorText(error) });
     } finally {
       saving = false; submit.disabled = false; submit.textContent = role === 'student' ? t('notes.sendClient') : t('notes.saveCoach');
     }

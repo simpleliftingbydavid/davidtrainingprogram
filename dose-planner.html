@@ -119,6 +119,7 @@
 <script type="module">
 import { auth } from './firebase-init.js';
 import { t } from './i18n.js';
+import { errorText } from './error-text.js';
 import { muscleLabel } from './muscle-labels.js';
 import { mountAppShell } from './app-shell.js';
 import { confirmDialog } from './app-dialog.js';
@@ -354,7 +355,7 @@ async function createDraft() {
     return;
   } catch (error) {
     console.error('createPhaseDraft failed', error);
-    showDraftStatus('error', `${t('dp.chua_tao_duoc_ban_nhap', { p0: escapeHtml(error.message || t('dp.loi_khong_ro')) })}`);
+    showDraftStatus('error', `${t('dp.chua_tao_duoc_ban_nhap', { p0: escapeHtml(error?.message ? errorText(error) : t('dp.loi_khong_ro')) })}`);
   } finally {
     saving = false;
     if (button.textContent !== t('dp.da_tao_ban_nhap')) { button.disabled = false; button.textContent = t('coach.tao_ban_nhap'); }

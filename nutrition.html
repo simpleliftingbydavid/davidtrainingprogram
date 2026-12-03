@@ -190,6 +190,7 @@ import { auth } from './firebase-init.js';
 import { mountAppShell } from './app-shell.js';
 import { confirmDialog } from './app-dialog.js';
 import { fmtDate, fmtNumber, getLang, locale, t } from './i18n.js';
+import { errorText } from './error-text.js';
 import { dishCook, dishName, foodName, portionLabelText, sourceText, planItemText } from './food-text.js';
 import { onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js';
 import {
@@ -310,7 +311,7 @@ onAuthStateChanged(auth, async (user) => {
     $('app-content').style.display = 'block';
   } catch (err) {
     console.error(err);
-    showError(t('nu.loadError', { error: err.message }));
+    showError(t('nu.loadError', { error: errorText(err) }));
   }
 });
 
@@ -475,7 +476,7 @@ async function renderReminderCard() {
       }
     } catch (error) {
       console.error(error);
-      showToast(error.message || t('nu.rem.failed'), 'error');
+      showToast(error?.message ? errorText(error) : t('nu.rem.failed'), 'error');
     } finally {
       reminderBusy = false;
       await renderReminderCard();

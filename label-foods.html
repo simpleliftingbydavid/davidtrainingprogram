@@ -166,6 +166,7 @@
 <script type="module">
 import { auth } from './firebase-init.js';
 import { t, fmtDate, fmtNumber } from './i18n.js';
+import { errorText } from './error-text.js';
 import { mountAppShell } from './app-shell.js';
 import { toast } from './app-dialog.js';
 import { onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js';
@@ -295,7 +296,7 @@ $('lf-requests').addEventListener('click', async (event) => {
   const failed = results.filter((result) => result.status === 'rejected');
   if (failed.length) {
     console.error(failed[0].reason);
-    toast(t('cdh.chua_luu_duoc', { p0: failed[0].reason?.message || '' }), 'error');
+    toast(t('cdh.chua_luu_duoc', { p0: errorText(failed[0].reason) }), 'error');
   } else if (status !== 'open') {
     toast(t(status === 'added' ? 'lfh.req.toastAdded' : 'lfh.req.toastSkipped', { q: group.query }), 'success');
   }
@@ -382,7 +383,7 @@ $('lf-form').addEventListener('submit', async (event) => {
     await refresh();
   } catch (error) {
     console.error(error);
-    $('lf-errors').textContent = `${t('cdh.chua_luu_duoc', { p0: error.message })}`;
+    $('lf-errors').textContent = `${t('cdh.chua_luu_duoc', { p0: errorText(error) })}`;
     $('lf-errors').hidden = false;
   } finally {
     saving = false;
@@ -434,7 +435,7 @@ $('lf-clients').addEventListener('click', async (event) => {
   } catch (error) {
     console.error(error);
     button.disabled = false;
-    toast(`${t('cdh.chua_luu_duoc', { p0: error.message })}`, 'error');
+    toast(`${t('cdh.chua_luu_duoc', { p0: errorText(error) })}`, 'error');
   }
 });
 
@@ -482,7 +483,7 @@ function renderList() {
     } catch (error) {
       console.error(error);
       button.disabled = false;
-      toast(`${t('cdh.chua_luu_duoc', { p0: error.message })}`, 'error');
+      toast(`${t('cdh.chua_luu_duoc', { p0: errorText(error) })}`, 'error');
     }
   }));
 }

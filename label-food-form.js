@@ -5,6 +5,7 @@
 // nhãn để điền sẵn (label-photo-reader.js). Học viên thêm, sửa, xoá sản phẩm của mình trong một khung
 // nổi; sản phẩm hiện ngay trong kết quả tìm món của chính học viên.
 import { t, fmtNumber } from './i18n.js';
+import { errorText } from './error-text.js';
 import { labelFoodTitle, labelNutrients, normalizeLabelFood } from './nutrition-label-foods.js';
 import { bindPhotoBar, photoBarMarkup } from './label-photo-reader.js';
 
@@ -132,7 +133,7 @@ export function createMyProductsSheet({ host, call, list, save, remove, askDelet
         render();
       } catch (error) {
         console.error(error);
-        const box = sheet.querySelector('#lf-errors'); box.textContent = t('cdh.chua_luu_duoc', { p0: error.message }); box.hidden = false;
+        const box = sheet.querySelector('#lf-errors'); box.textContent = t('cdh.chua_luu_duoc', { p0: errorText(error) }); box.hidden = false;
       } finally {
         busy = false;
         const button = sheet.querySelector('#lf-save'); if (button) button.disabled = false;

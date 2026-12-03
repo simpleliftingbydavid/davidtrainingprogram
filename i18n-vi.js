@@ -14,6 +14,10 @@ const BASE = {
   // Chung
   'lang.label': 'Ngôn ngữ',
   'lang.laterNote': 'Đã đổi ngôn ngữ. Phần bạn đang nhập được giữ nguyên; cả trang sẽ đổi khi bạn mở lại trang.',
+  'err.permission': 'Tài khoản chưa được phép làm việc này. Đăng nhập lại rồi thử lại; nếu vẫn lỗi, báo David.',
+  'err.offline': 'Mạng đang chập chờn. Kiểm tra kết nối rồi thử lại.',
+  'err.notFound': 'Không còn thấy dữ liệu này, có thể đã bị xoá. Tải lại trang rồi thử lại.',
+  'err.generic': 'Có lỗi chưa rõ. Thử lại; nếu vẫn lỗi, chụp màn hình gửi David.',
   'date.weekday.0': 'Chủ nhật',
   'date.weekday.1': 'Thứ Hai',
   'date.weekday.2': 'Thứ Ba',

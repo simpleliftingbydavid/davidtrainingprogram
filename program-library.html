@@ -111,6 +111,7 @@
 <script type="module">
 import { auth } from './firebase-init.js';
 import { t, fmtDate } from './i18n.js';
+import { errorText } from './error-text.js';
 import { mountAppShell } from './app-shell.js';
 import { confirmDialog, toast } from './app-dialog.js';
 import { onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js';
@@ -206,7 +207,7 @@ $('save-template-btn').addEventListener('click', async () => {
     status.textContent = `${t('lib.da_luu_mau_vao_thu_vien', { p0: saved.length, p1: saved.join(' · ') })}`;
   } catch (err) {
     console.error(err);
-    status.textContent = `${t('lib.loi_khi_luu', { p0: saved.length ? `${t('lib.da_luu_mau', { p0: saved.length, p1: days.length })} ` : '', p1: err.message })}`;
+    status.textContent = `${t('lib.loi_khi_luu', { p0: saved.length ? `${t('lib.da_luu_mau', { p0: saved.length, p1: days.length })} ` : '', p1: errorText(err) })}`;
   } finally {
     btn.disabled = false;
     await refreshTemplates();
@@ -263,7 +264,7 @@ async function handleDeleteTemplate(tpl) {
     await deleteProgramTemplate(coachUid, tpl.id);
     await refreshTemplates();
   } catch (err) {
-    toast(t('lib.loi_khi_xoa') + err.message, 'error');
+    toast(t('lib.loi_khi_xoa') + errorText(err), 'error');
   }
 }
 
@@ -337,7 +338,7 @@ async function submitApply(panel, template) {
     status.textContent = `${t('lib.da_them_bai_mo_hoc_vien', { p0: toCreate.length })}`;
   } catch (err) {
     console.error(err);
-    status.textContent = t('lib.loi_khi_tao_giao_an') + err.message;
+    status.textContent = t('lib.loi_khi_tao_giao_an') + errorText(err);
   } finally {
     btn.disabled = false;
   }

@@ -66,7 +66,7 @@ check('the page shrinks each photo, sends them one after another, and retries on
 });
 
 check('one failed photo does not stop the others, and a failed upload is cleaned out of Storage', () => {
-  assert.match(page, /item\.state = 'error'; item\.message = err\.message/);
+  assert.match(page, /item\.state = 'error'; item\.message = err\?\.message \? errorText\(err\)/);
   assert.ok(page.includes('deleteStoragePaths([storagePath, thumbPath]'));
   assert.match(page, /queue = queue\.filter\(\(item\) => item\.state !== 'done'\)/);
 });

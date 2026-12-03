@@ -13,6 +13,10 @@ const BASE = {
   // Common
   'lang.label': 'Language',
   'lang.laterNote': 'Language changed. What you are entering is kept; the whole page switches the next time you open it.',
+  'err.permission': 'Your account isn\'t allowed to do this. Log in again and retry; if it still fails, tell David.',
+  'err.offline': 'The connection is unstable. Check it and try again.',
+  'err.notFound': 'This data is no longer there; it may have been deleted. Reload the page and try again.',
+  'err.generic': 'Something went wrong. Try again; if it still fails, send David a screenshot.',
   'date.weekday.0': 'Sunday',
   'date.weekday.1': 'Monday',
   'date.weekday.2': 'Tuesday',
