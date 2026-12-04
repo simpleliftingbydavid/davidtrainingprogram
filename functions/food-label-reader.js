@@ -29,16 +29,17 @@ const LIMITS = Object.freeze({
 });
 const READ_UNITS = Object.freeze(['kcal', 'kJ', 'g', 'mg', 'µg']);
 
-const amountSchema = {
-  anyOf: [
-    { type: 'null' },
-    {
-      type: 'object',
-      properties: { amount: { type: 'number' }, unit: { type: 'string', enum: READ_UNITS } },
-      required: ['amount', 'unit'],
-      additionalProperties: false,
-    },
-  ],
+/** Một số đọc trên nhãn. Chất không có trên nhãn thì không có dòng (không dùng null): Claude API chỉ cho
+ *  tối đa 16 trường "có thể null" trong một khuôn, 12 chất mà mỗi chất một trường null thì vượt (2026-12-04). */
+const readingSchema = {
+  type: 'object',
+  properties: {
+    nutrient: { type: 'string', enum: [...LABEL_KEYS, 'salt'] },
+    amount: { type: 'number' },
+    unit: { type: 'string', enum: READ_UNITS },
+  },
+  required: ['nutrient', 'amount', 'unit'],
+  additionalProperties: false,
 };
 
 /** Khuôn JSON Claude phải trả (structured outputs). */
@@ -53,12 +54,7 @@ const LABEL_SCHEMA = Object.freeze({
     basis: { anyOf: [{ type: 'null' }, { type: 'string', enum: ['per100', 'perServing'] }] },
     servingLabel: { anyOf: [{ type: 'null' }, { type: 'string' }] },
     servingAmount: { anyOf: [{ type: 'null' }, { type: 'number' }] },
-    values: {
-      type: 'object',
-      properties: { ...Object.fromEntries(LABEL_KEYS.map((key) => [key, amountSchema])), salt: amountSchema },
-      required: [...LABEL_KEYS, 'salt'],
-      additionalProperties: false,
-    },
+    values: { type: 'array', items: readingSchema },
   },
   required: ['nutritionTableFound', 'productNameFound', 'name', 'brand', 'unit', 'basis', 'servingLabel', 'servingAmount', 'values'],
   additionalProperties: false,
@@ -73,7 +69,7 @@ Return exactly what is printed. Never estimate or guess a number that is not on 
 - unit: "ml" for drinks/liquids measured in ml, otherwise "g".
 - basis: "per100" if the column you read is per 100 g / 100 ml; "perServing" if it is per serving/portion ("khẩu phần", "mỗi hộp", "per serving"). If the label shows both, read the per 100 g/ml column.
 - servingLabel: the serving description as printed (e.g. "1 hộp 180 ml"), null if none. servingAmount: the serving size in g or ml as a number, null if none.
-- values: the amount and its printed unit for energy (kcal; use kJ only if kcal is not printed), protein, carbohydrate (carb, total carbohydrate), fat (total fat), fiber (dietary fiber), potassium, sodium, calcium, magnesium, iron, zinc. If sodium is not printed but salt is, put salt in "salt". If a nutrient is given only as % daily value with no amount, use null.
+- values: one entry per nutrient printed on the label, with its amount and printed unit: kcal (energy; use kJ only if kcal is not printed), protein, carb (total carbohydrate), fat (total fat), fiber (dietary fiber), potassium, sodium, calcium, magnesium, iron, zinc. If sodium is not printed but salt is, add an entry "salt". Leave out any nutrient that is not printed, or is given only as % daily value with no amount. At most one entry per nutrient.
 - nutritionTableFound: false if no nutrition table is readable. productNameFound: false if no product name is readable.
 Use a dot as the decimal separator (1,5 g on the label is 1.5).`;
 
@@ -112,15 +108,22 @@ function normalizeLabelReading(raw = {}) {
     servingLabel: clean(raw.servingLabel, 40),
     servingAmount: Number.isFinite(servingAmount) && servingAmount > 0 && servingAmount <= 3000 ? round2(servingAmount) : null,
   };
+  // values: danh sách {nutrient, amount, unit} từ Claude (từ 2026-12-04), hoặc object theo chất (dạng cũ).
+  const readings = Array.isArray(raw.values)
+    ? raw.values.reduce((byKey, item) => {
+      if (item && typeof item.nutrient === 'string' && !(item.nutrient in byKey)) byKey[item.nutrient] = { amount: item.amount, unit: item.unit };
+      return byKey;
+    }, {})
+    : (raw.values && typeof raw.values === 'object' ? raw.values : {});
   const values = {};
   const converted = [];
   const dropped = [];
   const factor = basis === 'perServing' && fields.servingAmount ? 100 / fields.servingAmount : 1;
   LABEL_KEYS.forEach((key) => {
-    let { value, from } = toAppUnit(key, raw.values?.[key]);
+    let { value, from } = toAppUnit(key, readings[key]);
     if (key === 'sodium' && value === null) {
       // Chỉ có muối: natri (mg) = muối (g) × 1000 / 2,5.
-      const salt = toAppUnit('fiber', raw.values?.salt).value; // muối quy về g
+      const salt = toAppUnit('fiber', readings.salt).value; // muối quy về g
       if (salt !== null) { value = round2((salt * 1000) / 2.5); from = 'salt'; }
     }
     if (value !== null && basis && round2(value * factor) > LIMITS[key]) { dropped.push(key); value = null; from = undefined; }

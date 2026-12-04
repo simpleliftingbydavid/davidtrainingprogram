@@ -22,6 +22,29 @@ const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf
 const amount = (value, unit) => ({ amount: value, unit });
 const emptyValues = () => Object.fromEntries([...reader.LABEL_KEYS, 'salt'].map((key) => [key, null]));
 
+// 2026-12-04: Claude API từ chối khuôn có hơn 16 trường null/anyOf ("too many parameters with union types").
+await check('the label schema stays within the API limit of 16 union-typed fields', () => {
+  let unions = 0;
+  const walk = (node) => {
+    if (!node || typeof node !== 'object') return;
+    if (Array.isArray(node.anyOf) || Array.isArray(node.type)) unions++;
+    Object.values(node).forEach(walk);
+  };
+  walk(reader.LABEL_SCHEMA);
+  assert.ok(unions <= 16, `${unions} union-typed fields`);
+});
+
+await check('nutrients come back as a list; missing ones are left out, the first entry wins', () => {
+  const out = reader.normalizeLabelReading({
+    unit: 'ml', basis: 'per100',
+    values: [{ nutrient: 'kcal', amount: 63, unit: 'kcal' }, { nutrient: 'calcium', amount: 0.12, unit: 'g' }, { nutrient: 'kcal', amount: 999, unit: 'kcal' }, { nutrient: 'salt', amount: 0.1, unit: 'g' }],
+  });
+  assert.equal(out.values.kcal, 63);
+  assert.equal(out.values.calcium, 120);
+  assert.equal(out.values.sodium, 40, 'salt 0.1 g → sodium 40 mg');
+  assert.equal(out.values.fiber, null);
+});
+
 await check('a per-100 ml milk label comes back as form values in the app units', () => {
   const out = reader.normalizeLabelReading({
     nutritionTableFound: true, productNameFound: true, name: '  Sữa tươi   không đường ', brand: 'Vinamilk', unit: 'ml', basis: 'per100',
