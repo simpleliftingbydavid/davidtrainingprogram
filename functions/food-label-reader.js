@@ -173,6 +173,19 @@ async function reserveRead(db, uid, now = new Date(), limit = MAX_READS_PER_DAY)
 }
 
 /**
+ * Số lần chụp nhãn mỗi ngày của một học viên (2026-12-04), từ students/{uid}/foodAccess/main.
+ * Cùng quy tắc với foodAccessRights trong food-access.js (web): chưa có cài đặt thì 10;
+ * mức 'basic' thì 0 (không chụp); số khác 0, 10, 20 thì về 10.
+ */
+const PHOTO_LIMITS = [0, 10, 20];
+function photoLimitFor(access) {
+  if (!access) return MAX_READS_PER_DAY;
+  if (access.level === 'basic') return 0;
+  const limit = Number(access.photoLimit);
+  return PHOTO_LIMITS.includes(limit) && access.photoLimit !== null && access.photoLimit !== '' ? limit : MAX_READS_PER_DAY;
+}
+
+/**
  * Trả lại lượt đã giữ khi gọi Claude thất bại (Claude chưa trả lời, không tốn tiền đọc).
  * Cùng ngày với lúc giữ lượt (truyền cùng `now`). Không xuống dưới 0.
  */
@@ -247,5 +260,5 @@ function parseResponse(response) {
 
 module.exports = {
   MODEL, MAX_READS_PER_DAY, MAX_IMAGES, LABEL_KEYS, APP_UNITS, LABEL_SCHEMA, PROMPT,
-  toAppUnit, normalizeLabelReading, validateImages, vietnamDayKey, reserveRead, releaseRead, classifyApiError, buildRequest, parseResponse,
+  toAppUnit, normalizeLabelReading, validateImages, vietnamDayKey, reserveRead, releaseRead, photoLimitFor, classifyApiError, buildRequest, parseResponse,
 };

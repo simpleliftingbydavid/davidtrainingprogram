@@ -31,7 +31,7 @@ service cloud.firestore {
     function validLabelFood() {
       let d = request.resource.data;
       return d.keys().hasAll(['name', 'brand', 'unit', 'servingLabel', 'servingAmount', 'per100', 'archived', 'updatedAt'])
-        && d.keys().hasOnly(['name', 'brand', 'unit', 'servingLabel', 'servingAmount', 'per100', 'archived', 'updatedAt', 'createdAt'])
+        && d.keys().hasOnly(['name', 'brand', 'unit', 'servingLabel', 'servingAmount', 'per100', 'archived', 'updatedAt', 'createdAt', 'estimated', 'sourceRef'])
         && d.name is string && d.name.size() > 0 && d.name.size() <= 80
         && d.brand is string && d.brand.size() <= 60
         && d.unit in ['g', 'ml']
@@ -40,7 +40,24 @@ service cloud.firestore {
         && d.per100 is map
         && d.per100.keys().hasOnly(['kcal', 'protein', 'carb', 'fat', 'fiber', 'potassium', 'sodium', 'calcium', 'magnesium', 'iron', 'zinc'])
         && d.per100.kcal is number && d.per100.protein is number && d.per100.carb is number && d.per100.fat is number
-        && d.archived is bool;
+        && d.archived is bool
+        && (!('estimated' in d) || d.estimated == true)
+        && (!('sourceRef' in d) || (d.sourceRef is string && d.sourceRef.size() > 0 && d.sourceRef.size() <= 120));
+    }
+    // Quyền thêm món của học viên (2026-12-04, food-access.js): students/{id}/foodAccess/main do coach đặt.
+    // Chưa có doc thì là 'standard' (như trước đây).
+    function foodLevel(studentId) {
+      let path = /databases/$(database)/documents/students/$(studentId)/foodAccess/main;
+      return exists(path) ? get(path).data.level : 'standard';
+    }
+    // Cơ bản: không lưu Món của tôi mới, không thêm sản phẩm. Món tự ước tính: chỉ mức Mở rộng.
+    function canAddFoods(studentId) {
+      return foodLevel(studentId) in ['standard', 'expanded'];
+    }
+    function canSaveLabelFood(studentId) {
+      return request.resource.data.get('estimated', false) == true
+        ? foodLevel(studentId) == 'expanded'
+        : canAddFoods(studentId);
     }
     function validCoachDish() {
       let d = request.resource.data;
@@ -557,9 +574,11 @@ service cloud.firestore {
         allow read: if canAccessStudent(studentId);
         allow delete: if isStudent(studentId);
         allow create: if isStudent(studentId) && validMyDish()
-          && request.resource.data.createdAt == request.time;
+          && request.resource.data.createdAt == request.time
+          && canAddFoods(studentId);
         allow update: if isStudent(studentId) && validMyDish()
-          && request.resource.data.createdAt == resource.data.createdAt;
+          && request.resource.data.createdAt == resource.data.createdAt
+          && canAddFoods(studentId);
       }
       // Sản phẩm của tôi (2026-11-17): sản phẩm đóng gói học viên tự thêm (có thể chụp nhãn để điền sẵn).
       // Học viên thêm, sửa, xoá; coach của học viên chỉ xem. Cùng kiểm tra dữ liệu như Món theo nhãn.
@@ -567,9 +586,24 @@ service cloud.firestore {
         allow read: if canAccessStudent(studentId);
         allow delete: if isStudent(studentId);
         allow create: if isStudent(studentId) && validLabelFood()
-          && request.resource.data.createdAt == request.time;
+          && request.resource.data.createdAt == request.time
+          && !('sourceRef' in request.resource.data)
+          && canSaveLabelFood(studentId);
         allow update: if isStudent(studentId) && validLabelFood()
-          && request.resource.data.createdAt == resource.data.createdAt;
+          && request.resource.data.createdAt == resource.data.createdAt
+          && !('sourceRef' in request.resource.data)
+          && canSaveLabelFood(studentId);
+      }
+      // Quyền thêm món (2026-12-04): coach của học viên đặt; học viên và coach đọc. Không ai xoá.
+      match /foodAccess/{docId} {
+        allow read: if canAccessStudent(studentId);
+        allow create, update: if isAssignedCoach(studentId) && docId == 'main'
+          && request.resource.data.keys().hasAll(['level', 'photoLimit', 'updatedAt'])
+          && request.resource.data.keys().hasOnly(['level', 'photoLimit', 'updatedAt'])
+          && request.resource.data.level in ['basic', 'standard', 'expanded']
+          && request.resource.data.photoLimit in [0, 10, 20]
+          && request.resource.data.updatedAt == request.time;
+        allow delete: if false;
       }
       // Món học viên cần thêm (2026-12-02): học viên tìm món không có thì báo David.
       // Học viên tạo và đọc yêu cầu của mình; coach của học viên đọc và đánh dấu đã thêm / bỏ qua.

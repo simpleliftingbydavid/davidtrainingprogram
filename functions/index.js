@@ -587,14 +587,19 @@ exports.readFoodLabel = onCall({
 async function readFoodLabelFor(request) {
   const uid = request.auth?.uid;
   if (!uid) throw new HttpsError('unauthenticated', 'login');
-  const [coach, student] = await Promise.all([db.doc(`coaches/${uid}`).get(), db.doc(`students/${uid}`).get()]);
+  const [coach, student, access] = await Promise.all([
+    db.doc(`coaches/${uid}`).get(), db.doc(`students/${uid}`).get(), db.doc(`students/${uid}/foodAccess/main`).get(),
+  ]);
   if (!coach.exists && !student.exists) throw new HttpsError('permission-denied', 'role');
+  // Số lần chụp mỗi ngày: coach giữ mặc định; học viên theo cài đặt David đặt (2026-12-04). 0 là tắt chụp nhãn.
+  const limit = coach.exists ? foodLabel.MAX_READS_PER_DAY : foodLabel.photoLimitFor(access.exists ? access.data() : null);
+  if (limit <= 0) throw new HttpsError('permission-denied', 'photoOff', { reason: 'photoOff' });
   let images;
   try { images = foodLabel.validateImages(request.data?.images); } catch (error) { throw new HttpsError('invalid-argument', 'images'); }
   let quota;
   const now = new Date();
-  try { quota = await foodLabel.reserveRead(db, uid, now); } catch (error) {
-    if (error.code === 'resource-exhausted') throw new HttpsError('resource-exhausted', 'quota', { limit: foodLabel.MAX_READS_PER_DAY });
+  try { quota = await foodLabel.reserveRead(db, uid, now, limit); } catch (error) {
+    if (error.code === 'resource-exhausted') throw new HttpsError('resource-exhausted', 'quota', { limit });
     throw error;
   }
   const client = new Anthropic({ apiKey: ANTHROPIC_API_KEY.value() });

@@ -77,6 +77,7 @@ export function readErrorText(error) {
   }
   if (code === 'unavailable' || code === 'deadline-exceeded') return t('lp.err.busy');
   if (code === 'not-found') return t('lp.err.notReady');
+  if (code === 'permission-denied' && reason === 'photoOff') return t('lp.err.photoOff');
   if (code === 'unauthenticated' || code === 'permission-denied') return t('lp.err.rights');
   return t('lp.err.generic');
 }

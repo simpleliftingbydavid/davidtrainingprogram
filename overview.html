@@ -49,10 +49,13 @@ import { auth } from './firebase-init.js';
 import { t, fmtNumber, fmtDate } from './i18n.js';
 import { mountAppShell } from './app-shell.js';
 import { confirmDialog } from './app-dialog.js';
+import { errorText } from './error-text.js';
 import { onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js';
 import {
   getMyRole, getNutritionPlan, listBodyWeightLogs, listMyStudents, listNutritionCheckins, listProgressPhotos, setStudentNutritionSettings, setStudentPhotoConsent,
+  getStudentFoodAccess, setStudentFoodAccess,
 } from './training-data.js';
+import { FOOD_LEVELS, PHOTO_LIMITS, isDefaultFoodAccess, normalizeFoodAccess } from './food-access.js';
 import { MAX_MEALS_PER_DAY, MAX_PROTEIN_NOTE, MAX_STEP_TARGET, mealCountFor, normalizeNutritionSettings, nutritionMode, settingsErrors } from './nutrition-simple.js';
 import { redirectForUnexpectedRole } from './auth-session-utils.js';
 import { foodLogAveragesMarkup, foodLogDayMarkup } from './nutrition-food-log-ui.js';
@@ -126,7 +129,9 @@ async function load(list) {
         listBodyWeightLogs(student.id, { max: view === 'student' ? JOURNEY_MAX : 120 }),
         listProgressPhotos(student.id),
       ]);
-      data.set(student.id, { plan, checkins: checkins || [], weights: weights || [], photos: photos || [] });
+      // Quyền thêm món (2026-12-04): chỉ trang một học viên; đọc lỗi thì không hiện phần này.
+      const foodAccess = view === 'student' ? await getStudentFoodAccess(student.id).catch((error) => { console.error('food access load failed', error); return null; }) : null;
+      data.set(student.id, { plan, checkins: checkins || [], weights: weights || [], photos: photos || [], foodAccess });
     } catch (error) {
       console.error('overview load failed', student.id, error);
       data.set(student.id, { error: true });
@@ -332,6 +337,7 @@ function settingsDetail(row) {
   const current = [
     settings.stepTarget ? `${t('ov.buoc_3', { p0: fmtNumber(settings.stepTarget, { grouping: true }) })}` : '',
     settings.mealsPerDay ? `${t('ov.bua_ngay', { p0: settings.mealsPerDay })}` : fromPlan ? `${t('ov.bua_theo_ke_hoach', { p0: fromPlan })}` : '',
+    row.raw.foodAccess && !isDefaultFoodAccess(row.raw.foodAccess) ? t('ov.fa.summary', { level: t(`ov.fa.level.${normalizeFoodAccess(row.raw.foodAccess).level}`) }) : '',
   ].filter(Boolean).join(' · ');
   return `<details class="cu-card ov-section ov-settings-card" id="ov-settings-card"${settingsOpen ? ' open' : ''}>
     <summary class="cu-card-head"><h3>${t('ov.cai_dat_dinh_duong')}</h3>${modeChip(row.student)}<span class="ov-settings-now">${escapeHtml(current)}</span></summary>
@@ -350,7 +356,29 @@ function settingsDetail(row) {
       <button type="submit" class="cu-cta ov-export-btn" id="ov-settings-save">${t('ov.luu_cai_dat')}</button>
       <p class="ov-status" id="ov-settings-status"></p>
     </form>
+    ${foodAccessForm(row)}
   </details>`;
+}
+
+/** Quyền thêm món của học viên (2026-12-04, food-access.js): lưu riêng, không đụng cài đặt ở trên. */
+function foodAccessForm(row) {
+  if (!row.raw.foodAccess) return '';
+  const access = normalizeFoodAccess(row.raw.foodAccess);
+  const levels = FOOD_LEVELS.map((level) => `<label><input type="radio" name="level" value="${level}"${access.level === level ? ' checked' : ''}> <span><strong>${t(`ov.fa.level.${level}`)}</strong> ${t(`ov.fa.desc.${level}`)}</span></label>`).join('');
+  const photos = PHOTO_LIMITS.map((limit) => `<option value="${limit}"${access.photoLimit === limit ? ' selected' : ''}>${limit ? t('ov.fa.photoN', { n: limit }) : t('ov.fa.photoOff')}</option>`).join('');
+  return `<form id="ov-food-access" class="ov-settings ov-food-access" novalidate>
+      <h4 class="ov-sub-head">${t('ov.fa.title')}</h4>
+      <fieldset class="ov-mode">
+        <legend>${t('ov.fa.levelLegend')}</legend>
+        ${levels}
+      </fieldset>
+      <div class="ov-settings-grid">
+        <label>${t('ov.fa.photoLabel')}<select name="photoLimit">${photos}</select></label>
+      </div>
+      <p class="ov-hint">${t('ov.fa.hint')}</p>
+      <button type="submit" class="cu-cta ov-export-btn" id="ov-food-access-save">${t('ov.fa.save')}</button>
+      <p class="ov-status" id="ov-food-access-status" role="status"></p>
+    </form>`;
 }
 
 function dayDetail(row) {
@@ -551,6 +579,26 @@ function bindStudent(row) {
     } catch (error) {
       console.error(error);
       status.textContent = t('ov.chua_luu_duoc_kiem_tra_mang');
+      status.className = 'ov-status is-error';
+      button.disabled = false;
+    }
+  });
+  $('ov-food-access')?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const form = event.target;
+    const status = $('ov-food-access-status');
+    const button = $('ov-food-access-save');
+    button.disabled = true;
+    status.className = 'ov-status';
+    status.textContent = t('workout.save.saving');
+    try {
+      row.raw.foodAccess = await setStudentFoodAccess(row.student.id, { level: form.level.value, photoLimit: Number(form.photoLimit.value) });
+      settingsOpen = true;
+      renderStudent();
+      $('ov-food-access-status').textContent = t('ov.fa.saved');
+    } catch (error) {
+      console.error(error);
+      status.textContent = t('cdh.chua_luu_duoc', { p0: errorText(error) });
       status.className = 'ov-status is-error';
       button.disabled = false;
     }

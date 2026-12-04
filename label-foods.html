@@ -143,7 +143,7 @@
 
   <section class="lf-clients" id="lf-clients" hidden>
     <h3><span data-i18n="lfh.client.title">Học viên đã thêm</span> <span class="small-note" id="lf-clients-count"></span></h3>
-    <p class="small-note" style="margin:0 0 12px;" data-i18n="lfh.client.intro">Sản phẩm học viên tự nhập từ nhãn, hiện chỉ người đó dùng. Xem số liệu rồi bấm "Chia sẻ cho mọi học viên" để đưa vào danh sách chung.</p>
+    <p class="small-note" style="margin:0 0 12px;" data-i18n="lfh.client.intro">Sản phẩm học viên nhập từ nhãn và món học viên tự ước tính (có dấu "Tự ước tính"), hiện chỉ người đó dùng. Xem số liệu rồi bấm "Chia sẻ cho mọi học viên" để đưa vào danh sách chung.</p>
     <div id="lf-clients-list"></div>
     <details class="lf-clients-more" id="lf-clients-done-wrap" hidden>
       <summary id="lf-clients-done-summary"></summary>
@@ -423,7 +423,8 @@ $('lf-clients').addEventListener('click', async (event) => {
     if (button.dataset.lfShare) {
       const food = findClientFood(button.dataset.lfShare);
       if (!food) return;
-      await saveLabelFood(coachUid, labelFoodRaw(food));
+      // Ghi lại nguồn (mã học viên/mã sản phẩm); món tự ước tính giữ dấu "ước tính" cho tới khi David sửa số.
+      await saveLabelFood(coachUid, { ...labelFoodRaw(food), sourceRef: clientLabelFoodRef(food) });
       toast(t('lfh.client.shared', { name: labelFoodTitle(food) }), 'success');
       await refresh();
       return;
@@ -448,6 +449,7 @@ function itemMarkup(food, client = null) {
   return `<div class="lf-item">
     <div>
       <h4>${escapeHtml(labelFoodTitle(food))}</h4>
+      ${food.estimated ? `<p><small class="lf-est-tag">${t('lp.est.source')}</small></p>` : ''}
       <p>${t('lfh.tren_100_2', { p0: food.unit, p1: macroLine(per100), p2: others ? t('lfh.x.more', { n: others }) : '' })}</p>
       ${food.servingAmount ? `<p><small>${t('lfh.khau_phan', { p0: escapeHtml(food.servingLabel || ''), p1: num(food.servingAmount), p2: food.unit })}</small></p>` : ''}
       ${client ? `<span class="lf-who">${escapeHtml(t('lfh.client.by', { name: food.studentName || t('workout.clientFallback') }))}</span>` : ''}

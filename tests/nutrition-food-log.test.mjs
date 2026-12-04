@@ -201,7 +201,7 @@ check('the coach reads a day by meal and a table of the eleven nutrients', () =>
   assert.match(html, /1 phần vừa · khoảng \d+–\d+ kcal/);
   assert.match(html, /Tối<\/strong><span>không ghi/);
   assert.match(html, /Natri <em>tối đa<\/em>/);
-  assert.match(html, /Có món ăn ngoài: số liệu là ước tính\./);
+  assert.match(html, /Có món ăn ngoài hoặc món tự ước tính: số liệu là ước tính\./);
   assert.match(foodLogDayMarkup(foodLogDay('2026-11-03', null), targetsFromPlan(plan)), /không ghi món nào/);
   const summary = foodLogSummary([day, foodLogDay('2026-11-03', null)], targetsFromPlan(plan));
   assert.match(foodLogAveragesMarkup(summary, targetsFromPlan(plan)), /Trung bình trên 1\/2 ngày có ghi/);

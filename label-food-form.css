@@ -45,3 +45,6 @@
 .lf-mine-list small { display:block; color:var(--text-500); }
 .lf-mine-list .lf-mine-actions { display:flex; gap:6px; flex-shrink:0; }
 .lf-mine-list button { padding:6px 10px; }
+/* Món tự ước tính (2026-12-04): chọn loại món, và dấu "Tự ước tính" trên món học viên tự nhập số. */
+.lf-mode { margin:14px 0 4px; }
+.lf-est-tag, .lf-mine-list .lf-est-tag { display:inline-block; margin-top:2px; padding:1px 8px; border-radius:999px; background:var(--surface-alt); color:var(--text-700); font-size:var(--dc-fs-xs); font-weight:700; }

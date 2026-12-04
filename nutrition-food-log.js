@@ -110,6 +110,7 @@ export function normalizeFoodEntry(raw = {}) {
     return {
       id, meal, kind: 'label', labelId: String(raw.labelId ?? '').slice(0, 40), name: labelName, unit,
       amount: Math.round(amount * 10) / 10, per100: cleanPer100(raw.per100),
+      ...(raw.estimated === true ? { estimated: true } : {}),
     };
   }
   if (raw.kind === 'street') {
@@ -152,14 +153,14 @@ export function entryNutrients(entry) {
   return oil && base ? sumNutrients([base, foodNutrients(COOK_OIL, oil)]) : base;
 }
 
-/** Tổng theo bữa và cả ngày; estimated = có món ăn ngoài (số ước tính). */
+/** Tổng theo bữa và cả ngày; estimated = có món ăn ngoài hoặc món học viên tự ước tính (số ước tính). */
 export function dayTotals(entries = []) {
   const perMeal = Object.fromEntries(FOOD_LOG_MEALS.map((meal) => {
     const items = entries.filter((entry) => entry.meal === meal.id);
     return [meal.id, { count: items.length, ...roundNutrients(sumNutrients(items.map(entryNutrients))) }];
   }));
   const all = roundNutrients(sumNutrients(entries.map(entryNutrients)));
-  return { perMeal, ...all, estimated: entries.some((entry) => entry.kind === 'street'), count: entries.length };
+  return { perMeal, ...all, estimated: entries.some((entry) => entry.kind === 'street' || entry.estimated === true), count: entries.length };
 }
 
 /**
@@ -239,7 +240,8 @@ export function labelSearchItems(labelFoods = []) {
   return labelFoods.filter((food) => food && !food.archived && food.name).map((food) => ({
     kind: 'label', labelId: food.id, name: labelFoodTitle(food), unit: food.unit === 'ml' ? 'ml' : 'g',
     per100: cleanPer100(food.per100), servingLabel: food.servingLabel || '', servingAmount: Number(food.servingAmount) || null,
-    source: food.mine ? t('lp.mine.source') : t('source.label'),
+    source: food.estimated ? t('lp.est.source') : food.mine ? t('lp.mine.source') : t('source.label'),
+    ...(food.estimated === true ? { estimated: true } : {}),
   }));
 }
 
@@ -270,7 +272,7 @@ export function frequentFoods(days = [], { limit = 8 } = {}) {
       const key = `${entry.kind}:${entry.labelId || entry.name}`;
       const known = stats.get(key);
       if (known) known.count += 1;
-      else if (entry.kind === 'label') stats.set(key, { count: 1, entry: { kind: 'label', labelId: entry.labelId, name: entry.name, unit: entry.unit, amount: entry.amount, per100: entry.per100 } });
+      else if (entry.kind === 'label') stats.set(key, { count: 1, entry: { kind: 'label', labelId: entry.labelId, name: entry.name, unit: entry.unit, amount: entry.amount, per100: entry.per100, ...(entry.estimated ? { estimated: true } : {}) } });
       else stats.set(key, { count: 1, entry: { kind: entry.kind, name: entry.name, grams: entry.grams, ml: entry.ml, servings: entry.servings, cooked: entry.cooked, method: entry.method, size: entry.size } });
     });
   });
@@ -298,7 +300,7 @@ export function entryAmountLabel(entry, number = (value) => String(value)) {
       ? t('amount.streetRange', { n: number(entry.servings), size, low: number(range.low), high: number(range.high) })
       : t('amount.street', { n: number(entry.servings) });
   }
-  if (entry?.kind === 'label') return t('amount.label', { n: number(entry.amount), unit: entry.unit });
+  if (entry?.kind === 'label') return t(entry.estimated ? 'amount.estimate' : 'amount.label', { n: number(entry.amount), unit: entry.unit });
   if (isLiquid(entry?.name)) return `${number(entryMl(entry))} ml`;
   const oil = methodOilGrams(entry);
   const method = oil ? t('amount.method', { method: t(`method.${entry.method}`), oil: number(oil) }) : '';

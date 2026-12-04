@@ -241,10 +241,33 @@ await check('a failed Claude call gives the read back; a reply from Claude (even
   assert.equal((await reader.releaseRead(db, 'nobody', now)).used, 0, 'nothing to give back');
   const source = read('functions/index.js');
   const block = source.slice(source.indexOf('async function readFoodLabelFor'));
-  assert.match(block, /const now = new Date\(\);\n  try \{ quota = await foodLabel\.reserveRead\(db, uid, now\); \}/);
+  assert.match(block, /const now = new Date\(\);\n  try \{ quota = await foodLabel\.reserveRead\(db, uid, now, limit\); \}/);
   assert.match(block, /const failure = foodLabel\.classifyApiError\(error\);[\s\S]*?await foodLabel\.releaseRead\(db, uid, now\);[\s\S]*?throw new HttpsError\(failure\.code, 'api', \{ reason: failure\.reason \}\);/);
   // releaseRead only in the Claude-call catch: an unreadable reply was a real (paid) read.
   assert.equal(block.split('releaseRead').length - 1, 1);
+});
+
+await check('the photo limit per client: David\'s setting, read on the server; basic and 0 turn photos off', async () => {
+  assert.equal(reader.photoLimitFor(null), 10, 'no setting: the old 10 a day');
+  assert.equal(reader.photoLimitFor({ level: 'standard', photoLimit: 20 }), 20);
+  assert.equal(reader.photoLimitFor({ level: 'expanded', photoLimit: 0 }), 0);
+  assert.equal(reader.photoLimitFor({ level: 'basic', photoLimit: 20 }), 0, 'basic never reads labels');
+  assert.equal(reader.photoLimitFor({ level: 'standard', photoLimit: 999 }), 10, 'odd values fall back to 10');
+  assert.equal(reader.photoLimitFor({ level: 'standard', photoLimit: null }), 10);
+  // Same rule as the web (food-access.js), so the button and the server agree.
+  const { foodAccessRights } = await import('../food-access.js');
+  for (const access of [null, { level: 'standard', photoLimit: 20 }, { level: 'expanded', photoLimit: 0 }, { level: 'basic', photoLimit: 20 }, { level: 'standard', photoLimit: 999 }, { level: 'nonsense', photoLimit: 10 }]) {
+    assert.equal(foodAccessRights(access).photoLimit, reader.photoLimitFor(access?.level === 'nonsense' ? { ...access, level: 'standard' } : access), JSON.stringify(access));
+  }
+  const block = read('functions/index.js').slice(read('functions/index.js').indexOf('async function readFoodLabelFor'));
+  assert.match(block, /db\.doc\(`students\/\$\{uid\}\/foodAccess\/main`\)\.get\(\)/, 'the server reads the setting itself');
+  assert.match(block, /const limit = coach\.exists \? foodLabel\.MAX_READS_PER_DAY : foodLabel\.photoLimitFor\(access\.exists \? access\.data\(\) : null\);/);
+  assert.ok(block.indexOf("throw new HttpsError('permission-denied', 'photoOff'") < block.indexOf('reserveRead'), 'turned off: refused before any read is counted');
+  assert.match(block, /throw new HttpsError\('resource-exhausted', 'quota', \{ limit \}\)/, 'the message names this client\'s own limit');
+  assert.ok(!/request\.data\?\.limit|request\.data\.limit/.test(block), 'never trusts a limit sent by the app');
+  const off = readErrorText({ code: 'functions/permission-denied', message: 'photoOff', details: { reason: 'photoOff' } });
+  assert.notEqual(off, readErrorText({ code: 'functions/permission-denied' }));
+  assert.match(readErrorText({ code: 'functions/resource-exhausted', details: { limit: 20 } }), /20/);
 });
 
 await check('web: setup and billing problems say so, instead of "busy"', () => {

@@ -22,6 +22,7 @@ export const MAX_LABEL_AMOUNT = 3000;
 const MAX_NAME = 80;
 const MAX_BRAND = 60;
 const MAX_SERVING_LABEL = 40;
+const MAX_SOURCE_REF = 120;
 /** Giới hạn trên 100 g/ml, để bắt lỗi gõ nhầm (VD gõ 1000 thay vì 100). */
 const LIMITS = Object.freeze({
   kcal: 900, protein: 100, carb: 100, fat: 100, fiber: 100,
@@ -69,7 +70,67 @@ export function normalizeLabelFood(raw = {}) {
     per100[key] = scaled;
   });
   if (errors.length) return { ok: false, errors };
-  return { ok: true, food: { name, brand, unit, servingLabel, servingAmount: servingAmount ?? null, per100 } };
+  // Món tự ước tính (2026-12-04) giữ dấu "ước tính"; bản David chép vào danh sách chung ghi lại nguồn.
+  const extra = {
+    ...(raw.estimated === true ? { estimated: true } : {}),
+    ...(typeof raw.sourceRef === 'string' && raw.sourceRef ? { sourceRef: raw.sourceRef.slice(0, MAX_SOURCE_REF) } : {}),
+  };
+  return { ok: true, food: { name, brand, unit, servingLabel, servingAmount: servingAmount ?? null, per100, ...extra } };
+}
+
+// ---- Món tự ước tính (2026-12-04, học viên ở mức Mở rộng) ----
+// Món không có nhãn (món nhà nấu, quán ven đường): học viên nhập số cho 1 khẩu phần mình hay ăn.
+// Lưu cùng dạng sản phẩm đóng gói (quy về 100 g/ml), có thêm estimated: true.
+
+/** Calo mà đạm, carb, béo của món ước tính cho ra (4, 4, 9 kcal mỗi gram). */
+export const macroKcal = (values = {}) => 4 * (Number(values.protein) || 0) + 4 * (Number(values.carb) || 0) + 9 * (Number(values.fat) || 0);
+
+/**
+ * Calo lệch quá xa so với đạm, carb, béo: chặn, vì gần như chắc là gõ nhầm.
+ * Cho rộng tay vì số ước tính không chính xác, và đồ có cồn có calo không nằm trong 3 chất này:
+ * - thấp quá: calo nhỏ hơn 75% số calo của 3 chất, trừ thêm 15 kcal;
+ * - cao quá: calo lớn hơn 2 lần số calo của 3 chất, cộng thêm 50 kcal.
+ * @returns {'low'|'high'|null}
+ */
+export function kcalMismatch(values = {}) {
+  const kcal = Number(values.kcal);
+  if (!Number.isFinite(kcal)) return null;
+  const fromMacros = macroKcal(values);
+  if (kcal < fromMacros * 0.75 - 15) return 'low';
+  if (kcal > fromMacros * 2 + 50) return 'high';
+  return null;
+}
+
+/**
+ * Kiểm tra và quy đổi một món tự ước tính.
+ * raw: { name, unit, servingLabel, servingAmount, values: {kcal, protein, carb, fat} } — số cho 1 khẩu phần.
+ * @returns {{ok:true, food} | {ok:false, errors:string[]}}
+ */
+export function normalizeEstimatedFood(raw = {}) {
+  const errors = [];
+  const servingAmount = labelNumber(raw.servingAmount);
+  if (servingAmount === null) errors.push(t('lp.est.needAmount'));
+  const values = Object.fromEntries(LABEL_REQUIRED.map((key) => [key, raw.values?.[key]]));
+  const result = normalizeLabelFood({
+    name: raw.name, brand: '', unit: raw.unit, servingLabel: raw.servingLabel, servingAmount: raw.servingAmount,
+    basis: 'perServing', values, estimated: true,
+  });
+  if (!result.ok) return { ok: false, errors: [...errors, ...result.errors.filter((error) => !(servingAmount === null && error === t('lf.so_tren_nhan_tinh_theo_khau')))] };
+  if (errors.length) return { ok: false, errors };
+  const numbers = Object.fromEntries(LABEL_REQUIRED.map((key) => [key, labelNumber(values[key])]));
+  const mismatch = kcalMismatch(numbers);
+  if (mismatch) return { ok: false, errors: [t(mismatch === 'low' ? 'lp.est.kcalLow' : 'lp.est.kcalHigh', { kcal: Math.round(macroKcal(numbers)) })] };
+  return result;
+}
+
+/** Số cho 1 khẩu phần của một món ước tính đã lưu (để sửa lại trong form). */
+export function estimatedFoodRaw(food = {}) {
+  const amount = Number(food.servingAmount) || 0;
+  const values = Object.fromEntries(LABEL_REQUIRED.map((key) => {
+    const per100 = Number(food.per100?.[key]);
+    return [key, Number.isFinite(per100) && amount > 0 ? round2(per100 * amount / 100) : ''];
+  }));
+  return { name: food.name, unit: food.unit === 'ml' ? 'ml' : 'g', servingLabel: food.servingLabel || '', servingAmount: amount || '', values };
 }
 
 const NUTRIENT_NAME_KEYS = new Set(["kcal", "protein", "carb", "fat", "fiber", "potassium", "sodium", "calcium", "magnesium", "iron", "zinc"]);
@@ -139,5 +200,6 @@ export function labelFoodRaw(food = {}) {
     name: food.name, brand: food.brand, unit: food.unit,
     servingLabel: food.servingLabel, servingAmount: food.servingAmount ?? '',
     basis: 'per100', values: { ...(food.per100 || {}) },
+    ...(food.estimated === true ? { estimated: true } : {}),
   };
 }

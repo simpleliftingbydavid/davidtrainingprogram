@@ -2,7 +2,7 @@
 
 File này được tạo từ `i18n-vi.js` và `i18n-en.js` bằng `node scripts/i18n-review.mjs`. Đừng sửa tay: sửa câu trong `i18n-en.js` rồi chạy lại.
 
-Tổng: 3199 câu. Cần David quyết: 2 chỗ (đánh ⚠).
+Tổng: 3239 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 
 ## ⚠ Cần David quyết
 
@@ -1309,7 +1309,7 @@ Tổng: 3199 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `nu.fl.kcalLeft` | Còn lại <strong>{n} kcal</strong> cho hôm nay. | <strong>{n} kcal</strong> left for today. |
 | `nu.fl.kcalOver` | Đã vượt <strong>{n} kcal</strong> so với mục tiêu. | <strong>{n} kcal</strong> over your target. |
 | `nu.fl.noTarget` | David chưa đặt mục tiêu calo: app chỉ cộng những gì bạn đã ăn. | David hasn't set a calorie target: the app just adds up what you've eaten. |
-| `nu.fl.estimated` | Có món ăn ngoài: số liệu là ước tính. | Includes eating-out dishes: the numbers are estimates. |
+| `nu.fl.estimated` | Có món ăn ngoài hoặc món tự ước tính: số liệu là ước tính. | Includes eating-out dishes or your own estimates: the numbers are estimates. |
 | `nu.fl.macroLine` | {kcal} kcal · Đ {p} · C {c} · B {f} | {kcal} kcal · P {p} · C {c} · F {f} |
 | `nu.fl.streetOnly` | Đạm {n} g. Món này chưa tách được thành nguyên liệu: chỉ tính calo và đạm. | Protein {n} g. This dish isn't broken down into ingredients yet: only calories and protein are counted. |
 | `nu.fl.dash` | "—": chưa có số liệu cho chất này. | "—": no data for this nutrient yet. |
@@ -1543,6 +1543,7 @@ Tổng: 3199 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 |---|---|---|
 | `amount.street` | {n} phần · ước tính | one: {n} serving · estimate<br>other: {n} servings · estimate |
 | `amount.label` | {n} {unit} · theo nhãn | {n} {unit} · from label |
+| `amount.estimate` | {n} {unit} · tự ước tính | {n} {unit} · own estimate |
 | `amount.cooked` |  chín {raw} |  cooked {raw} |
 | `amount.raw` | ≈ {n} g sống | ≈ {n} g raw |
 | `amount.streetRange` | {n} phần{size} · khoảng {low}–{high} kcal | one: {n}{size} serving · about {low}–{high} kcal<br>other: {n}{size} servings · about {low}–{high} kcal |
@@ -1662,6 +1663,30 @@ Tổng: 3199 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `lp.mine.saved` | Đã lưu “{name}”. | Saved “{name}”. |
 | `lp.mine.added` | Đã thêm “{name}”. Gõ tên sản phẩm vào ô tìm món để ghi. | Added “{name}”. Type its name in the food search to log it. |
 | `lp.mine.open` | + Sản phẩm đóng gói (chụp nhãn) | + Packaged product (snap the label) |
+| `lp.mine.openNoPhoto` | + Sản phẩm đóng gói | + Packaged product |
+| `lp.err.photoOff` | Chức năng chụp nhãn đang tắt cho tài khoản của bạn. Bạn vẫn nhập tay số trên nhãn được. | Label reading is turned off for your account. You can still type the numbers from the label. |
+| `lp.est.open` | + Sản phẩm / món tự ước tính | + Product / my own estimate |
+| `lp.est.addTitle` | Thêm sản phẩm hoặc món tự ước tính | Add a product or your own estimate |
+| `lp.est.modeAria` | Loại món muốn thêm | What to add |
+| `lp.est.modeProduct` | Sản phẩm có nhãn | Product with a label |
+| `lp.est.modeEstimate` | Món tự ước tính | My own estimate |
+| `lp.est.intro` | Món không có nhãn, như món nhà nấu hay quán quen. Nhập số cho 1 khẩu phần bạn hay ăn; món dùng được ngay và được đánh dấu "tự ước tính". | For food without a label, like home cooking or a regular stall. Enter the numbers for one serving you usually eat; it is ready to use right away and marked "own estimate". |
+| `lp.est.name` | Tên món | Food name |
+| `lp.est.namePh` | VD: Cơm tấm sườn quán gần nhà | E.g. Broken rice with pork chop |
+| `lp.est.serving` | Tên khẩu phần | Serving name |
+| `lp.est.servingPh` | VD: 1 dĩa | E.g. 1 plate |
+| `lp.est.amount` | Lượng 1 khẩu phần (g hoặc ml) | Amount in 1 serving (g or ml) |
+| `lp.est.amountPh` | VD: 450 | E.g. 450 |
+| `lp.est.numbers` | Số cho 1 khẩu phần (ước tính) | Numbers for 1 serving (estimated) |
+| `lp.est.previewEmpty` | Nhập tên, lượng 1 khẩu phần và 4 số để xem trước. | Enter a name, the serving amount and the 4 numbers to see a preview. |
+| `lp.est.save` | Lưu món | Save food |
+| `lp.est.added` | Đã thêm "{name}". Món hiện ngay trong ô tìm món của bạn. | Added "{name}". It shows in your food search right away. |
+| `lp.est.needAmount` | Nhập lượng 1 khẩu phần (g hoặc ml). | Enter the amount in 1 serving (g or ml). |
+| `lp.est.kcalLow` | Calo thấp hơn nhiều so với đạm, carb, béo (khoảng {kcal} kcal). Kiểm tra lại các số. | The calories are far below what the protein, carbs and fat add up to (about {kcal} kcal). Check the numbers. |
+| `lp.est.kcalHigh` | Calo cao hơn nhiều so với đạm, carb, béo (khoảng {kcal} kcal). Kiểm tra lại các số. | The calories are far above what the protein, carbs and fat add up to (about {kcal} kcal). Check the numbers. |
+| `lp.est.source` | Tự ước tính | Own estimate |
+| `lp.est.pickNote` | Số do bạn tự ước tính, theo đúng lượng nhập. | Your own estimate, for the amount you enter. |
+| `lp.est.fromSearch` | Tự ước tính “{q}” | Estimate “{q}” myself |
 | `lp.mine.source` | Sản phẩm của bạn | Your product |
 | `lp.mine.deleteAsk` | Xoá “{name}”? Những món đã ghi vẫn giữ số liệu. | Delete “{name}”? Foods already logged keep their numbers. |
 | `lp.cv.title` | Sản phẩm học viên tự thêm | Products the client added |
@@ -2644,6 +2669,21 @@ Tổng: 3199 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `ov.de_trong_thi_app_ghi_so` | Để trống thì app ghi số gram đạm mỗi bữa theo kế hoạch (nếu có), không thì | Leave empty and the app shows the grams of protein per meal from the plan (if any); otherwise |
 | `ov.mot_mon_dam_va_mot_phan` | một món đạm và một phần rau | one protein dish and one serving of vegetables |
 | `ov.luu_cai_dat` | Lưu cài đặt | Save settings |
+| `ov.fa.title` | Quyền thêm món | Adding foods |
+| `ov.fa.levelLegend` | Học viên được thêm món thế nào | How this client can add foods |
+| `ov.fa.level.basic` | Cơ bản | Basic |
+| `ov.fa.level.standard` | Tiêu chuẩn | Standard |
+| `ov.fa.level.expanded` | Mở rộng | Extended |
+| `ov.fa.desc.basic` | chỉ chọn món có sẵn và báo bạn món còn thiếu. Món đã lưu trước đó vẫn dùng được. | only picks existing foods and tells you what is missing. Foods saved before still work. |
+| `ov.fa.desc.standard` | thêm Món của tôi và sản phẩm đóng gói theo nhãn (mặc định). | saves My dishes and packaged products from the label (default). |
+| `ov.fa.desc.expanded` | như Tiêu chuẩn, thêm món tự ước tính (học viên tự nhập số, dùng được ngay, có dấu "tự ước tính"). | as Standard, plus their own estimates (they type the numbers; ready to use right away, marked "own estimate"). |
+| `ov.fa.photoLabel` | Chụp nhãn mỗi ngày | Label photos per day |
+| `ov.fa.photoN` | {n} lần | {n} a day |
+| `ov.fa.photoOff` | Tắt | Off |
+| `ov.fa.hint` | Mức Cơ bản luôn tắt chụp nhãn. Học viên thấy thay đổi khi mở lại trang dinh dưỡng. | Basic always turns label photos off. The client sees the change when they reopen the nutrition page. |
+| `ov.fa.save` | Lưu quyền thêm món | Save food permissions |
+| `ov.fa.saved` | Đã lưu. Học viên thấy khi mở lại trang dinh dưỡng. | Saved. The client sees it when they reopen the nutrition page. |
+| `ov.fa.summary` | Thêm món: {level} | Adding foods: {level} |
 | `ov.p_class_ov_hint_cham_vao` | <p class="ov-hint">Chạm vào một ngày để xem chi tiết.</p> | <p class="ov-hint">Tap a day to see details.</p> |
 | `ov.p_class_ov_none_khong_co` | <p class="ov-none">Không có lần ghi cân nào trong kỳ.</p> | <p class="ov-none">No weigh-ins in this period.</p> |
 | `ov.can_nang_tung_ngay_trong_ngay` | Cân nặng từng ngày trong {p0} ngày | Daily weight over {p0} days |
@@ -3268,7 +3308,7 @@ Tổng: 3199 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `lfh.req.toastAdded` | Đã báo học viên: “{q}” đã có. | Client told: “{q}” is now available. |
 | `lfh.req.toastSkipped` | Đã bỏ qua “{q}”. | Skipped “{q}”. |
 | `lfh.client.title` | Học viên đã thêm | Added by clients |
-| `lfh.client.intro` | Sản phẩm học viên tự nhập từ nhãn, hiện chỉ người đó dùng. Xem số liệu rồi bấm "Chia sẻ cho mọi học viên" để đưa vào danh sách chung. | Products clients entered from a label; right now only that client uses them. Check the numbers, then tap "Share with all clients" to add one to the shared list. |
+| `lfh.client.intro` | Sản phẩm học viên nhập từ nhãn và món học viên tự ước tính (có dấu "Tự ước tính"), hiện chỉ người đó dùng. Xem số liệu rồi bấm "Chia sẻ cho mọi học viên" để đưa vào danh sách chung. | Products clients entered from a label, and their own estimates (marked "Own estimate"); right now only that client uses them. Check the numbers, then tap "Share with all clients" to add one to the shared list. |
 | `lfh.client.by` | Do {name} thêm | Added by {name} |
 | `lfh.client.share` | Chia sẻ cho mọi học viên | Share with all clients |
 | `lfh.client.dismiss` | Bỏ qua | Skip |

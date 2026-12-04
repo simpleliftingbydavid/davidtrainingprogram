@@ -200,8 +200,9 @@ import {
   saveNutritionSimpleDay, saveNutritionFoodEntries,
   listLabelFoods, listMyDishes, saveMyDish, deleteMyDish, listCoachDishes, getHiddenBuiltInDishes,
   listMyLabelFoods, saveMyLabelFood, deleteMyLabelFood,
-  listMyFoodRequests, sendFoodRequest,
+  listMyFoodRequests, sendFoodRequest, getStudentFoodAccess,
 } from './training-data.js';
+import { foodAccessRights } from './food-access.js';
 import { MAX_NOTE, MAX_PER_DAY, cleanFoodQuery, foodQueryKey, newFoodRequest, replyNotices, requestBlockReason } from './food-requests.js';
 import { createMyProductsSheet } from './label-food-form.js';
 import { callReadFoodLabel } from './label-photo-reader.js';
@@ -703,6 +704,7 @@ let flMyLabelFoods = [];    // Sản phẩm của tôi: sản phẩm đóng gói
 let flRequests = [];       // Món học viên đã báo David thêm (food-requests.js)
 let flAsk = null;          // Khung "Báo David thêm món này" của lần tìm hiện tại: { key, query, open, note, state }
 let myProductsSheet = null;
+let flRights = foodAccessRights(null); // Quyền thêm món David đặt cho học viên này (food-access.js)
 /** Món theo nhãn để tìm: của học viên trước, rồi của David; sản phẩm David đã đưa vào danh sách chung chỉ hiện bản của David. */
 const allLabelFoods = () => mergeLabelFoodsForSearch(flMyLabelFoods, flLabelFoods);
 let flWeights = [];
@@ -734,6 +736,7 @@ function startFoodLogReads() {
       listMyDishes(studentUid),
       listMyLabelFoods(studentUid),
       listMyFoodRequests(studentUid),
+      getStudentFoodAccess(studentUid),
     ]),
   };
 }
@@ -750,7 +753,9 @@ async function setupFoodLogMode(reads = startFoodLogReads()) {
     $('student-progress-status').before(root);
   }
   const { bookLoad } = reads;
-  const [todayResult, listResult, weightResult, labelResult, mineResult, myLabelResult, requestResult] = await reads.results;
+  const [todayResult, listResult, weightResult, labelResult, mineResult, myLabelResult, requestResult, accessResult] = await reads.results;
+  // Quyền thêm món không tải được thì dùng mặc định (Tiêu chuẩn); rules vẫn chặn đúng mức David đặt.
+  flRights = foodAccessRights(accessResult?.status === 'fulfilled' ? accessResult.value : null);
   // Món của tôi không tải được thì vẫn ghi món bình thường.
   flMine = mineResult.status === 'fulfilled' ? mineResult.value.map(normalizeMyDish).filter(Boolean) : [];
   // Món theo nhãn không tải được thì vẫn ghi món bình thường, chỉ thiếu các sản phẩm đó.
@@ -855,7 +860,7 @@ function mealCard(meal, totals) {
       ${flMine.length ? `<button type="button" class="cu-fl-btn" data-fl-mine="${meal.id}">${t('nu.fl.mine')}</button>` : ''}
       <button type="button" class="cu-fl-btn" data-fl-suggest="${meal.id}">${t('nu.fl.suggest')}</button>
       ${canCopy ? `<button type="button" class="cu-fl-btn" data-fl-copy="${meal.id}">${t('nu.fl.copy', { meal: meal.label.toLowerCase() })}</button>` : ''}
-      ${items.length ? `<button type="button" class="cu-fl-btn cu-fl-keep" data-fl-keep="${meal.id}">${t('nu.fl.keep')}</button>` : ''}
+      ${items.length && flRights.myDishes ? `<button type="button" class="cu-fl-btn cu-fl-keep" data-fl-keep="${meal.id}">${t('nu.fl.keep')}</button>` : ''}
     </div>`}
   </section>`;
 }
@@ -974,7 +979,9 @@ function askMarkup(query) {
   const blocked = requestBlockReason(flRequests, clean);
   if (blocked === 'duplicate') return `<p class="cu-fl-ask-done" role="status">${t('nu.fr.duplicate')}</p>`;
   if (blocked === 'daily') return `<p class="cu-fl-ask-done" role="status">${t('nu.fr.daily', { n: MAX_PER_DAY })}</p>`;
-  if (!a.open) return `<div class="cu-fl-ask"><button type="button" class="cu-fl-btn cu-fl-ask-btn" data-fr-open>${t('nu.fr.ask', { q: escapeHtml(clean) })}</button></div>`;
+  // Mức Mở rộng (2026-12-04): tự ước tính món này ngay, không phải chờ David.
+  const estimate = flRights.estimate ? `<button type="button" class="cu-fl-btn cu-fl-ask-btn" data-est-open>${t('lp.est.fromSearch', { q: escapeHtml(clean) })}</button>` : '';
+  if (!a.open) return `<div class="cu-fl-ask">${estimate}<button type="button" class="cu-fl-btn cu-fl-ask-btn" data-fr-open>${t('nu.fr.ask', { q: escapeHtml(clean) })}</button></div>`;
   return `<div class="cu-fl-ask is-open">
     <p class="cu-fl-ask-title">${t('nu.fr.ask', { q: escapeHtml(clean) })}</p>
     <textarea id="fr-note" class="cu-fl-ask-note" rows="2" maxlength="${MAX_NOTE}" placeholder="${t('nu.fr.notePh')}" aria-label="${t('nu.fr.noteAria')}">${escapeHtml(a.note)}</textarea>
@@ -986,6 +993,7 @@ function askMarkup(query) {
 function bindAsk(box) {
   const rerender = () => { box.innerHTML = searchResultsMarkup(flEditor?.query); bindSearchResults(box); };
   box.querySelector('[data-fr-open]')?.addEventListener('click', () => { flAsk.open = true; rerender(); $('fr-note')?.focus(); });
+  box.querySelector('[data-est-open]')?.addEventListener('click', () => openMyProducts({ mode: 'estimate', name: flAsk?.query || '' }));
   box.querySelector('[data-fr-cancel]')?.addEventListener('click', () => { flAsk.open = false; flAsk.state = 'idle'; rerender(); });
   box.querySelector('#fr-note')?.addEventListener('input', (event) => { flAsk.note = event.target.value; });
   box.querySelector('[data-fr-send]')?.addEventListener('click', async () => {
@@ -1031,7 +1039,8 @@ function searchResultsMarkup(query, results = searchFoods(query || '', { labelFo
 }
 
 /** Sản phẩm của tôi: khung nổi thêm / sửa / xoá sản phẩm đóng gói, có chụp nhãn để điền sẵn. */
-function openMyProducts() {
+function openMyProducts(options = {}) {
+  if (!flRights.products) return;
   if (!myProductsSheet) {
     myProductsSheet = createMyProductsSheet({
       host: document.body,
@@ -1045,9 +1054,10 @@ function openMyProducts() {
         if (flEditor && !flEditor.pick) { const box = $('fl-results-box'); if (box) box.innerHTML = searchResultsMarkup(flEditor.query); }
       },
       toast: showToast,
+      rights: () => flRights,
     });
   }
-  myProductsSheet.open();
+  myProductsSheet.open(options);
 }
 
 /** Khẩu phần trên nhãn của một sản phẩm (để hiện nút chọn nhanh), nếu David còn giữ sản phẩm đó. */
@@ -1168,7 +1178,7 @@ function editorMarkup() {
       <input id="fl-search" class="cu-fl-search" type="search" placeholder="${t('nu.fl.searchPh')}" value="${escapeHtml(e.query || '')}" autocomplete="off" aria-label="${t('nu.fl.searchAria')}">
       ${frequent.length ? `<p class="cu-fl-label">${t('nu.fl.frequent')}</p><div class="cu-fl-chips">${frequent.map((item, index) => `<button type="button" class="cu-fl-chip" data-fl-frequent="${index}">${escapeHtml(foodName(item.name))}</button>`).join('')}</div>` : ''}
       <div id="fl-results-box">${searchResultsMarkup(e.query, results)}</div>
-      <div class="cu-fl-actions"><button type="button" class="cu-fl-btn" data-fl-myproduct>${t('lp.mine.open')}</button><button type="button" class="cu-fl-btn" data-fl-cancel>${t('dialog.cancel')}</button></div>
+      <div class="cu-fl-actions">${flRights.products ? `<button type="button" class="cu-fl-btn" data-fl-myproduct>${t(flRights.estimate ? 'lp.est.open' : flRights.photoLimit > 0 ? 'lp.mine.open' : 'lp.mine.openNoPhoto')}</button>` : ''}<button type="button" class="cu-fl-btn" data-fl-cancel>${t('dialog.cancel')}</button></div>
     </div>`;
   }
   const p = e.pick;
@@ -1177,7 +1187,7 @@ function editorMarkup() {
   const amount = p.kind === 'label'
     ? `<label class="cu-fl-field"><span>${t(p.unit === 'ml' ? 'nu.fl.ml' : 'nu.fl.grams')}</span><input id="fl-amount" type="text" inputmode="decimal" placeholder="${p.unit}" value="${p.amount ?? ''}"></label>
        ${p.servingAmount ? `<div class="cu-fl-chips" aria-label="${t('nu.fl.serving')}"><button type="button" class="cu-fl-chip" data-fl-label-serving="${p.servingAmount}">${escapeHtml(p.servingLabel || t('nu.fl.serving'))}${/\d/.test(p.servingLabel || '') ? '' : ` · ${flNum(p.servingAmount)} ${p.unit}`}</button></div>` : ''}
-       <p class="cu-fl-note">${t('nu.fl.labelNote')}</p>`
+       <p class="cu-fl-note">${t(p.estimated ? 'lp.est.pickNote' : 'nu.fl.labelNote')}</p>`
     : p.kind === 'street'
     ? `<label class="cu-fl-field"><span>${t('nu.fl.servings')}</span><input id="fl-amount" type="text" inputmode="decimal" value="${p.servings ?? 1}"></label>
        ${streetHasSize(p.name) ? `<p class="cu-fl-label">${t('nu.fl.size')}</p><div class="cu-fl-opts is-3" role="group" aria-label="${t('nu.fl.size')}">${STREET_SIZES.map((size) => `<button type="button" class="cu-fl-btn${(p.size || 'M') === size ? ' on' : ''}" data-fl-size="${size}" aria-pressed="${(p.size || 'M') === size}">${t(`nu.fl.size.${size}`)}</button>`).join('')}</div>
@@ -1275,7 +1285,8 @@ function labelTipSeen() { try { return localStorage.getItem(LABEL_TIP_KEY) === '
 function markLabelTipSeen() { try { localStorage.setItem(LABEL_TIP_KEY, '1'); } catch { /* chế độ riêng tư: chỉ ẩn lần này */ } labelTipHidden = true; }
 let labelTipHidden = false;
 function labelTipMarkup() {
-  if (labelTipHidden || flMyLabelFoods.length || labelTipSeen()) return '';
+  // Không mời chụp nhãn khi David đã tắt chụp nhãn cho học viên này (hoặc mức Cơ bản).
+  if (labelTipHidden || flMyLabelFoods.length || labelTipSeen() || !flRights.products || flRights.photoLimit <= 0) return '';
   return `<section class="cu-card cu-fl-tip" aria-labelledby="fl-tip-title">
     <p class="cu-fl-tip-tag">${t('nu.tip.new')}</p>
     <h3 id="fl-tip-title">${t('nu.tip.labelTitle')}</h3>

@@ -32,7 +32,8 @@ import { normalizeNutritionSettings, normalizeSimpleDay, settingsErrors } from '
 import { normalizeFoodEntries } from './nutrition-food-log.js';
 import { validateNutritionPlanForPublish } from './nutrition-engine.js';
 import { normalizePhaseGoal } from './cycle-goal-guide.js';
-import { normalizeLabelFood } from './nutrition-label-foods.js';
+import { normalizeEstimatedFood, normalizeLabelFood } from './nutrition-label-foods.js';
+import { normalizeFoodAccess } from './food-access.js';
 import { orderInDayUpdates } from './exercise-order.js';
 import { normalizeLoadJump, normalizeLoadJumpSettings } from './load-jump.js';
 import { buildSkippedSessionLog, outcomesFromStoredSession, sessionExerciseEntryKey } from './session-entry-utils.js';
@@ -2411,9 +2412,10 @@ export async function listMyLabelFoods(studentUid, { includeArchived = false } =
     .sort((a, b) => String(a.name).localeCompare(String(b.name), 'vi'));
 }
 
-/** Thêm hoặc sửa một sản phẩm của học viên. raw như normalizeLabelFood nhận. Trả về id. */
+/** Thêm hoặc sửa một sản phẩm của học viên. raw như normalizeLabelFood nhận; món tự ước tính
+ *  (raw.estimated, 2026-12-04) như normalizeEstimatedFood nhận. Trả về id. */
 export async function saveMyLabelFood(studentUid, raw, foodId = null) {
-  const result = normalizeLabelFood(raw);
+  const result = raw?.estimated === true ? normalizeEstimatedFood(raw) : normalizeLabelFood(raw);
   if (!result.ok) throw new Error(result.errors.join(' '));
   const data = { ...result.food, archived: false, updatedAt: serverTimestamp() };
   if (foodId) {
@@ -2435,6 +2437,9 @@ export async function saveLabelFood(coachUid, raw, foodId = null) {
   if (!result.ok) throw new Error(result.errors.join(' '));
   const data = { ...result.food, archived: false, updatedAt: serverTimestamp() };
   if (foodId) {
+    // David sửa và lưu một món tự ước tính đã đưa vào danh sách chung: số giờ là số David đã xem,
+    // bỏ dấu "ước tính". Nguồn (sourceRef) giữ nguyên vì updateDoc không đụng trường không gửi.
+    if (!result.food.estimated) data.estimated = deleteField();
     await updateDoc(doc(db, 'coaches', coachUid, 'labelFoods', foodId), data);
     return foodId;
   }
@@ -2450,6 +2455,22 @@ export async function listClientLabelFoods(coachUid) {
   const results = await Promise.allSettled(students.map(async (student) => (await listMyLabelFoods(student.id))
     .map((food) => ({ ...food, studentId: student.id, studentName: student.displayName || student.email || '' }))));
   return results.flatMap((result) => (result.status === 'fulfilled' ? result.value : []));
+}
+
+// ---- Quyền thêm món của từng học viên (2026-12-04, food-access.js) ----
+
+/** Cài đặt của học viên; chưa có thì là mặc định (Tiêu chuẩn, 10 lần chụp nhãn/ngày). */
+export async function getStudentFoodAccess(studentUid) {
+  if (!studentUid) return normalizeFoodAccess(null);
+  const snap = await getDoc(doc(db, 'students', studentUid, 'foodAccess', 'main'));
+  return normalizeFoodAccess(snap.exists() ? snap.data() : null);
+}
+
+/** Coach đặt mức quyền và số lần chụp nhãn. Trả về cài đặt đã lưu. */
+export async function setStudentFoodAccess(studentUid, access) {
+  const clean = normalizeFoodAccess(access);
+  await setDoc(doc(db, 'students', studentUid, 'foodAccess', 'main'), { ...clean, updatedAt: serverTimestamp() });
+  return clean;
 }
 
 // ---- Món học viên cần thêm (2026-12-02, food-requests.js) ----
