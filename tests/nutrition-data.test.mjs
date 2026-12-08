@@ -115,7 +115,10 @@ check('street dishes: every dish has a proposal, only table foods; David approve
     assert.ok(dish.assumptions, dish.name);
     (dish.recipe || []).forEach((part) => assert.ok((getFood(part.food) || getExtraFood(part.food)) && part.grams > 0, `${dish.name}: ${part.food}`));
   });
-  assert.equal(STREET_RECIPES.filter((d) => d.approved).length, 40);
+  assert.equal(STREET_RECIPES.filter((d) => d.approved).length, 41, '+ PhinDi Hạnh Nhân (2026-12-08)');
+  const phindi = STREET_RECIPES.find((d) => d.proposedOn === '2026-12-08');
+  assert.equal(phindi.name, 'PhinDi Hạnh Nhân (Highlands, size M)');
+  assert.match(phindi.assumptions, /^ƯỚC TÍNH, Highlands không công bố/, 'ghi rõ là ước tính');
   assert.equal(STREET_RECIPES.filter((d) => d.proposedOn === '2026-11-10').length, 14);
   assert.equal(STREET_RECIPES.find((d) => d.name === 'Nước mía (500ml)').recipe, null, 'USDA SR Legacy không có nước mía');
 });

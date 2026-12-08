@@ -111,4 +111,10 @@ export const STREET_RECIPES = Object.freeze([
     'Sữa đặc thay bằng sữa tươi + đường 25 g.'),
   p('Chè (1 ly)', [['Đậu xanh (hạt khô)', 40], ['Đường trắng', 35], ['Nước cốt dừa', 30], ['Trân châu khô (bột năng)', 15]],
     'Tính theo chè đậu xanh nước cốt dừa: 40 g đậu khô, 35 g đường, 30 g nước cốt dừa, 15 g bột báng/trân châu. Chè khác (thập cẩm, chuối…) có thể lệch nhiều.'),
+  // 2026-12-08: học viên hỏi, David chọn phương án B (có sữa đặc) trong 3 phương án Claude ước tính.
+  // Highlands không công bố calo, không ghi dung tích ly M. Liều syrup và sữa tươi lấy từ một tài liệu công thức
+  // đăng trên SlideShare (chưa xác minh là của Highlands, không rõ cột nào là size M).
+  Object.freeze({ ...r('PhinDi Hạnh Nhân (Highlands, size M)', [['Cà phê đen (pha)', 40], ['Sữa tươi không đường', 72], ['Đường trắng', 13], ['Sữa đặc có đường', 26]],
+    'ƯỚC TÍNH, Highlands không công bố số dinh dưỡng. Ly M: cà phê phin 40 ml, sữa tươi 70 ml (72 g), syrup hạnh nhân 15 ml ≈ 13 g đường (tính như đường, giống cách USDA tính latte có hương vị), sữa đặc 20 ml (26 g). Chưa chắc ly thật có sữa đặc, kem béo hay thạch; blog ghi 280–320 kcal, không kiểm được.'),
+    proposedOn: '2026-12-08', approvedOn: '2026-12-08' }),
 ]);

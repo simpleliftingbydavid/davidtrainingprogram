@@ -329,6 +329,8 @@ export const STREET_DISHES = Object.freeze([
   ['Nước mía (500ml)', 250, 350, 0],
   ['Sinh tố bơ', 300, 450, 5],
   ['Chè (1 ly)', 250, 400, 4],
+  // Ước tính theo nguyên liệu (David chọn 2026-12-08): Highlands không công bố số dinh dưỡng.
+  ['PhinDi Hạnh Nhân (Highlands, size M)', 150, 220, 4],
 ].map((row) => Object.freeze({ name: row[0], kcalLow: row[1], kcalHigh: row[2], protein: row[3] })));
 
 /**

@@ -325,6 +325,7 @@ export const FOOD_NAMES_EN = Object.freeze({
   'Nước mía (500ml)': 'Sugarcane juice (500 ml)',
   'Sinh tố bơ': 'Avocado smoothie',
   'Chè (1 ly)': 'Chè (Vietnamese sweet dessert, 1 cup)',
+  'PhinDi Hạnh Nhân (Highlands, size M)': 'PhinDi Almond (Highlands Coffee, size M)',
 });
 
 // Khẩu phần quen thuộc (nutrition-portions.js), by the Vietnamese label.

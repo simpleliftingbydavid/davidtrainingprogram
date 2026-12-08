@@ -85,4 +85,12 @@ check('review page: decided USDA mismatches are not counted as work; proposals o
   assert.deepEqual(outside, ['Bánh bao nhân thịt trứng', 'Bánh cuốn', 'Bánh xèo (1 cái)', 'Trà sữa ít đường, không trân châu', 'Cà phê đen không đường', 'Chè (1 ly)']);
 });
 
+check('PhinDi Hạnh Nhân size M (David chose option B, 2026-12-08): about 179 kcal, one size only, found by search', () => {
+  const name = 'PhinDi Hạnh Nhân (Highlands, size M)';
+  const { values } = recipeNutrients(STREET_RECIPES.find((d) => d.name === name).recipe);
+  assert.deepEqual([Math.round(values.kcal), +values.protein.toFixed(1), +values.carb.toFixed(1), +values.fat.toFixed(1)], [179, 4.4, 30.5, 4.6]);
+  const street = STREET_DISHES.find((d) => d.name === name);
+  assert.ok(values.kcal >= street.kcalLow && values.kcal <= street.kcalHigh);
+});
+
 console.log(`NUTRITION_STREET_PROPOSALS_OK ${passed} passed`);

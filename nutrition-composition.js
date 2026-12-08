@@ -105,6 +105,7 @@ const STREET_NO_SIZE = new Set([ // i18n-data
   'Bánh bao nhân thịt trứng', 'Bánh xèo (1 cái)', 'Gỏi cuốn (2 cuốn)', // i18n-data
   'Trà sữa trân châu (500ml)', 'Trà sữa ít đường, không trân châu', 'Cà phê sữa đá', 'Cà phê đen không đường', // i18n-data
   'Nước ngọt (lon 330ml)', 'Bia (lon 330ml)', 'Nước mía (500ml)', 'Sinh tố bơ', 'Chè (1 ly)', // i18n-data
+  'PhinDi Hạnh Nhân (Highlands, size M)', // i18n-data
 ]);
 /** Món ăn ngoài này có chọn cỡ nhỏ / vừa / lớn không. */
 export const streetHasSize = (name) => STREET_BY_NAME.has(name) && !STREET_NO_SIZE.has(name);
