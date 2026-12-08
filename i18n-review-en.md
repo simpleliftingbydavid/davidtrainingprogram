@@ -2,7 +2,7 @@
 
 File này được tạo từ `i18n-vi.js` và `i18n-en.js` bằng `node scripts/i18n-review.mjs`. Đừng sửa tay: sửa câu trong `i18n-en.js` rồi chạy lại.
 
-Tổng: 3240 câu. Cần David quyết: 2 chỗ (đánh ⚠).
+Tổng: 3244 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 
 ## ⚠ Cần David quyết
 
@@ -3308,6 +3308,10 @@ Tổng: 3240 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `lfh.req.toastAdded` | Đã báo học viên: “{q}” đã có. | Client told: “{q}” is now available. |
 | `lfh.req.toastSkipped` | Đã bỏ qua “{q}”. | Skipped “{q}”. |
 | `lfh.client.title` | Học viên đã thêm | Added by clients |
+| `lfh.nin.label` | Tra Viện Dinh dưỡng: | Look up at the National Institute of Nutrition: |
+| `lfh.nin.dish` | Món ăn | Dishes |
+| `lfh.nin.food` | Thực phẩm | Foods |
+| `lfh.nin.copied` | Đã chép “{name}”. Dán vào ô Từ khoá trên trang Viện Dinh dưỡng. | Copied “{name}”. Paste it into the Keyword box on the Institute's page. |
 | `lfh.client.intro` | Sản phẩm học viên nhập từ nhãn và món học viên tự ước tính (có dấu "Tự ước tính"), hiện chỉ người đó dùng. Xem số liệu rồi bấm "Chia sẻ cho mọi học viên" để đưa vào danh sách chung. | Products clients entered from a label, and their own estimates (marked "Own estimate"); right now only that client uses them. Check the numbers, then tap "Share with all clients" to add one to the shared list. |
 | `lfh.client.by` | Do {name} thêm | Added by {name} |
 | `lfh.client.share` | Chia sẻ cho mọi học viên | Share with all clients |

@@ -54,6 +54,9 @@
   .lf-clients h3 { margin:0 0 4px; }
   .lf-item .lf-who { display:inline-block; margin-top:4px; font-size:var(--dc-fs-xs, 12px); font-weight:700; color:var(--text-500); }
   .lf-clients-more { margin-top:10px; }
+  /* Tra Viện Dinh dưỡng (2026-12-08) */
+  .lf-item .lf-nin { margin:6px 0 0; }
+  .lf-item .lf-nin a { font-weight:700; }
   .lf-clients-more summary { cursor:pointer; font-weight:700; color:var(--text-500); }
   /* Món học viên cần thêm (2026-12-02) */
   .lf-req-main { flex:1 1 280px; min-width:0; }
@@ -237,6 +240,27 @@ async function loadRequests() {
   if (location.hash === '#lf-requests' && !$('lf-requests').hidden) $('lf-requests').scrollIntoView({ block: 'start' });
 }
 
+// ---- Tra Viện Dinh dưỡng Quốc gia (2026-12-08) ----
+// Trang tra cứu của Viện không nhận từ khoá qua đường link: mở trang ở tab mới và chép sẵn tên món
+// để David dán vào ô "Từ khoá". Chỉ mở link, app không lấy hay lưu dữ liệu của Viện.
+const NIN_DISH_URL = 'https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-mon-an';
+const NIN_FOOD_URL = 'https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham';
+function ninLookupMarkup(name) {
+  const value = escapeHtml(name || '');
+  const link = (url, key) => `<a href="${url}" target="_blank" rel="noopener" data-lf-nin="${value}">${t(key)}</a>`;
+  return `<p class="lf-nin"><small>${t('lfh.nin.label')} ${link(NIN_DISH_URL, 'lfh.nin.dish')} · ${link(NIN_FOOD_URL, 'lfh.nin.food')}</small></p>`;
+}
+document.addEventListener('click', async (event) => {
+  const link = event.target.closest('[data-lf-nin]');
+  if (!link || !link.dataset.lfNin) return;
+  try {
+    await navigator.clipboard.writeText(link.dataset.lfNin);
+    toast(t('lfh.nin.copied', { name: link.dataset.lfNin }), 'success');
+  } catch {
+    // Trình duyệt không cho chép: trang Viện vẫn mở, David gõ tên món.
+  }
+});
+
 const vnIso = (ms) => new Date(ms + 7 * 3600 * 1000).toISOString().slice(0, 10);
 
 function requestMarkup(group) {
@@ -254,6 +278,7 @@ function requestMarkup(group) {
         ${notes.map((item) => `<li><b>${escapeHtml(item.studentName || t('workout.clientFallback'))}:</b> ${escapeHtml(item.note)}</li>`).join('')}
         ${quiet.length ? `<li>${t('lfh.req.from', { names: escapeHtml(quiet.join(', ')) })}</li>` : ''}
       </ul>
+      ${open ? ninLookupMarkup(group.query) : ''}
       ${open ? `<input type="text" class="lf-req-reply" maxlength="${MAX_REPLY}" placeholder="${t('lfh.req.replyPh')}" aria-label="${t('lfh.req.replyPh')}">`
         : `<span class="lf-req-state">${t(group.status === 'added' ? 'lfh.req.wasAdded' : 'lfh.req.wasSkipped')}${group.reply ? ` · ${escapeHtml(group.reply)}` : ''}</span>`}
     </div>
@@ -453,6 +478,7 @@ function itemMarkup(food, client = null) {
       <p>${t('lfh.tren_100_2', { p0: food.unit, p1: macroLine(per100), p2: others ? t('lfh.x.more', { n: others }) : '' })}</p>
       ${food.servingAmount ? `<p><small>${t('lfh.khau_phan', { p0: escapeHtml(food.servingLabel || ''), p1: num(food.servingAmount), p2: food.unit })}</small></p>` : ''}
       ${client ? `<span class="lf-who">${escapeHtml(t('lfh.client.by', { name: food.studentName || t('workout.clientFallback') }))}</span>` : ''}
+      ${client === 'pending' ? ninLookupMarkup(food.name) : ''}
     </div>
     <div class="lf-item-actions">
       ${client ? clientActions(food, client)
