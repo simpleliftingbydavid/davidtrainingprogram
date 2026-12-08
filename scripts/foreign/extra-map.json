@@ -1250,5 +1250,14 @@
   "group": "PROTEIN",
   "note": "USDA: tim heo, sống. Thêm cho công thức cháo lòng.",
   "approved": true
+ },
+ "Dưa cải chua": {
+  "source": "VN",
+  "id": "4116",
+  "group": "RAU",
+  "note": "Dưa cải bẹ muối chua, để nguyên (chưa nấu). Viện Dinh dưỡng Quốc gia, tra cứu giá trị dinh dưỡng thực phẩm, mã 4116 (tra 08/12/2026). Bảng không ghi chất béo: nước 90,1 + tro 3,6 + đạm 1,8 + bột đường 4,5 = 100 g nên béo = 0. Bảng không có natri; dưa muối thường mặn.",
+  "approved": true,
+  "sourceName": "Dưa cải bẹ (Mustard green, pickled with salt)",
+  "values": {"kcal":25,"protein":1.8,"carb":4.5,"fat":0,"fiber":2.1,"calcium":100,"iron":3,"vitaminA":62.08,"vitaminC":3,"vitaminB1":0.03}
  }
 }

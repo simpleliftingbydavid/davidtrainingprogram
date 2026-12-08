@@ -2,7 +2,7 @@
 
 File này được tạo từ `i18n-vi.js` và `i18n-en.js` bằng `node scripts/i18n-review.mjs`. Đừng sửa tay: sửa câu trong `i18n-en.js` rồi chạy lại.
 
-Tổng: 3239 câu. Cần David quyết: 2 chỗ (đánh ⚠).
+Tổng: 3240 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 
 ## ⚠ Cần David quyết
 
@@ -3392,6 +3392,7 @@ Tổng: 3239 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `nrv.da_quyet` | Đã quyết | Decided |
 | `nrv.span_class_nr_tag_wait_cho_2` |  <span class="nr-tag wait">Chờ quyết</span> |  <span class="nr-tag wait">Awaiting decision</span> |
 | `nrv.tra_cuu_david_duyet` | Tra cứu, David duyệt | Looked up, David approves |
+| `nrv.src_vn` | Viện Dinh dưỡng, mã | Vietnam National Institute of Nutrition, code |
 | `nrv.chua_co` | Chưa có | None yet |
 | `nrv.can_ban_chot` | Cần bạn chốt: | Needs your decision: |
 | `nrv.viec_can_ban_lam` | Việc cần bạn làm | To do |

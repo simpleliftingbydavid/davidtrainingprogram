@@ -89,7 +89,7 @@ check('the review lists energy checks, translation fixes and foods without a sou
 });
 
 check('the sources are named in the app, on the student page and on the review page', () => {
-  assert.equal(FOOD_DATA_SOURCES.length, 4);
+  assert.equal(FOOD_DATA_SOURCES.length, 5, 'thêm Viện Dinh dưỡng: dưa cải chua (2026-12-08)');
   assert.match(FOOD_DATA_SOURCES[1], /Food Standards Australia New Zealand/);
   assert.match(FOOD_DATA_SOURCES[2], /Norwegian Food Composition Table 2022/);
   assert.match(FOOD_DATA_SOURCES[3], /Food Composition in Japan 2020/, 'bảng Nhật: sụn ức gà (2026-11-04)');
@@ -118,6 +118,21 @@ check('renamed food: the plain minced pork is "Thịt heo xay thường (sống)
   assert.equal(EXTRA_FOODS.filter((food) => food.name === 'Thịt heo xay (sống)').length, 0, 'không còn dòng mang tên cũ');
   assert.equal(current.source.id, '167902');
   assert.deepEqual([current.values.kcal, current.values.protein, current.values.fat], [263, 16.9, 21.2], 'số liệu không đổi');
+});
+
+check('pickled mustard greens (David, 2026-12-08): Vietnamese table, code 4116, per 100 g as eaten, students can find it', () => {
+  const food = getExtraFood('Dưa cải chua');
+  assert.ok(food, 'có món');
+  assert.equal(food.approved, true);
+  assert.equal(food.group, 'RAU');
+  assert.deepEqual(food.source, { db: 'VN', id: '4116', name: 'Dưa cải bẹ (Mustard green, pickled with salt)' });
+  const { kcal, protein, carb, fat, fiber, sodium } = food.values;
+  assert.deepEqual([kcal, protein, carb, fat, fiber], [25, 1.8, 4.5, 0, 2.1]);
+  assert.equal(sodium, null, 'bảng không có natri: để trống, không đoán');
+  assert.ok(Math.abs(4 * protein + 4 * carb + 9 * fat - kcal) / kcal < 0.15, 'calo khớp đạm, carb, béo');
+  assert.ok(searchFoods('cải chua').some((item) => item.name === 'Dưa cải chua'));
+  assert.ok(searchFoods('dua cai').some((item) => item.name === 'Dưa cải chua'), 'gõ không dấu');
+  assert.match(FOOD_DATA_SOURCES[4], /Viện Dinh dưỡng Quốc gia/);
 });
 
 console.log(`NUTRITION_EXTRA_FOODS_OK ${passed} passed`);

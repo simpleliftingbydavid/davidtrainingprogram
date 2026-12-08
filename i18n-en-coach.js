@@ -1596,6 +1596,7 @@ export default {  'exrev.duyet_bai_tap_moi_david_coaching': 'Review new exercise
   'nrv.da_quyet': 'Decided',
   'nrv.span_class_nr_tag_wait_cho_2': ' <span class="nr-tag wait">Awaiting decision</span>',
   'nrv.tra_cuu_david_duyet': 'Looked up, David approves',
+  'nrv.src_vn': 'Vietnam National Institute of Nutrition, code',
   'nrv.chua_co': 'None yet',
   'nrv.can_ban_chot': 'Needs your decision:',
   'nrv.viec_can_ban_lam': 'To do',

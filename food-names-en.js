@@ -281,6 +281,7 @@ export const FOOD_NAMES_EN = Object.freeze({
   'Lòng non heo (sống)': 'Pork small intestine (raw)',
   'Bao tử heo (sống)': 'Pork stomach (raw)',
   'Tim heo (sống)': 'Pork heart (raw)',
+  'Dưa cải chua': 'Pickled mustard greens',
 
   // nutrition-street-recipes.js (eating out)
   'Cơm tấm sườn bì chả': 'Cơm tấm sườn bì chả (broken rice, grilled pork chop, shredded pork skin, egg meatloaf)',

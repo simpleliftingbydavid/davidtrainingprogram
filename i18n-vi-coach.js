@@ -1558,6 +1558,7 @@ export default {
   'nrv.da_quyet': 'Đã quyết',
   'nrv.span_class_nr_tag_wait_cho_2': ' <span class="nr-tag wait">Chờ quyết</span>',
   'nrv.tra_cuu_david_duyet': 'Tra cứu, David duyệt',
+  'nrv.src_vn': 'Viện Dinh dưỡng, mã',
   'nrv.chua_co': 'Chưa có',
   'nrv.can_ban_chot': 'Cần bạn chốt:',
   'nrv.viec_can_ban_lam': 'Việc cần bạn làm',

@@ -6642,6 +6642,39 @@ export const EXTRA_FOODS = Object.freeze([
    "id": "168267",
    "name": "Pork, fresh, variety meats and by-products, heart, raw"
   }
+ },
+ {
+  "name": "Dưa cải chua",
+  "group": "RAU",
+  "values": {
+   "kcal": 25,
+   "protein": 1.8,
+   "carb": 4.5,
+   "fat": 0,
+   "fiber": 2.1,
+   "potassium": null,
+   "sodium": null,
+   "calcium": 100,
+   "magnesium": null,
+   "iron": 3,
+   "zinc": null,
+   "vitaminA": 62.1,
+   "vitaminC": 3,
+   "vitaminD": null,
+   "vitaminE": null,
+   "vitaminK": null,
+   "vitaminB1": 0.03,
+   "vitaminB6": null,
+   "folate": null,
+   "vitaminB12": null
+  },
+  "note": "Dưa cải bẹ muối chua, để nguyên (chưa nấu). Viện Dinh dưỡng Quốc gia, tra cứu giá trị dinh dưỡng thực phẩm, mã 4116 (tra 08/12/2026). Bảng không ghi chất béo: nước 90,1 + tro 3,6 + đạm 1,8 + bột đường 4,5 = 100 g nên béo = 0. Bảng không có natri; dưa muối thường mặn.",
+  "approved": true,
+  "source": {
+   "db": "VN",
+   "id": "4116",
+   "name": "Dưa cải bẹ (Mustard green, pickled with salt)"
+  }
  }
 ]);
 
@@ -6760,6 +6793,7 @@ export const FOOD_DATA_SOURCES = Object.freeze([
   "Australian Food Composition Database (Food Standards Australia New Zealand)",
   "The Norwegian Food Composition Table 2022 (Matvaretabellen)",
   'Standard Tables of Food Composition in Japan 2020, 8th ed. (MEXT)',
+  'Viện Dinh dưỡng Quốc gia: Tra cứu giá trị dinh dưỡng thực phẩm (viendinhduong.vn)',
 ]);
 
 const BY_NAME = new Map(EXTRA_FOODS.map((food) => [food.name, food]));

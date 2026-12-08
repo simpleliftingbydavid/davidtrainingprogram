@@ -146,7 +146,7 @@ function render() {
 }
 
 const GROUP_LABELS = Object.freeze({ PROTEIN: t('nrv.dam_thit_ca_trung_sua_dau'), CARB: t('nrv.tinh_bot_va_trai_cay'), RAU: t('nrv.rau_nam_rong_bien'), FAT: t('nrv.beo_hat_dau'), KHAC: t('nrv.gia_vi_va_do_uong') });
-const SRC_LABEL = Object.freeze({ USDA: 'USDA FDC', AU: t('source.AU'), NO: 'Na Uy' });
+const SRC_LABEL = Object.freeze({ USDA: 'USDA FDC', AU: t('source.AU'), NO: 'Na Uy', JP: t('source.JP'), VN: t('nrv.src_vn') });
 
 function extraSections() {
   const groups = Object.keys(GROUP_LABELS).map((group) => {

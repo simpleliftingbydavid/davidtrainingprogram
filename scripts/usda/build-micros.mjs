@@ -262,6 +262,7 @@ export const FOOD_DATA_SOURCES = Object.freeze([
   ${JSON.stringify(foreignRows.sources.AU?.title || 'Australian Food Composition Database (Food Standards Australia New Zealand)')},
   ${JSON.stringify(foreignRows.sources.NO?.title || 'The Norwegian Food Composition Table 2022 (Matvaretabellen)')},
   'Standard Tables of Food Composition in Japan 2020, 8th ed. (MEXT)',
+  'Viện Dinh dưỡng Quốc gia: Tra cứu giá trị dinh dưỡng thực phẩm (viendinhduong.vn)',
 ]);
 
 const BY_NAME = new Map(EXTRA_FOODS.map((food) => [food.name, food]));
