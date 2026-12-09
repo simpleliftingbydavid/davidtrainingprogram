@@ -208,6 +208,8 @@ for (const [name, entry] of extraEntries) {
     // Nguồn không có trong máy (VD bảng Nhật MEXT): số liệu chép tay từ bảng gốc, ghi mã dòng.
     values = Object.fromEntries(ALL_KEYS.map((k) => [k, entry.values[k] ?? null]));
     originalName = entry.sourceName || '';
+    // Bảng Việt Nam: carb không gồm chất xơ; số chép vào đã cộng chất xơ (carbConverted trong map).
+    carbConverted = entry.carbConverted === true;
   } else if (entry.source === 'USDA') {
     const row = usdaValues.get(entry.id);
     if (!row || !descriptions.has(entry.id)) { problems.push(`Không thấy FDC ${entry.id} cho món mới ${name}`); continue; }

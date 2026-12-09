@@ -125,14 +125,42 @@ check('pickled mustard greens (David, 2026-12-08): Vietnamese table, code 4116, 
   assert.ok(food, 'có món');
   assert.equal(food.approved, true);
   assert.equal(food.group, 'RAU');
-  assert.deepEqual(food.source, { db: 'VN', id: '4116', name: 'Dưa cải bẹ (Mustard green, pickled with salt)' });
+  assert.deepEqual(food.source, { db: 'VN', id: '4116', name: 'Dưa cải bẹ (Mustard green, pickled with salt)', carbConverted: true });
   const { kcal, protein, carb, fat, fiber, sodium } = food.values;
-  assert.deepEqual([kcal, protein, carb, fat, fiber], [25, 1.8, 4.5, 0, 2.1]);
+  // Bảng Viện tính carb không gồm chất xơ (4,5 g); app ghi carb gồm chất xơ như USDA: 4,5 + 2,1 (sửa 2026-12-09).
+  assert.deepEqual([kcal, protein, carb, fat, fiber], [25, 1.8, 6.6, 0, 2.1]);
   assert.equal(sodium, null, 'bảng không có natri: để trống, không đoán');
-  assert.ok(Math.abs(4 * protein + 4 * carb + 9 * fat - kcal) / kcal < 0.15, 'calo khớp đạm, carb, béo');
+  assert.ok(Math.abs(4 * protein + 4 * (carb - fiber) + 9 * fat - kcal) / kcal < 0.15, 'calo khớp đạm, carb, béo');
   assert.ok(searchFoods('cải chua').some((item) => item.name === 'Dưa cải chua'));
   assert.ok(searchFoods('dua cai').some((item) => item.name === 'Dưa cải chua'), 'gõ không dấu');
   assert.match(FOOD_DATA_SOURCES[4], /Viện Dinh dưỡng Quốc gia/);
+});
+
+// 106 món từ bảng in trong sách "Chỉ dẫn của cơ bắp" (David, 2026-12-09). Sách chép bảng Viện Dinh dưỡng;
+// số liệu lấy từ trang Viện theo mã, món trùng với bảng sẵn có đã bỏ.
+const NIN_BOOK_2026_12_09 = {
+  'Thịt bò loại I (sống)': ['7003', 118, 21, 0, 3.8],
+  'Cá lóc (sống)': ['8022', 97, 18.2, 0, 2.7],
+  'Trứng vịt lộn': ['9010', 182, 13.6, 4, 12.4],
+  'Bánh bao chay': ['1038', 221, 6.1, 48.5, 0.5],
+  'Nem chua': ['7073', 125, 20.7, 3.2, 3.3],
+};
+check('foods from the Vietnamese table (David, 2026-12-09): official code, per 100 g, carbs include fibre, students can find them', () => {
+  const batch = EXTRA_FOODS.filter((food) => food.source.db === 'VN' && food.note.includes('2026-12-09'));
+  assert.equal(batch.length, 106);
+  batch.forEach((food) => {
+    assert.equal(food.approved, true, food.name);
+    ['kcal', 'protein', 'carb', 'fat'].forEach((k) => assert.ok(Number.isFinite(food.values[k]), `${food.name} ${k}`));
+    if (food.values.fiber > 0) assert.equal(food.source.carbConverted, true, food.name);
+  });
+  Object.entries(NIN_BOOK_2026_12_09).forEach(([name, [id, kcal, protein, carb, fat]]) => {
+    const food = getExtraFood(name);
+    assert.equal(food.source.id, id, name);
+    assert.deepEqual([food.values.kcal, food.values.protein, food.values.carb, food.values.fat], [kcal, protein, carb, fat], name);
+  });
+  ['Thịt chó', 'Sữa mẹ', 'Lươn', 'Ba khía', 'Phèo heo'].forEach((word) => assert.ok(!EXTRA_FOODS.some((food) => food.name.startsWith(word)), `${word}: David chose to leave it out`));
+  assert.ok(searchFoods('ca loc').some((item) => item.name === 'Cá lóc (sống)'), 'gõ không dấu');
+  assert.ok(searchFoods('lạp xưởng').some((item) => item.name === 'Lạp xưởng'));
 });
 
 console.log(`NUTRITION_EXTRA_FOODS_OK ${passed} passed`);
