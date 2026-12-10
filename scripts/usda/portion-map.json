@@ -1348,10 +1348,55 @@
       "usdaAnalog": 173160,
       "note": "Bảng Viện Dinh dưỡng không ghi gram mỗi khẩu phần; gram lấy theo món tương đương của USDA SR: Snacks, shrimp cracker (1 serving). Món Việt có thể khác cỡ (David duyệt 2026-12-10).",
       "approved": true
+    },
+    {
+      "food": "Thịt heo hộp",
+      "label": "1 hộp (150 g)",
+      "grams": 150,
+      "refs": [
+        {
+          "title": "Theo nhãn: Vissan thịt heo hầm, 150 g/hộp (quy cách nhỏ nhất; có thêm hộp 280 g, 397 g)",
+          "url": "",
+          "kind": "nhãn sản phẩm"
+        }
+      ],
+      "labelOnly": true,
+      "note": "Khối lượng tịnh in trên nhãn, cả hộp (kể cả nước sốt). Hộp hãng khác có thể khác: xem nhãn. Ngoại lệ chỉ theo nhãn, David duyệt 2026-12-10.",
+      "approved": true
+    },
+    {
+      "food": "Thịt bò hộp",
+      "label": "1 hộp (150 g)",
+      "grams": 150,
+      "refs": [
+        {
+          "title": "Theo nhãn: Vissan bò hầm, 150 g/hộp (quy cách nhỏ; có thêm hộp 397 g)",
+          "url": "",
+          "kind": "nhãn sản phẩm"
+        }
+      ],
+      "labelOnly": true,
+      "note": "Khối lượng tịnh in trên nhãn, cả hộp (kể cả nước sốt). Hộp hãng khác có thể khác: xem nhãn. Ngoại lệ chỉ theo nhãn, David duyệt 2026-12-10.",
+      "approved": true
+    },
+    {
+      "food": "Pa-tê heo",
+      "label": "1 hộp (170 g)",
+      "grams": 170,
+      "refs": [
+        {
+          "title": "Theo nhãn: Vissan pa-tê gan heo, 170 g/hộp",
+          "url": "",
+          "kind": "nhãn sản phẩm"
+        }
+      ],
+      "labelOnly": true,
+      "note": "Khối lượng tịnh in trên nhãn, cả hộp (kể cả nước sốt). Hộp hãng khác có thể khác: xem nhãn. Ngoại lệ chỉ theo nhãn, David duyệt 2026-12-10.",
+      "approved": true
     }
   ],
   "_approved": "David duyệt các khẩu phần lấy từ USDA ngày 2026-11-03. Khẩu phần kiểu Việt còn chờ David điền gram.",
   "_research": "Gram cho khẩu phần kiểu Việt tra cứu ngày 2026-11-03: chỉ điền khi có ít nhất 2 nguồn đáng tin lệch nhau không quá 20 g; còn lại để David chốt (proposal).",
   "_skipped": "David bỏ qua ngày 2026-11-03 (không có số gram đáng tin): phần bánh phở của 1 tô, phần bún của 1 tô, 1 gói xôi, 1 bìa đậu phụ. Học viên nhập theo gram cho các món này.",
-  "_sourcePolicy": "Chỉ nguồn chính thống chuyên về dinh dưỡng (David, 2026-11-03): cơ quan nhà nước, đại học, hiệp hội chuyên môn; bệnh viện chỉ làm nguồn phụ; nhãn sản phẩm chỉ cho khối lượng đóng gói, không dẫn link trang bán hàng. Không dùng trang thương mại, bán hàng, blog, ứng dụng đếm calo, công ty bán khoá học."
+  "_sourcePolicy": "Chỉ nguồn chính thống chuyên về dinh dưỡng (David, 2026-11-03): cơ quan nhà nước, đại học, hiệp hội chuyên môn; bệnh viện chỉ làm nguồn phụ; nhãn sản phẩm chỉ cho khối lượng đóng gói, không dẫn link trang bán hàng. Không dùng trang thương mại, bán hàng, blog, ứng dụng đếm calo, công ty bán khoá học. Ngoại lệ (David, 2026-12-10): khẩu phần \"1 hộp\"/\"1 gói\" được lấy chỉ theo khối lượng tịnh in trên nhãn (labelOnly), không cần nguồn chính thống thứ hai."
 }

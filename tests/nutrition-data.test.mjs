@@ -89,7 +89,8 @@ check('portions: USDA ones carry their source; Vietnamese ones are filled only f
     if (p.source?.db === 'USDA') assert.ok(p.grams > 0 && Number.isInteger(p.source.fdcId) && p.source.measure, p.id);
     else if (p.grams !== null) {
       assert.equal(p.source.db, 'David', p.id);
-      assert.ok(p.refs.length >= 2, `${p.id}: at least two references`);
+      if (p.source.labelOnly) assert.deepEqual(p.refs.map((ref) => ref.kind), ['nhãn sản phẩm'], `${p.id}: label weight only`);
+      else assert.ok(p.refs.length >= 2, `${p.id}: at least two references`);
       assert.equal(p.approved, true, p.id);
     } else {
       assert.ok(p.proposal, `${p.id}: says what David has to decide`);
@@ -192,7 +193,8 @@ check('only official nutrition sources: no shop, brand site, blog or calorie app
       assert.ok(['nhà nước', 'đại học', 'hiệp hội chuyên môn', 'nhãn sản phẩm', 'bệnh viện (nguồn phụ)'].includes(ref.kind), `${p.id}: ${ref.title} has a kind`);
       if (ref.kind === 'nhãn sản phẩm') assert.equal(ref.url, '', `${p.id}: a label is cited without a shop link`);
     });
-    const hasOfficial = p.source?.db === 'USDA' || (p.refs || []).some((ref) => official.has(ref.kind));
+    // Ngoại lệ (David, 2026-12-10): "1 hộp" chỉ theo khối lượng tịnh in trên nhãn.
+    const hasOfficial = p.source?.db === 'USDA' || p.source?.labelOnly || (p.refs || []).some((ref) => official.has(ref.kind));
     assert.ok(hasOfficial, `${p.id}: at least one official source`);
   });
   const files = ['../scripts/usda/portion-map.json', '../scripts/usda/food-map.json', '../scripts/foreign/extra-map.json', '../nutrition-street-recipes.js', '../nutrition-review.html'];
@@ -200,7 +202,7 @@ check('only official nutrition sources: no shop, brand site, blog or calorie app
 });
 
 check('portions for the added foods (David, 2026-12-10): USDA SR and FNDDS grams, approved, shown for the food', () => {
-  const extra = PORTIONS.filter((p) => getExtraFood(p.food) && !p.source.analog);
+  const extra = PORTIONS.filter((p) => getExtraFood(p.food) && p.source.db === 'USDA' && !p.source.analog);
   assert.equal(extra.length, 100);
   extra.forEach((p) => {
     assert.equal(p.source.db, 'USDA', p.id);
@@ -225,11 +227,18 @@ check('Viện Dinh dưỡng foods borrow the portion of a close USDA SR food (Da
   assert.deepEqual(analog.map((p) => p.food).sort(), Object.keys(expected).sort());
   analog.forEach((p) => {
     assert.equal(getExtraFood(p.food).source.db, 'VN', `${p.food}: only for foods from the Viện Dinh dưỡng table`);
-    assert.deepEqual(portionsFor(p.food).map((x) => [x.label, x.grams]), [expected[p.food]], p.food);
+    assert.deepEqual(portionsFor(p.food).filter((x) => x.source.analog).map((x) => [x.label, x.grams]), [expected[p.food]], p.food);
     assert.ok(Number.isInteger(p.source.fdcId) && p.source.measure, p.id);
     assert.match(p.note, /món tương đương của USDA SR/, p.id);
   });
   assert.equal(PORTIONS.find((p) => p.food === 'Thịt gà hộp').source.fdcId, 171110);
+});
+
+check('a can is weighed by its label only (David, 2026-12-10): canned pork and beef 150 g, pork pâté 170 g', () => {
+  const cans = PORTIONS.filter((p) => p.source?.labelOnly);
+  assert.deepEqual(cans.map((p) => [p.food, p.label, p.grams]), [['Thịt heo hộp', '1 hộp (150 g)', 150], ['Thịt bò hộp', '1 hộp (150 g)', 150], ['Pa-tê heo', '1 hộp (170 g)', 170]]);
+  cans.forEach((p) => { assert.equal(p.refs[0].url, ''); assert.match(p.note, /in trên nhãn/); });
+  assert.deepEqual(portionsFor('Pa-tê heo').map((p) => p.grams), [13, 170]);
 });
 
 console.log(`NUTRITION_DATA_OK ${passed} passed`);

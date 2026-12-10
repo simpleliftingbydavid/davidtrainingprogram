@@ -2283,6 +2283,63 @@ export const PORTIONS = Object.freeze([
       "measure": "1 serving",
       "analog": true
     }
+  },
+  {
+    "id": "thit-heo-hop--1-hop-150-g",
+    "food": "Thịt heo hộp",
+    "label": "1 hộp (150 g)",
+    "note": "Khối lượng tịnh in trên nhãn, cả hộp (kể cả nước sốt). Hộp hãng khác có thể khác: xem nhãn. Ngoại lệ chỉ theo nhãn, David duyệt 2026-12-10.",
+    "approved": true,
+    "refs": [
+      {
+        "title": "Theo nhãn: Vissan thịt heo hầm, 150 g/hộp (quy cách nhỏ nhất; có thêm hộp 280 g, 397 g)",
+        "url": "",
+        "kind": "nhãn sản phẩm"
+      }
+    ],
+    "grams": 150,
+    "source": {
+      "db": "David",
+      "labelOnly": true
+    }
+  },
+  {
+    "id": "thit-bo-hop--1-hop-150-g",
+    "food": "Thịt bò hộp",
+    "label": "1 hộp (150 g)",
+    "note": "Khối lượng tịnh in trên nhãn, cả hộp (kể cả nước sốt). Hộp hãng khác có thể khác: xem nhãn. Ngoại lệ chỉ theo nhãn, David duyệt 2026-12-10.",
+    "approved": true,
+    "refs": [
+      {
+        "title": "Theo nhãn: Vissan bò hầm, 150 g/hộp (quy cách nhỏ; có thêm hộp 397 g)",
+        "url": "",
+        "kind": "nhãn sản phẩm"
+      }
+    ],
+    "grams": 150,
+    "source": {
+      "db": "David",
+      "labelOnly": true
+    }
+  },
+  {
+    "id": "pa-te-heo--1-hop-170-g",
+    "food": "Pa-tê heo",
+    "label": "1 hộp (170 g)",
+    "note": "Khối lượng tịnh in trên nhãn, cả hộp (kể cả nước sốt). Hộp hãng khác có thể khác: xem nhãn. Ngoại lệ chỉ theo nhãn, David duyệt 2026-12-10.",
+    "approved": true,
+    "refs": [
+      {
+        "title": "Theo nhãn: Vissan pa-tê gan heo, 170 g/hộp",
+        "url": "",
+        "kind": "nhãn sản phẩm"
+      }
+    ],
+    "grams": 170,
+    "source": {
+      "db": "David",
+      "labelOnly": true
+    }
   }
 ]);
 

@@ -191,7 +191,8 @@ const portions = portionMap.portions.map((entry) => {
     return { ...base, grams: Number(row.gram_weight), source: { db: 'USDA', fdcId: Number(fdcId), measure: entry.usda, ...(entry.usdaAnalog ? { analog: true } : {}) } };
   }
   const grams = entry.grams === null || entry.grams === undefined ? null : Number(entry.grams);
-  return { ...base, grams, source: grams === null ? null : { db: 'David' } };
+  // labelOnly: "1 hộp"/"1 gói" chỉ theo khối lượng tịnh in trên nhãn (ngoại lệ David duyệt 2026-12-10).
+  return { ...base, grams, source: grams === null ? null : { db: 'David', ...(entry.labelOnly ? { labelOnly: true } : {}) } };
 }).filter(Boolean);
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 writeFileSync(join(root, 'nutrition-portions.js'), `// ============================================================

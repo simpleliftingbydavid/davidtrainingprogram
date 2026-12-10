@@ -487,6 +487,8 @@ export const PORTION_LABELS_EN = Object.freeze({
   '1 hộp nhỏ (đã chắt nước)': '1 small can (drained)',
   '1 chén (44 ml)': '1 shot (44 ml)',
   '1 phần': '1 serving',
+  '1 hộp (150 g)': '1 can (150 g)',
+  '1 hộp (170 g)': '1 can (170 g)',
   '1 quả nhỏ': '1 small',
   '1 quả (phần ăn được)': '1 fruit (edible part)',
   '1 lát bánh mì sandwich': '1 slice of sandwich bread',
