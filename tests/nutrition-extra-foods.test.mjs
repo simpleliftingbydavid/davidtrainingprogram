@@ -89,7 +89,7 @@ check('the review lists energy checks, translation fixes and foods without a sou
 });
 
 check('the sources are named in the app, on the student page and on the review page', () => {
-  assert.equal(FOOD_DATA_SOURCES.length, 5, 'thêm Viện Dinh dưỡng: dưa cải chua (2026-12-08)');
+  assert.equal(FOOD_DATA_SOURCES.length, 6, 'thêm Viện Dinh dưỡng (2026-12-08), FNDDS (2026-12-10)');
   assert.match(FOOD_DATA_SOURCES[1], /Food Standards Australia New Zealand/);
   assert.match(FOOD_DATA_SOURCES[2], /Norwegian Food Composition Table 2022/);
   assert.match(FOOD_DATA_SOURCES[3], /Food Composition in Japan 2020/, 'bảng Nhật: sụn ức gà (2026-11-04)');
@@ -170,6 +170,26 @@ check('pork belly stays on USDA; the leaner Vietnamese cut is its own food (Davi
   assert.equal(half.source.id, '7018');
   assert.deepEqual([half.values.kcal, half.values.protein, half.values.carb, half.values.fat], [260, 16.5, 0, 21.5]);
   assert.ok(searchFoods('nua nac nua mo').some((item) => item.name === half.name), 'gõ không dấu');
+});
+
+// 40 món đã nấu / đồ ăn nhanh từ USDA FNDDS 2021–2023 (David duyệt 2026-12-10). Mã là fdcId của FNDDS.
+check('cooked dishes and fast food from USDA FNDDS (David, 2026-12-10): fdcId, per 100 g, sample portion in the note', () => {
+  const batch = EXTRA_FOODS.filter((food) => food.source.name.startsWith('FNDDS: '));
+  assert.equal(batch.length, 40);
+  batch.forEach((food) => {
+    assert.equal(food.source.db, 'USDA', food.name);
+    assert.equal(food.approved, true, food.name);
+    assert.ok(!food.source.carbConverted, food.name);
+    assert.match(food.note, /FNDDS 2021–2023, mã món \d{8}\. Khẩu phần mẫu USDA: .+ = [\d.]+ g/, food.name);
+    ['kcal', 'protein', 'carb', 'fat'].forEach((k) => assert.ok(Number.isFinite(food.values[k]), `${food.name} ${k}`));
+  });
+  const fries = getExtraFood('Khoai tây chiên que (cửa hàng)');
+  assert.deepEqual([fries.values.kcal, fries.values.protein, fries.values.carb, fries.values.fat], [312, 3.4, 41.4, 14.7]);
+  const curry = getExtraFood('Cà ri gà (kiểu Ấn - Mỹ)');
+  assert.deepEqual([curry.values.kcal, curry.values.protein, curry.values.carb, curry.values.fat], [107, 6.5, 6.5, 6.5]);
+  assert.ok(searchFoods('ga ran').some((item) => item.name.startsWith('Gà rán')), 'gõ không dấu');
+  assert.ok(searchFoods('pizza').some((item) => item.name === 'Pizza pepperoni (cửa hàng, đế vừa)'));
+  assert.match(FOOD_DATA_SOURCES[5], /FNDDS 2021–2023/);
 });
 
 console.log(`NUTRITION_EXTRA_FOODS_OK ${passed} passed`);

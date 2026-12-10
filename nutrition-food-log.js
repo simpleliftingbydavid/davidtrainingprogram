@@ -225,6 +225,8 @@ export const plainText = (text) => String(text ?? '').normalize('NFD').replace(/
 // Danh sách tìm món được dựng một lần, tên đã bỏ dấu sẵn: gõ từng chữ không phải bỏ dấu lại
 // cả bảng mấy trăm món (2026-11-04, nhập món bị chậm trên điện thoại).
 let searchIndex = null;
+/** Số chỗ tối thiểu dành cho món ăn ngoài trong kết quả tìm món (khi có món khớp). */
+const STREET_SEARCH_SLOTS = 4;
 function foodSearchIndex() {
   if (searchIndex) return searchIndex;
   searchIndex = [
@@ -257,11 +259,16 @@ export function searchFoods(query, { limit = 12, labelFoods = [] } = {}) {
     if (words.every((word) => plainText(item.name).includes(word))) found.push(item);
     if (found.length >= limit) return found;
   }
+  // Giữ chỗ cho món ăn ngoài: gõ "pho" khớp cả phô mai, đậu phộng, phồng tôm..., bảng thực phẩm
+  // dài ra (2026-12-10) thì Phở bò tái bị đẩy khỏi danh sách. Thực phẩm vẫn đứng trước.
+  const foods = [];
+  const street = [];
   for (const { item, plain } of foodSearchIndex()) {
-    if (words.every((word) => plain.includes(word))) found.push({ ...item });
-    if (found.length >= limit) break;
+    if (words.every((word) => plain.includes(word))) (item.kind === 'street' ? street : foods).push({ ...item });
   }
-  return found;
+  const room = limit - found.length;
+  const streetShown = street.slice(0, Math.min(STREET_SEARCH_SLOTS, room));
+  return [...found, ...foods.slice(0, room - streetShown.length), ...street].slice(0, limit);
 }
 
 /** Món ghi nhiều nhất trong các ngày gần đây, kèm lượng của lần ghi gần nhất. */

@@ -109,7 +109,8 @@ check('what is left feeds the snack ideas; unknown carbs and fat are not chased'
 });
 
 check('search works without diacritics; table foods first, then street dishes', () => {
-  assert.deepEqual(searchFoods('ca hoi').map((item) => item.name), ['Cá hồi fillet']);
+  // Món bảng gốc đứng đầu; món bổ sung có chữ "cá hồi" (sushi FNDDS, 2026-12-10) xếp sau.
+  assert.deepEqual(searchFoods('ca hoi').map((item) => item.name), ['Cá hồi fillet', 'Sushi cuộn cá hồi']);
   const pho = searchFoods('pho');
   assert.equal(pho[0].kind, 'food');
   assert.ok(pho.some((item) => item.kind === 'street' && item.name === 'Phở bò tái'));

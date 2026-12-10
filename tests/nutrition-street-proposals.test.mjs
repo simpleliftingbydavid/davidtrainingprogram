@@ -37,7 +37,7 @@ check('new ingredients are single USDA SR Legacy rows, with their FDC id, approv
   // Số liệu đúng dòng USDA (ví dụ cola: 42 kcal, 10,4 g carb trên 100 g; bia: 43 kcal).
   assert.deepEqual([getExtraFood('Nước ngọt cola').values.kcal, getExtraFood('Nước ngọt cola').values.carb], [42, 10.4]);
   assert.equal(getExtraFood('Bia thường').values.kcal, 43);
-  assert.equal(EXTRA_FOODS.length, 309, '+ dưa cải chua (2026-12-08), + 106 món bảng Viện Dinh dưỡng (2026-12-09), + thịt heo nửa nạc nửa mỡ (2026-12-10)');
+  assert.equal(EXTRA_FOODS.length, 349, '+ dưa cải chua (2026-12-08), + 106 món bảng Viện Dinh dưỡng (2026-12-09), + thịt heo nửa nạc nửa mỡ và 40 món FNDDS (2026-12-10)');
 });
 
 check('drink densities come from the USDA portion of the same row', () => {
