@@ -163,4 +163,13 @@ check('foods from the Vietnamese table (David, 2026-12-09): official code, per 1
   assert.ok(searchFoods('lạp xưởng').some((item) => item.name === 'Lạp xưởng'));
 });
 
+check('pork belly stays on USDA; the leaner Vietnamese cut is its own food (David, 2026-12-10)', () => {
+  assert.deepEqual([FOODS.find((food) => food.name === 'Thịt heo ba chỉ').kcal], [518], 'ba chỉ giữ số USDA 167812');
+  const half = getExtraFood('Thịt heo nửa nạc nửa mỡ (sống)');
+  assert.equal(half.source.db, 'VN');
+  assert.equal(half.source.id, '7018');
+  assert.deepEqual([half.values.kcal, half.values.protein, half.values.carb, half.values.fat], [260, 16.5, 0, 21.5]);
+  assert.ok(searchFoods('nua nac nua mo').some((item) => item.name === half.name), 'gõ không dấu');
+});
+
 console.log(`NUTRITION_EXTRA_FOODS_OK ${passed} passed`);

@@ -388,6 +388,7 @@ export const FOOD_NAMES_EN = Object.freeze({
   'Tương ớt': 'Chili sauce',
   'Rượu nếp': 'Fermented sticky rice (rượu nếp)',
   'Rượu trắng': 'Vietnamese rice spirit (39% alcohol)',
+  'Thịt heo nửa nạc nửa mỡ (sống)': 'Pork, half lean half fat, raw',
 
   // nutrition-street-recipes.js (eating out)
   'Cơm tấm sườn bì chả': 'Cơm tấm sườn bì chả (broken rice, grilled pork chop, shredded pork skin, egg meatloaf)',

@@ -10199,6 +10199,39 @@ export const EXTRA_FOODS = Object.freeze([
    "id": "14012",
    "name": "Rượu trắng (cồn 39 g) (Vodka (39% alcohol))"
   }
+ },
+ {
+  "name": "Thịt heo nửa nạc nửa mỡ (sống)",
+  "group": "PROTEIN",
+  "values": {
+   "kcal": 260,
+   "protein": 16.5,
+   "carb": 0,
+   "fat": 21.5,
+   "fiber": null,
+   "potassium": 285,
+   "sodium": 55,
+   "calcium": 9,
+   "magnesium": 19,
+   "iron": 1.5,
+   "zinc": 1.91,
+   "vitaminA": 10,
+   "vitaminC": 2,
+   "vitaminD": null,
+   "vitaminE": null,
+   "vitaminK": null,
+   "vitaminB1": 0.53,
+   "vitaminB6": 0.39,
+   "folate": 4,
+   "vitaminB12": null
+  },
+  "note": "Bảng Viện Dinh dưỡng, thịt heo nửa nạc nửa mỡ: thêm cạnh Thịt heo ba chỉ (USDA, ba chỉ nhiều mỡ), số lấy từ trang Viện, mã 7018 (David duyệt 2026-12-10). Trang Viện để trống carb; bảng in ghi 0.",
+  "approved": true,
+  "source": {
+   "db": "VN",
+   "id": "7018",
+   "name": "Thịt lợn, nửa nạc, nửa mỡ, tươi (Pork, lean and fat meat, raw)"
+  }
  }
 ]);
 
