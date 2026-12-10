@@ -117,6 +117,22 @@ check('search works without diacritics; table foods first, then street dishes', 
   assert.deepEqual(searchFoods('   '), []);
 });
 
+check('search ranks names whose words start with what was typed first (David, 2026-12-10)', () => {
+  const names = searchFoods('ga ran').map((item) => item.name);
+  const fried = names.filter((name) => name.startsWith('Gà rán'));
+  assert.equal(fried.length, 2);
+  // "Đường trắng" khớp vì "ga" nằm giữa "sugar" và "ran" nằm giữa "trang": vẫn hiện nhưng sau món Gà rán.
+  fried.forEach((name) => assert.ok(names.indexOf(name) < names.indexOf('Đường trắng'), name));
+  const sua = searchFoods('sua').map((item) => item.name);
+  assert.ok(sua.indexOf('Sữa tươi không đường') < sua.indexOf('Kẹo sữa') || !sua.includes('Kẹo sữa'));
+  assert.ok(searchFoods('Gà rán').some((item) => item.name.startsWith('Gà rán')), 'gõ có dấu vẫn đúng');
+  // Món theo nhãn cũng xếp theo cùng quy tắc và vẫn đứng trước bảng thực phẩm.
+  const labels = [{ id: 'x', name: 'Bánh tráng nướng gạo', per100: { kcal: 400 } }, { id: 'y', name: 'Gà rán sốt cay', per100: { kcal: 250 } }];
+  const withLabels = searchFoods('ga ran', { labelFoods: labels });
+  assert.equal(withLabels[0].kind, 'label');
+  assert.match(withLabels[0].name, /Gà rán sốt cay/);
+});
+
 check('frequent foods: the most logged first, with the latest amount', () => {
   const days = [
     { date: '2026-11-02', foodEntries: [{ id: 'a', meal: 'sang', name: 'Chuối', grams: 120 }, { id: 'b', meal: 'trua', name: 'Cơm trắng (chín)', grams: 200 }] },

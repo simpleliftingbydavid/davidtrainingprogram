@@ -233,7 +233,10 @@ function foodSearchIndex() {
     ...FOODS.map((food) => ({ kind: 'food', name: food.name, group: food.group })),
     ...approvedExtraFoods().map((food) => ({ kind: 'food', name: food.name, group: food.group, source: t('source.line', { db: SOURCE_LABEL[food.source.db] ? t(SOURCE_LABEL[food.source.db]) : food.source.db }) })),
     ...STREET_DISHES.map((dish) => ({ kind: 'street', name: dish.name })),
-  ].map((item) => ({ item: Object.freeze(item), plain: plainText(`${item.name} ${foodNameEn(item.name)}`) }));
+  ].map((item) => {
+    const plain = plainText(`${item.name} ${foodNameEn(item.name)}`);
+    return { item: Object.freeze(item), plain, tokens: searchTokens(plain) };
+  });
   return searchIndex;
 }
 
@@ -247,28 +250,47 @@ export function labelSearchItems(labelFoods = []) {
   }));
 }
 
+/** Các từ của một tên đã bỏ dấu (tách ở mọi ký tự không phải chữ hay số). */
+function searchTokens(plain) { return plain.split(/[^a-z0-9]+/).filter(Boolean); }
+/**
+ * Mức khớp: 0 = mọi chữ gõ đều là đầu một từ trong tên ("ga ran" → "Gà rán"); 1 = có chữ chỉ khớp
+ * giữa từ ("ga" trong "sugar"); -1 = không khớp. Món khớp đầu từ xếp trước (2026-12-10).
+ */
+function matchTier(words, plain, tokens) {
+  if (!words.every((word) => plain.includes(word))) return -1;
+  return words.every((word) => tokens.some((token) => token.startsWith(word))) ? 0 : 1;
+}
+/** Xếp ổn định: khớp đầu từ trước, giữ thứ tự gốc trong cùng mức. */
+const byTier = (list) => [...list.filter((entry) => entry.tier === 0), ...list.filter((entry) => entry.tier === 1)].map((entry) => entry.item);
+
 /**
  * Tìm món theo tên, không dấu cũng được. Món theo nhãn của David trước (đúng sản phẩm khách mua),
- * rồi thực phẩm trong bảng, rồi món ăn ngoài.
+ * rồi thực phẩm trong bảng, rồi món ăn ngoài. Trong mỗi nhóm, món khớp đầu từ đứng trước.
  */
 export function searchFoods(query, { limit = 12, labelFoods = [] } = {}) {
   const words = plainText(query).split(/\s+/).filter(Boolean);
   if (!words.length) return [];
-  const found = [];
+  const labels = [];
   for (const item of labelSearchItems(labelFoods)) {
-    if (words.every((word) => plainText(item.name).includes(word))) found.push(item);
-    if (found.length >= limit) return found;
+    const plain = plainText(item.name);
+    const tier = matchTier(words, plain, searchTokens(plain));
+    if (tier >= 0) labels.push({ item, tier });
   }
+  const found = byTier(labels).slice(0, limit);
+  if (found.length >= limit) return found;
   // Giữ chỗ cho món ăn ngoài: gõ "pho" khớp cả phô mai, đậu phộng, phồng tôm..., bảng thực phẩm
   // dài ra (2026-12-10) thì Phở bò tái bị đẩy khỏi danh sách. Thực phẩm vẫn đứng trước.
   const foods = [];
   const street = [];
-  for (const { item, plain } of foodSearchIndex()) {
-    if (words.every((word) => plain.includes(word))) (item.kind === 'street' ? street : foods).push({ ...item });
+  for (const { item, plain, tokens } of foodSearchIndex()) {
+    const tier = matchTier(words, plain, tokens);
+    if (tier >= 0) (item.kind === 'street' ? street : foods).push({ item: { ...item }, tier });
   }
+  const rankedFoods = byTier(foods);
+  const rankedStreet = byTier(street);
   const room = limit - found.length;
-  const streetShown = street.slice(0, Math.min(STREET_SEARCH_SLOTS, room));
-  return [...found, ...foods.slice(0, room - streetShown.length), ...street].slice(0, limit);
+  const streetShown = rankedStreet.slice(0, Math.min(STREET_SEARCH_SLOTS, room));
+  return [...found, ...rankedFoods.slice(0, room - streetShown.length), ...rankedStreet].slice(0, limit);
 }
 
 /** Món ghi nhiều nhất trong các ngày gần đây, kèm lượng của lần ghi gần nhất. */
