@@ -182,11 +182,13 @@ const portions = portionMap.portions.map((entry) => {
     if (fnddsPortions && (!row || row.gramWeight !== entry.grams)) { problems.push(`Khẩu phần FNDDS "${entry.fndds}" của ${entry.food} không khớp file FNDDS`); return null; }
     return { ...base, grams: Number(entry.grams), source: { db: 'USDA', dataset: 'FNDDS', fdcId: Number(extra.id), measure: entry.fndds } };
   }
+  // Món nguồn Viện Dinh dưỡng: bảng Viện không ghi gram mỗi khẩu phần, nên lấy khẩu phần của món USDA
+  // tương đương (usdaAnalog = mã USDA SR, David duyệt 2026-12-10). Chỉ đổi gram, không đổi số dinh dưỡng.
   if (entry.usda) {
-    const fdcId = extra ? (extra.source === 'USDA' ? extra.id : null) : map[entry.food]?.fdcId;
+    const fdcId = entry.usdaAnalog ? String(entry.usdaAnalog) : extra ? (extra.source === 'USDA' ? extra.id : null) : map[entry.food]?.fdcId;
     const row = usdaPortions.find((r) => r.fdc_id === fdcId && `${r.amount} ${r.modifier}`.trim() === entry.usda);
     if (!row) { problems.push(`Không thấy khẩu phần USDA "${entry.usda}" cho ${entry.food}`); return null; }
-    return { ...base, grams: Number(row.gram_weight), source: { db: 'USDA', fdcId: Number(fdcId), measure: entry.usda } };
+    return { ...base, grams: Number(row.gram_weight), source: { db: 'USDA', fdcId: Number(fdcId), measure: entry.usda, ...(entry.usdaAnalog ? { analog: true } : {}) } };
   }
   const grams = entry.grams === null || entry.grams === undefined ? null : Number(entry.grams);
   return { ...base, grams, source: grams === null ? null : { db: 'David' } };

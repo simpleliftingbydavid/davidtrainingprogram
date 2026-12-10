@@ -2157,6 +2157,132 @@ export const PORTIONS = Object.freeze([
       "fdcId": 2708072,
       "measure": "1 doughnut"
     }
+  },
+  {
+    "id": "long-do-trung-ga--long-do-1-qua-to",
+    "food": "Lòng đỏ trứng gà",
+    "label": "Lòng đỏ 1 quả to",
+    "note": "Bảng Viện Dinh dưỡng không ghi gram mỗi khẩu phần; gram lấy theo món tương đương của USDA SR: Egg, yolk, raw, fresh (1 large). Món Việt có thể khác cỡ (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 17,
+    "source": {
+      "db": "USDA",
+      "fdcId": 172184,
+      "measure": "1 large",
+      "analog": true
+    }
+  },
+  {
+    "id": "pa-te-heo--1-thia-canh",
+    "food": "Pa-tê heo",
+    "label": "1 thìa canh",
+    "note": "Bảng Viện Dinh dưỡng không ghi gram mỗi khẩu phần; gram lấy theo món tương đương của USDA SR: Pate, liver, not specified, canned (1 tbsp). Món Việt có thể khác cỡ (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 13,
+    "source": {
+      "db": "USDA",
+      "fdcId": 172930,
+      "measure": "1 tbsp",
+      "analog": true
+    }
+  },
+  {
+    "id": "keo-ngam-bac-ha--1-vien-keo",
+    "food": "Kẹo ngậm bạc hà",
+    "label": "1 viên kẹo",
+    "note": "Bảng Viện Dinh dưỡng không ghi gram mỗi khẩu phần; gram lấy theo món tương đương của USDA SR: Candies, hard (1 piece). Món Việt có thể khác cỡ (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 6,
+    "source": {
+      "db": "USDA",
+      "fdcId": 167990,
+      "measure": "1 piece",
+      "analog": true
+    }
+  },
+  {
+    "id": "keo-ca-phe--1-vien-keo",
+    "food": "Kẹo cà phê",
+    "label": "1 viên kẹo",
+    "note": "Bảng Viện Dinh dưỡng không ghi gram mỗi khẩu phần; gram lấy theo món tương đương của USDA SR: Candies, hard (1 piece). Món Việt có thể khác cỡ (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 6,
+    "source": {
+      "db": "USDA",
+      "fdcId": 167990,
+      "measure": "1 piece",
+      "analog": true
+    }
+  },
+  {
+    "id": "banh-thoi-socola--1-thanh",
+    "food": "Bánh thỏi sôcôla",
+    "label": "1 thanh",
+    "note": "Bảng Viện Dinh dưỡng không ghi gram mỗi khẩu phần; gram lấy theo món tương đương của USDA SR: Candies, milk chocolate (1 bar (1.55 oz)). Món Việt có thể khác cỡ (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 44,
+    "source": {
+      "db": "USDA",
+      "fdcId": 167587,
+      "measure": "1 bar (1.55 oz)",
+      "analog": true
+    }
+  },
+  {
+    "id": "thom-hop--1-khoanh-kem-nuoc",
+    "food": "Thơm hộp",
+    "label": "1 khoanh (kèm nước)",
+    "note": "Bảng Viện Dinh dưỡng không ghi gram mỗi khẩu phần; gram lấy theo món tương đương của USDA SR: Pineapple, canned, heavy syrup pack, solids and liquids (1 slice or ring (3\" dia) with liquid). Món Việt có thể khác cỡ (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 49,
+    "source": {
+      "db": "USDA",
+      "fdcId": 169944,
+      "measure": "1 slice or ring (3\" dia) with liquid",
+      "analog": true
+    }
+  },
+  {
+    "id": "thit-ga-hop--1-hop-nho-da-chat-nuoc",
+    "food": "Thịt gà hộp",
+    "label": "1 hộp nhỏ (đã chắt nước)",
+    "note": "Bảng Viện Dinh dưỡng không ghi gram mỗi khẩu phần; gram lấy theo món tương đương của USDA SR: Chicken, canned, no broth (1 can (5 oz) yields). Món Việt có thể khác cỡ (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 125,
+    "source": {
+      "db": "USDA",
+      "fdcId": 171110,
+      "measure": "1 can (5 oz) yields",
+      "analog": true
+    }
+  },
+  {
+    "id": "ruou-trang--1-chen-44-ml",
+    "food": "Rượu trắng",
+    "label": "1 chén (44 ml)",
+    "note": "Bảng Viện Dinh dưỡng không ghi gram mỗi khẩu phần; gram lấy theo món tương đương của USDA SR: Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof (1 jigger (1.5 fl oz)). Món Việt có thể khác cỡ (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 42,
+    "source": {
+      "db": "USDA",
+      "fdcId": 174815,
+      "measure": "1 jigger (1.5 fl oz)",
+      "analog": true
+    }
+  },
+  {
+    "id": "banh-phong-tom-chien--1-phan",
+    "food": "Bánh phồng tôm (chiên)",
+    "label": "1 phần",
+    "note": "Bảng Viện Dinh dưỡng không ghi gram mỗi khẩu phần; gram lấy theo món tương đương của USDA SR: Snacks, shrimp cracker (1 serving). Món Việt có thể khác cỡ (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 28,
+    "source": {
+      "db": "USDA",
+      "fdcId": 173160,
+      "measure": "1 serving",
+      "analog": true
+    }
   }
 ]);
 

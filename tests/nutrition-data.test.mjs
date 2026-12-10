@@ -200,7 +200,7 @@ check('only official nutrition sources: no shop, brand site, blog or calorie app
 });
 
 check('portions for the added foods (David, 2026-12-10): USDA SR and FNDDS grams, approved, shown for the food', () => {
-  const extra = PORTIONS.filter((p) => getExtraFood(p.food));
+  const extra = PORTIONS.filter((p) => getExtraFood(p.food) && !p.source.analog);
   assert.equal(extra.length, 100);
   extra.forEach((p) => {
     assert.equal(p.source.db, 'USDA', p.id);
@@ -213,6 +213,23 @@ check('portions for the added foods (David, 2026-12-10): USDA SR and FNDDS grams
   assert.equal(portionsFor('Trứng vịt')[0].source.dataset, undefined, 'SR Legacy');
   // David bỏ (2026-12-10): phi lê cá cỡ Mỹ quá to, củ khoai mì và củ đậu cỡ Mỹ.
   ['Cá chép (sống)', 'Cá trắm (sống)', 'Cá tuyết (sống)', 'Khoai mì (sắn)', 'Củ đậu (củ sắn)'].forEach((name) => assert.deepEqual(portionsFor(name), [], name));
+});
+
+check('Viện Dinh dưỡng foods borrow the portion of a close USDA SR food (David, 2026-12-10); nutrient values stay', () => {
+  const analog = PORTIONS.filter((p) => p.source?.analog);
+  const expected = {
+    'Lòng đỏ trứng gà': ['Lòng đỏ 1 quả to', 17], 'Pa-tê heo': ['1 thìa canh', 13], 'Kẹo ngậm bạc hà': ['1 viên kẹo', 6],
+    'Kẹo cà phê': ['1 viên kẹo', 6], 'Bánh thỏi sôcôla': ['1 thanh', 44], 'Thơm hộp': ['1 khoanh (kèm nước)', 49],
+    'Thịt gà hộp': ['1 hộp nhỏ (đã chắt nước)', 125], 'Rượu trắng': ['1 chén (44 ml)', 42], 'Bánh phồng tôm (chiên)': ['1 phần', 28],
+  };
+  assert.deepEqual(analog.map((p) => p.food).sort(), Object.keys(expected).sort());
+  analog.forEach((p) => {
+    assert.equal(getExtraFood(p.food).source.db, 'VN', `${p.food}: only for foods from the Viện Dinh dưỡng table`);
+    assert.deepEqual(portionsFor(p.food).map((x) => [x.label, x.grams]), [expected[p.food]], p.food);
+    assert.ok(Number.isInteger(p.source.fdcId) && p.source.measure, p.id);
+    assert.match(p.note, /món tương đương của USDA SR/, p.id);
+  });
+  assert.equal(PORTIONS.find((p) => p.food === 'Thịt gà hộp').source.fdcId, 171110);
 });
 
 console.log(`NUTRITION_DATA_OK ${passed} passed`);
