@@ -826,6 +826,1337 @@ export const PORTIONS = Object.freeze([
     "source": {
       "db": "David"
     }
+  },
+  {
+    "id": "ma-dui-ga-phi-le-song--1-ma-dui-bo-da",
+    "food": "Má đùi gà phi lê (sống)",
+    "label": "1 má đùi (bỏ da)",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 149,
+    "source": {
+      "db": "USDA",
+      "fdcId": 173627,
+      "measure": "1 thigh without skin"
+    }
+  },
+  {
+    "id": "dua-luoi--1-mieng-1-8-qua-vua",
+    "food": "Dưa lưới",
+    "label": "1 miếng (1/8 quả vừa)",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 69,
+    "source": {
+      "db": "USDA",
+      "fdcId": 169092,
+      "measure": "1 wedge, medium (1/8 of medium melon)"
+    }
+  },
+  {
+    "id": "dao--1-qua-vua",
+    "food": "Đào",
+    "label": "1 quả vừa",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 150,
+    "source": {
+      "db": "USDA",
+      "fdcId": 169928,
+      "measure": "1 medium (2-2/3\" dia)"
+    }
+  },
+  {
+    "id": "dao--1-qua-nho",
+    "food": "Đào",
+    "label": "1 quả nhỏ",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 130,
+    "source": {
+      "db": "USDA",
+      "fdcId": 169928,
+      "measure": "1 small (2-1/2\" dia)"
+    }
+  },
+  {
+    "id": "le--1-qua-vua",
+    "food": "Lê",
+    "label": "1 quả vừa",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 178,
+    "source": {
+      "db": "USDA",
+      "fdcId": 169118,
+      "measure": "1 medium"
+    }
+  },
+  {
+    "id": "le--1-qua-nho",
+    "food": "Lê",
+    "label": "1 quả nhỏ",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 148,
+    "source": {
+      "db": "USDA",
+      "fdcId": 169118,
+      "measure": "1 small"
+    }
+  },
+  {
+    "id": "dau-tay--1-qua-to",
+    "food": "Dâu tây",
+    "label": "1 quả to",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 18,
+    "source": {
+      "db": "USDA",
+      "fdcId": 167762,
+      "measure": "1 large (1-3/8\" dia)"
+    }
+  },
+  {
+    "id": "dau-tay--1-qua-vua",
+    "food": "Dâu tây",
+    "label": "1 quả vừa",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 12,
+    "source": {
+      "db": "USDA",
+      "fdcId": 167762,
+      "measure": "1 medium (1-1/4\" dia)"
+    }
+  },
+  {
+    "id": "viet-quat--50-qua",
+    "food": "Việt quất",
+    "label": "50 quả",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 68,
+    "source": {
+      "db": "USDA",
+      "fdcId": 171711,
+      "measure": "50 berries"
+    }
+  },
+  {
+    "id": "chanh-vang-bo-vo--1-qua",
+    "food": "Chanh vàng (bỏ vỏ)",
+    "label": "1 quả",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 58,
+    "source": {
+      "db": "USDA",
+      "fdcId": 167746,
+      "measure": "1 fruit (2-1/8\" dia)"
+    }
+  },
+  {
+    "id": "chanh-xanh--1-qua",
+    "food": "Chanh xanh",
+    "label": "1 quả",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 67,
+    "source": {
+      "db": "USDA",
+      "fdcId": 168155,
+      "measure": "1 fruit (2\" dia)"
+    }
+  },
+  {
+    "id": "chanh-day-ruot--ruot-1-qua",
+    "food": "Chanh dây (ruột)",
+    "label": "Ruột 1 quả",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 18,
+    "source": {
+      "db": "USDA",
+      "fdcId": 169108,
+      "measure": "1 fruit without refuse"
+    }
+  },
+  {
+    "id": "kiwi-xanh--1-qua",
+    "food": "Kiwi xanh",
+    "label": "1 quả",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 69,
+    "source": {
+      "db": "USDA",
+      "fdcId": 168153,
+      "measure": "1 fruit (2\" dia)"
+    }
+  },
+  {
+    "id": "luu--1-qua",
+    "food": "Lựu",
+    "label": "1 quả",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 282,
+    "source": {
+      "db": "USDA",
+      "fdcId": 169134,
+      "measure": "1 pomegranate (4\" dia)"
+    }
+  },
+  {
+    "id": "sung-tay-tuoi--1-qua-vua",
+    "food": "Sung tây (tươi)",
+    "label": "1 quả vừa",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 50,
+    "source": {
+      "db": "USDA",
+      "fdcId": 173021,
+      "measure": "1 medium (2-1/4\" dia)"
+    }
+  },
+  {
+    "id": "cha-la-kho--1-qua-bo-hat",
+    "food": "Chà là khô",
+    "label": "1 quả (bỏ hạt)",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 24,
+    "source": {
+      "db": "USDA",
+      "fdcId": 168191,
+      "measure": "1 date, pitted"
+    }
+  },
+  {
+    "id": "man-tay--1-qua",
+    "food": "Mận tây",
+    "label": "1 quả",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 66,
+    "source": {
+      "db": "USDA",
+      "fdcId": 169949,
+      "measure": "1 fruit (2-1/8\" dia)"
+    }
+  },
+  {
+    "id": "mo--1-qua",
+    "food": "Mơ",
+    "label": "1 quả",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 35,
+    "source": {
+      "db": "USDA",
+      "fdcId": 171697,
+      "measure": "1 apricot"
+    }
+  },
+  {
+    "id": "anh-dao-cherry--1-qua",
+    "food": "Anh đào (cherry)",
+    "label": "1 quả",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 8.2,
+    "source": {
+      "db": "USDA",
+      "fdcId": 171719,
+      "measure": "1 cherry"
+    }
+  },
+  {
+    "id": "son-tra-nhot-tay--1-qua-vua",
+    "food": "Sơn trà (nhót tây)",
+    "label": "1 quả vừa",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 16,
+    "source": {
+      "db": "USDA",
+      "fdcId": 169908,
+      "measure": "1 medium"
+    }
+  },
+  {
+    "id": "vai--1-qua-bo-vo-hat",
+    "food": "Vải",
+    "label": "1 quả (bỏ vỏ, hạt)",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 9.6,
+    "source": {
+      "db": "USDA",
+      "fdcId": 169086,
+      "measure": "1 fruit without refuse"
+    }
+  },
+  {
+    "id": "nhan--1-qua-bo-vo-hat",
+    "food": "Nhãn",
+    "label": "1 quả (bỏ vỏ, hạt)",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 3.2,
+    "source": {
+      "db": "USDA",
+      "fdcId": 169089,
+      "measure": "1 fruit without refuse"
+    }
+  },
+  {
+    "id": "dua-thom--1-lat-day-duong-kinh-9-cm",
+    "food": "Dứa (thơm)",
+    "label": "1 lát dày (đường kính 9 cm)",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 84,
+    "source": {
+      "db": "USDA",
+      "fdcId": 169124,
+      "measure": "1 slice (3-1/2\" dia x 3/4\" thick)"
+    }
+  },
+  {
+    "id": "khe--1-qua-vua",
+    "food": "Khế",
+    "label": "1 quả vừa",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 91,
+    "source": {
+      "db": "USDA",
+      "fdcId": 171715,
+      "measure": "1 medium (3-5/8\" long)"
+    }
+  },
+  {
+    "id": "hong-gion--1-qua",
+    "food": "Hồng giòn",
+    "label": "1 quả",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 168,
+    "source": {
+      "db": "USDA",
+      "fdcId": 169941,
+      "measure": "1 fruit (2-1/2\" dia)"
+    }
+  },
+  {
+    "id": "hong-xiem-sapoche--1-qua",
+    "food": "Hồng xiêm (sapoche)",
+    "label": "1 quả",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 170,
+    "source": {
+      "db": "USDA",
+      "fdcId": 167759,
+      "measure": "1 sapodilla"
+    }
+  },
+  {
+    "id": "bap-cai-ti-hon-brussels--1-bap",
+    "food": "Bắp cải tí hon (Brussels)",
+    "label": "1 bắp",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 19,
+    "source": {
+      "db": "USDA",
+      "fdcId": 170383,
+      "measure": "1 sprout"
+    }
+  },
+  {
+    "id": "ot-chuong-do--1-qua-vua",
+    "food": "Ớt chuông đỏ",
+    "label": "1 quả vừa",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 119,
+    "source": {
+      "db": "USDA",
+      "fdcId": 170108,
+      "measure": "1 medium (approx 2-3/4\" long, 2-1/2 dia.)"
+    }
+  },
+  {
+    "id": "ot-chuong-do--1-qua-nho",
+    "food": "Ớt chuông đỏ",
+    "label": "1 quả nhỏ",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 74,
+    "source": {
+      "db": "USDA",
+      "fdcId": 170108,
+      "measure": "1 small"
+    }
+  },
+  {
+    "id": "ot-chuong-xanh--1-qua-vua",
+    "food": "Ớt chuông xanh",
+    "label": "1 quả vừa",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 119,
+    "source": {
+      "db": "USDA",
+      "fdcId": 170427,
+      "measure": "1 medium (approx 2-3/4\" long, 2-1/2\" dia)"
+    }
+  },
+  {
+    "id": "ot-chuong-xanh--1-qua-nho",
+    "food": "Ớt chuông xanh",
+    "label": "1 quả nhỏ",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 74,
+    "source": {
+      "db": "USDA",
+      "fdcId": 170427,
+      "measure": "1 small"
+    }
+  },
+  {
+    "id": "bi-ngoi--1-qua-vua",
+    "food": "Bí ngòi",
+    "label": "1 quả vừa",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 196,
+    "source": {
+      "db": "USDA",
+      "fdcId": 169291,
+      "measure": "1 medium"
+    }
+  },
+  {
+    "id": "bi-ngoi--1-qua-nho",
+    "food": "Bí ngòi",
+    "label": "1 quả nhỏ",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 118,
+    "source": {
+      "db": "USDA",
+      "fdcId": 169291,
+      "measure": "1 small"
+    }
+  },
+  {
+    "id": "can-tay--1-cong-vua",
+    "food": "Cần tây",
+    "label": "1 cọng vừa",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 40,
+    "source": {
+      "db": "USDA",
+      "fdcId": 169988,
+      "measure": "1 stalk, medium (7-1/2\" - 8\" long)"
+    }
+  },
+  {
+    "id": "hanh-tay--1-cu-vua",
+    "food": "Hành tây",
+    "label": "1 củ vừa",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 110,
+    "source": {
+      "db": "USDA",
+      "fdcId": 170000,
+      "measure": "1 medium (2-1/2\" dia)"
+    }
+  },
+  {
+    "id": "hanh-tay--1-cu-nho",
+    "food": "Hành tây",
+    "label": "1 củ nhỏ",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 70,
+    "source": {
+      "db": "USDA",
+      "fdcId": 170000,
+      "measure": "1 small"
+    }
+  },
+  {
+    "id": "toi--1-tep",
+    "food": "Tỏi",
+    "label": "1 tép",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 3,
+    "source": {
+      "db": "USDA",
+      "fdcId": 169230,
+      "measure": "1 clove"
+    }
+  },
+  {
+    "id": "atiso--1-bong-vua",
+    "food": "Atisô",
+    "label": "1 bông vừa",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 128,
+    "source": {
+      "db": "USDA",
+      "fdcId": 169205,
+      "measure": "1 artichoke, medium"
+    }
+  },
+  {
+    "id": "mang-tay--1-ngon-vua",
+    "food": "Măng tây",
+    "label": "1 ngọn vừa",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 16,
+    "source": {
+      "db": "USDA",
+      "fdcId": 168389,
+      "measure": "1 spear, medium (5-1/4\" to 7\" long)"
+    }
+  },
+  {
+    "id": "cu-cai-trang--1-cu-dai-khoang-18-cm",
+    "food": "Củ cải trắng",
+    "label": "1 củ (dài khoảng 18 cm)",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 338,
+    "source": {
+      "db": "USDA",
+      "fdcId": 168451,
+      "measure": "1 radish (7\" long)"
+    }
+  },
+  {
+    "id": "cu-den--1-cu-duong-kinh-5-cm",
+    "food": "Củ dền",
+    "label": "1 củ (đường kính 5 cm)",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 82,
+    "source": {
+      "db": "USDA",
+      "fdcId": 169145,
+      "measure": "1 beet (2\" dia)"
+    }
+  },
+  {
+    "id": "dau-co-ve--10-qua",
+    "food": "Đậu cô ve",
+    "label": "10 quả",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 55,
+    "source": {
+      "db": "USDA",
+      "fdcId": 169961,
+      "measure": "10 beans (4\" long)"
+    }
+  },
+  {
+    "id": "dau-dua--1-qua",
+    "food": "Đậu đũa",
+    "label": "1 quả",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 12,
+    "source": {
+      "db": "USDA",
+      "fdcId": 169222,
+      "measure": "1 pod"
+    }
+  },
+  {
+    "id": "hanh-la--1-cay-vua",
+    "food": "Hành lá",
+    "label": "1 cây vừa",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 15,
+    "source": {
+      "db": "USDA",
+      "fdcId": 170005,
+      "measure": "1 medium (4-1/8\" long)"
+    }
+  },
+  {
+    "id": "toi-tay-boa-ro--1-cay",
+    "food": "Tỏi tây (boa rô)",
+    "label": "1 cây",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 89,
+    "source": {
+      "db": "USDA",
+      "fdcId": 169246,
+      "measure": "1 leek"
+    }
+  },
+  {
+    "id": "cu-sen--10-lat",
+    "food": "Củ sen",
+    "label": "10 lát",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 81,
+    "source": {
+      "db": "USDA",
+      "fdcId": 169250,
+      "measure": "10 slices (2-1/2\" dia)"
+    }
+  },
+  {
+    "id": "muop-dang-kho-qua--1-qua",
+    "food": "Mướp đắng (khổ qua)",
+    "label": "1 quả",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 124,
+    "source": {
+      "db": "USDA",
+      "fdcId": 168393,
+      "measure": "1 balsam-pear"
+    }
+  },
+  {
+    "id": "gung-tuoi--5-lat",
+    "food": "Gừng tươi",
+    "label": "5 lát",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 11,
+    "source": {
+      "db": "USDA",
+      "fdcId": 169231,
+      "measure": "5 slices (1\" dia)"
+    }
+  },
+  {
+    "id": "su-su--1-qua",
+    "food": "Su su",
+    "label": "1 quả",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 203,
+    "source": {
+      "db": "USDA",
+      "fdcId": 170402,
+      "measure": "1 chayote (5-3/4\")"
+    }
+  },
+  {
+    "id": "bap-ngot-song--1-trai-nho",
+    "food": "Bắp ngọt (sống)",
+    "label": "1 trái nhỏ",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 73,
+    "source": {
+      "db": "USDA",
+      "fdcId": 169998,
+      "measure": "1 ear, small (5-1/2\" to 6-1/2\" long)"
+    }
+  },
+  {
+    "id": "khoai-lang-song--1-cu-dai-khoang-13-cm",
+    "food": "Khoai lang (sống)",
+    "label": "1 củ (dài khoảng 13 cm)",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 130,
+    "source": {
+      "db": "USDA",
+      "fdcId": 168482,
+      "measure": "1 sweetpotato, 5\" long"
+    }
+  },
+  {
+    "id": "khoai-tay-song-ca-vo--1-cu-vua",
+    "food": "Khoai tây (sống, cả vỏ)",
+    "label": "1 củ vừa",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 213,
+    "source": {
+      "db": "USDA",
+      "fdcId": 170026,
+      "measure": "1 Potato medium (2-1/4\" to 3-1/4\" dia)"
+    }
+  },
+  {
+    "id": "khoai-tay-song-ca-vo--1-cu-nho",
+    "food": "Khoai tây (sống, cả vỏ)",
+    "label": "1 củ nhỏ",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 170,
+    "source": {
+      "db": "USDA",
+      "fdcId": 170026,
+      "measure": "1 Potato small (1-3/4\" to 2-1/2\" dia)"
+    }
+  },
+  {
+    "id": "dau-phu-chien--1-mieng",
+    "food": "Đậu phụ chiên",
+    "label": "1 miếng",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 13,
+    "source": {
+      "db": "USDA",
+      "fdcId": 172451,
+      "measure": "1 piece"
+    }
+  },
+  {
+    "id": "nam-huong-tuoi-dong-co--1-cai",
+    "food": "Nấm hương tươi (đông cô)",
+    "label": "1 cái",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 19,
+    "source": {
+      "db": "USDA",
+      "fdcId": 169242,
+      "measure": "1 piece whole"
+    }
+  },
+  {
+    "id": "nam-mo-trang--1-cai-vua",
+    "food": "Nấm mỡ trắng",
+    "label": "1 cái vừa",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 18,
+    "source": {
+      "db": "USDA",
+      "fdcId": 169251,
+      "measure": "1 medium"
+    }
+  },
+  {
+    "id": "nam-mo-nau--1-cai",
+    "food": "Nấm mỡ nâu",
+    "label": "1 cái",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 20,
+    "source": {
+      "db": "USDA",
+      "fdcId": 168434,
+      "measure": "1 piece whole"
+    }
+  },
+  {
+    "id": "nam-portobello--1-cai",
+    "food": "Nấm portobello",
+    "label": "1 cái",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 84,
+    "source": {
+      "db": "USDA",
+      "fdcId": 169255,
+      "measure": "1 piece whole"
+    }
+  },
+  {
+    "id": "trung-vit--1-qua",
+    "food": "Trứng vịt",
+    "label": "1 quả",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 70,
+    "source": {
+      "db": "USDA",
+      "fdcId": 172189,
+      "measure": "1 egg"
+    }
+  },
+  {
+    "id": "trung-cut--1-qua",
+    "food": "Trứng cút",
+    "label": "1 quả",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 9,
+    "source": {
+      "db": "USDA",
+      "fdcId": 172191,
+      "measure": "1 egg"
+    }
+  },
+  {
+    "id": "thit-ech-song--1-dui",
+    "food": "Thịt ếch (sống)",
+    "label": "1 đùi",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 45,
+    "source": {
+      "db": "USDA",
+      "fdcId": 168148,
+      "measure": "1 leg"
+    }
+  },
+  {
+    "id": "gan-ga-song--1-la-gan",
+    "food": "Gan gà (sống)",
+    "label": "1 lá gan",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 44,
+    "source": {
+      "db": "USDA",
+      "fdcId": 171060,
+      "measure": "1 liver"
+    }
+  },
+  {
+    "id": "ba-roi-xong-khoi-song--1-lat-song",
+    "food": "Ba rọi xông khói (sống)",
+    "label": "1 lát (sống)",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 28,
+    "source": {
+      "db": "USDA",
+      "fdcId": 168277,
+      "measure": "1 slice raw"
+    }
+  },
+  {
+    "id": "ca-moi-dong-hop-ngam-dau--2-con",
+    "food": "Cá mòi đóng hộp ngâm dầu",
+    "label": "2 con",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 24,
+    "source": {
+      "db": "USDA",
+      "fdcId": 175139,
+      "measure": "2 sardines"
+    }
+  },
+  {
+    "id": "ngheu-song--1-con-vua",
+    "food": "Nghêu (sống)",
+    "label": "1 con vừa",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 14.5,
+    "source": {
+      "db": "USDA",
+      "fdcId": 174214,
+      "measure": "1 medium"
+    }
+  },
+  {
+    "id": "hau-song--1-con-vua",
+    "food": "Hàu (sống)",
+    "label": "1 con vừa",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 50,
+    "source": {
+      "db": "USDA",
+      "fdcId": 174219,
+      "measure": "1 medium"
+    }
+  },
+  {
+    "id": "vem-xanh-song--1-con-vua",
+    "food": "Vẹm xanh (sống)",
+    "label": "1 con vừa",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 16,
+    "source": {
+      "db": "USDA",
+      "fdcId": 174216,
+      "measure": "1 medium"
+    }
+  },
+  {
+    "id": "tom-hum-song--thit-1-con",
+    "food": "Tôm hùm (sống)",
+    "label": "Thịt 1 con",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 150,
+    "source": {
+      "db": "USDA",
+      "fdcId": 174208,
+      "measure": "1 lobster"
+    }
+  },
+  {
+    "id": "tim-heo-song--1-qua-tim",
+    "food": "Tim heo (sống)",
+    "label": "1 quả tim",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 226,
+    "source": {
+      "db": "USDA",
+      "fdcId": 168267,
+      "measure": "1 heart"
+    }
+  },
+  {
+    "id": "ga-xao-chua-ngot-kieu-hoa--1-mieng",
+    "food": "Gà xào chua ngọt (kiểu Hoa)",
+    "label": "1 miếng",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 18,
+    "source": {
+      "db": "USDA",
+      "dataset": "FNDDS",
+      "fdcId": 2706435,
+      "measure": "1 nugget"
+    }
+  },
+  {
+    "id": "heo-xao-chua-ngot-kieu-hoa--1-mieng",
+    "food": "Heo xào chua ngọt (kiểu Hoa)",
+    "label": "1 miếng",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 18,
+    "source": {
+      "db": "USDA",
+      "dataset": "FNDDS",
+      "fdcId": 2706401,
+      "measure": "1 nugget"
+    }
+  },
+  {
+    "id": "tom-xao-chua-ngot-kieu-hoa--1-con-tom-kem-sot",
+    "food": "Tôm xào chua ngọt (kiểu Hoa)",
+    "label": "1 con tôm (kèm sốt)",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 12,
+    "source": {
+      "db": "USDA",
+      "dataset": "FNDDS",
+      "fdcId": 2706456,
+      "measure": "1 shrimp"
+    }
+  },
+  {
+    "id": "ga-chien-sot-cam-orange-chicken--1-dui-toi-kem-sot",
+    "food": "Gà chiên sốt cam (orange chicken)",
+    "label": "1 đùi tỏi (kèm sốt)",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 71,
+    "source": {
+      "db": "USDA",
+      "dataset": "FNDDS",
+      "fdcId": 2706443,
+      "measure": "1 chicken drumstick with sauce"
+    }
+  },
+  {
+    "id": "ga-chien-sot-cam-orange-chicken--1-canh-kem-sot",
+    "food": "Gà chiên sốt cam (orange chicken)",
+    "label": "1 cánh (kèm sốt)",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 47,
+    "source": {
+      "db": "USDA",
+      "dataset": "FNDDS",
+      "fdcId": 2706443,
+      "measure": "1 chicken wing with sauce"
+    }
+  },
+  {
+    "id": "ga-sot-teriyaki--1-dui-goc-tu-kem-sot",
+    "food": "Gà sốt teriyaki",
+    "label": "1 đùi góc tư (kèm sốt)",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 145,
+    "source": {
+      "db": "USDA",
+      "dataset": "FNDDS",
+      "fdcId": 2706433,
+      "measure": "1 chicken leg with sauce"
+    }
+  },
+  {
+    "id": "ga-sot-teriyaki--1-dui-toi-kem-sot",
+    "food": "Gà sốt teriyaki",
+    "label": "1 đùi tỏi (kèm sốt)",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 70,
+    "source": {
+      "db": "USDA",
+      "dataset": "FNDDS",
+      "fdcId": 2706433,
+      "measure": "1 chicken drumstick with sauce"
+    }
+  },
+  {
+    "id": "cha-gio-kieu-hoa-egg-roll-nhan-thit--1-cuon",
+    "food": "Chả giò kiểu Hoa (egg roll, nhân thịt)",
+    "label": "1 cuốn",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 64,
+    "source": {
+      "db": "USDA",
+      "dataset": "FNDDS",
+      "fdcId": 2708702,
+      "measure": "1 egg roll"
+    }
+  },
+  {
+    "id": "cha-gio-kieu-hoa-egg-roll-nhan-thit--1-cuon-nho",
+    "food": "Chả giò kiểu Hoa (egg roll, nhân thịt)",
+    "label": "1 cuốn nhỏ",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 13,
+    "source": {
+      "db": "USDA",
+      "dataset": "FNDDS",
+      "fdcId": 2708702,
+      "measure": "1 miniature roll"
+    }
+  },
+  {
+    "id": "ha-cao-sui-cao-hap--1-cai",
+    "food": "Há cảo, sủi cảo hấp",
+    "label": "1 cái",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 25,
+    "source": {
+      "db": "USDA",
+      "dataset": "FNDDS",
+      "fdcId": 2708708,
+      "measure": "1 item, any size"
+    }
+  },
+  {
+    "id": "ha-cao-sui-cao-chien--1-cai",
+    "food": "Há cảo, sủi cảo chiên",
+    "label": "1 cái",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 25,
+    "source": {
+      "db": "USDA",
+      "dataset": "FNDDS",
+      "fdcId": 2708705,
+      "measure": "1 item, any size"
+    }
+  },
+  {
+    "id": "sushi-cuon-ca-hoi--1-mieng",
+    "food": "Sushi cuộn cá hồi",
+    "label": "1 miếng",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 30,
+    "source": {
+      "db": "USDA",
+      "dataset": "FNDDS",
+      "fdcId": 2708963,
+      "measure": "1 piece"
+    }
+  },
+  {
+    "id": "sushi-cuon-california--1-mieng",
+    "food": "Sushi cuộn California",
+    "label": "1 miếng",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 30,
+    "source": {
+      "db": "USDA",
+      "dataset": "FNDDS",
+      "fdcId": 2708961,
+      "measure": "1 piece"
+    }
+  },
+  {
+    "id": "sushi-ca-ngu-nigiri--1-mieng",
+    "food": "Sushi cá ngừ (nigiri)",
+    "label": "1 miếng",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 35,
+    "source": {
+      "db": "USDA",
+      "dataset": "FNDDS",
+      "fdcId": 2708971,
+      "measure": "1 piece"
+    }
+  },
+  {
+    "id": "ga-ran-dui-cua-hang-an-ca-da-va-bot--1-mieng-dui",
+    "food": "Gà rán đùi (cửa hàng, ăn cả da và bột)",
+    "label": "1 miếng đùi",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 110,
+    "source": {
+      "db": "USDA",
+      "dataset": "FNDDS",
+      "fdcId": 2706050,
+      "measure": "1 thigh"
+    }
+  },
+  {
+    "id": "ga-ran-uc-cua-hang-an-ca-da-va-bot--1-mieng-uc-nguyen",
+    "food": "Gà rán ức (cửa hàng, ăn cả da và bột)",
+    "label": "1 miếng ức nguyên",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 175,
+    "source": {
+      "db": "USDA",
+      "dataset": "FNDDS",
+      "fdcId": 2705978,
+      "measure": "1 breast"
+    }
+  },
+  {
+    "id": "canh-ga-chien-bot-cua-hang--1-canh",
+    "food": "Cánh gà chiên bột (cửa hàng)",
+    "label": "1 cánh",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 55,
+    "source": {
+      "db": "USDA",
+      "dataset": "FNDDS",
+      "fdcId": 2706067,
+      "measure": "1 wing, any size"
+    }
+  },
+  {
+    "id": "canh-ga-chien-bot-cua-hang--1-khuc-canh",
+    "food": "Cánh gà chiên bột (cửa hàng)",
+    "label": "1 khúc cánh",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 22,
+    "source": {
+      "db": "USDA",
+      "dataset": "FNDDS",
+      "fdcId": 2706067,
+      "measure": "1 drummette"
+    }
+  },
+  {
+    "id": "ga-vien-chien-nuggets-cua-hang--1-vien",
+    "food": "Gà viên chiên (nuggets, cửa hàng)",
+    "label": "1 viên",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 16,
+    "source": {
+      "db": "USDA",
+      "dataset": "FNDDS",
+      "fdcId": 2706094,
+      "measure": "1 nugget"
+    }
+  },
+  {
+    "id": "khoai-tay-chien-que-cua-hang--1-phan-nho-cua-hang",
+    "food": "Khoai tây chiên que (cửa hàng)",
+    "label": "1 phần nhỏ (cửa hàng)",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 110,
+    "source": {
+      "db": "USDA",
+      "dataset": "FNDDS",
+      "fdcId": 2709461,
+      "measure": "1 small fast food order"
+    }
+  },
+  {
+    "id": "khoai-tay-chien-que-cua-hang--1-phan-vua-cua-hang",
+    "food": "Khoai tây chiên que (cửa hàng)",
+    "label": "1 phần vừa (cửa hàng)",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 145,
+    "source": {
+      "db": "USDA",
+      "dataset": "FNDDS",
+      "fdcId": 2709461,
+      "measure": "1 medium fast food order"
+    }
+  },
+  {
+    "id": "hamburger-bo-cua-hang-1-mieng-thit-nho--1-cai",
+    "food": "Hamburger bò (cửa hàng, 1 miếng thịt nhỏ)",
+    "label": "1 cái",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 90,
+    "source": {
+      "db": "USDA",
+      "dataset": "FNDDS",
+      "fdcId": 2706921,
+      "measure": "1 hamburger"
+    }
+  },
+  {
+    "id": "cheeseburger-cua-hang-1-mieng-thit-nho--1-cai",
+    "food": "Cheeseburger (cửa hàng, 1 miếng thịt nhỏ)",
+    "label": "1 cái",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 115,
+    "source": {
+      "db": "USDA",
+      "dataset": "FNDDS",
+      "fdcId": 2706889,
+      "measure": "1 cheeseburger"
+    }
+  },
+  {
+    "id": "burger-ga-chien-cua-hang--1-cai",
+    "food": "Burger gà chiên (cửa hàng)",
+    "label": "1 cái",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 140,
+    "source": {
+      "db": "USDA",
+      "dataset": "FNDDS",
+      "fdcId": 2707003,
+      "measure": "1 regular sandwich"
+    }
+  },
+  {
+    "id": "pizza-pho-mai-cua-hang-de-vua--1-mieng-pizza-co-vua",
+    "food": "Pizza phô mai (cửa hàng, đế vừa)",
+    "label": "1 miếng (pizza cỡ vừa)",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 86,
+    "source": {
+      "db": "USDA",
+      "dataset": "FNDDS",
+      "fdcId": 2708616,
+      "measure": "1 piece, medium pizza"
+    }
+  },
+  {
+    "id": "pizza-pho-mai-cua-hang-de-vua--1-cai-co-ca-nhan",
+    "food": "Pizza phô mai (cửa hàng, đế vừa)",
+    "label": "1 cái cỡ cá nhân",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 175,
+    "source": {
+      "db": "USDA",
+      "dataset": "FNDDS",
+      "fdcId": 2708616,
+      "measure": "1 personal size pizza (5-7\" diameter)"
+    }
+  },
+  {
+    "id": "pizza-pepperoni-cua-hang-de-vua--1-mieng-pizza-co-vua",
+    "food": "Pizza pepperoni (cửa hàng, đế vừa)",
+    "label": "1 miếng (pizza cỡ vừa)",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 88,
+    "source": {
+      "db": "USDA",
+      "dataset": "FNDDS",
+      "fdcId": 2708640,
+      "measure": "1 piece, medium pizza"
+    }
+  },
+  {
+    "id": "pizza-pepperoni-cua-hang-de-vua--1-mieng-pizza-co-lon",
+    "food": "Pizza pepperoni (cửa hàng, đế vừa)",
+    "label": "1 miếng (pizza cỡ lớn)",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 124,
+    "source": {
+      "db": "USDA",
+      "dataset": "FNDDS",
+      "fdcId": 2708640,
+      "measure": "1 piece, large pizza"
+    }
+  },
+  {
+    "id": "banh-sung-bo-croissant--1-cai-vua",
+    "food": "Bánh sừng bò (croissant)",
+    "label": "1 cái vừa",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 57,
+    "source": {
+      "db": "USDA",
+      "dataset": "FNDDS",
+      "fdcId": 2707678,
+      "measure": "1 medium croissant"
+    }
+  },
+  {
+    "id": "banh-sung-bo-croissant--1-cai-nho",
+    "food": "Bánh sừng bò (croissant)",
+    "label": "1 cái nhỏ",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 42,
+    "source": {
+      "db": "USDA",
+      "dataset": "FNDDS",
+      "fdcId": 2707678,
+      "measure": "1 small croissant"
+    }
+  },
+  {
+    "id": "banh-donut--1-cai",
+    "food": "Bánh donut",
+    "label": "1 cái",
+    "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+    "approved": true,
+    "grams": 60,
+    "source": {
+      "db": "USDA",
+      "dataset": "FNDDS",
+      "fdcId": 2708072,
+      "measure": "1 doughnut"
+    }
   }
 ]);
 

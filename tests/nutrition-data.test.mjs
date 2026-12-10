@@ -85,7 +85,7 @@ check('a food\'s nutrients scale with grams; a gap stays a gap', () => {
 check('portions: USDA ones carry their source; Vietnamese ones are filled only from researched sources, the rest wait for David', () => {
   assert.ok(PORTIONS.length > 0);
   PORTIONS.forEach((p) => {
-    assert.ok(getFood(p.food), p.food);
+    assert.ok(getFood(p.food) || getExtraFood(p.food)?.approved, p.food);
     if (p.source?.db === 'USDA') assert.ok(p.grams > 0 && Number.isInteger(p.source.fdcId) && p.source.measure, p.id);
     else if (p.grams !== null) {
       assert.equal(p.source.db, 'David', p.id);
@@ -197,6 +197,22 @@ check('only official nutrition sources: no shop, brand site, blog or calorie app
   });
   const files = ['../scripts/usda/portion-map.json', '../scripts/usda/food-map.json', '../scripts/foreign/extra-map.json', '../nutrition-street-recipes.js', '../nutrition-review.html'];
   files.forEach((file) => assert.doesNotMatch(readFileSync(new URL(file, import.meta.url), 'utf8'), banned, file));
+});
+
+check('portions for the added foods (David, 2026-12-10): USDA SR and FNDDS grams, approved, shown for the food', () => {
+  const extra = PORTIONS.filter((p) => getExtraFood(p.food));
+  assert.equal(extra.length, 100);
+  extra.forEach((p) => {
+    assert.equal(p.source.db, 'USDA', p.id);
+    assert.equal(p.approved, true, p.id);
+    assert.ok(p.grams > 0, p.id);
+  });
+  assert.deepEqual(portionsFor('Pizza phô mai (cửa hàng, đế vừa)').map((p) => [p.label, p.grams]), [['1 miếng (pizza cỡ vừa)', 86], ['1 cái cỡ cá nhân', 175]]);
+  assert.equal(portionsFor('Pizza phô mai (cửa hàng, đế vừa)')[0].source.dataset, 'FNDDS');
+  assert.deepEqual(portionsFor('Trứng vịt').map((p) => p.grams), [70]);
+  assert.equal(portionsFor('Trứng vịt')[0].source.dataset, undefined, 'SR Legacy');
+  // David bỏ (2026-12-10): phi lê cá cỡ Mỹ quá to, củ khoai mì và củ đậu cỡ Mỹ.
+  ['Cá chép (sống)', 'Cá trắm (sống)', 'Cá tuyết (sống)', 'Khoai mì (sắn)', 'Củ đậu (củ sắn)'].forEach((name) => assert.deepEqual(portionsFor(name), [], name));
 });
 
 console.log(`NUTRITION_DATA_OK ${passed} passed`);

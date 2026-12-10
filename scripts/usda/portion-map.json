@@ -1,5 +1,5 @@
 {
-  "_about": "Khẩu phần quen thuộc. usda = tên khẩu phần trong food_portion.csv của USDA SR Legacy (lấy gram tự động). grams null = khẩu phần kiểu Việt chờ David điền. Mọi khẩu phần chưa duyệt (approved false) thì học viên không thấy.",
+  "_about": "Khẩu phần quen thuộc. usda = tên khẩu phần trong food_portion.csv của USDA SR Legacy (lấy gram tự động). grams null = khẩu phần kiểu Việt chờ David điền. Mọi khẩu phần chưa duyệt (approved false) thì học viên không thấy. fndds = tên khẩu phần trong FNDDS (gram chép tự động từ file FNDDS, build kiểm lại khi có file). Món bổ sung dùng mã nguồn trong scripts/foreign/extra-map.json.",
   "portions": [
     {
       "food": "Trứng gà nguyên quả",
@@ -544,6 +544,737 @@
         }
       ],
       "note": "Rau luộc, ép nhẹ trong chén.",
+      "approved": true
+    },
+    {
+      "food": "Má đùi gà phi lê (sống)",
+      "label": "1 má đùi (bỏ da)",
+      "usda": "1 thigh without skin",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Dưa lưới",
+      "label": "1 miếng (1/8 quả vừa)",
+      "usda": "1 wedge, medium (1/8 of medium melon)",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Đào",
+      "label": "1 quả vừa",
+      "usda": "1 medium (2-2/3\" dia)",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Đào",
+      "label": "1 quả nhỏ",
+      "usda": "1 small (2-1/2\" dia)",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Lê",
+      "label": "1 quả vừa",
+      "usda": "1 medium",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Lê",
+      "label": "1 quả nhỏ",
+      "usda": "1 small",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Dâu tây",
+      "label": "1 quả to",
+      "usda": "1 large (1-3/8\" dia)",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Dâu tây",
+      "label": "1 quả vừa",
+      "usda": "1 medium (1-1/4\" dia)",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Việt quất",
+      "label": "50 quả",
+      "usda": "50 berries",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Chanh vàng (bỏ vỏ)",
+      "label": "1 quả",
+      "usda": "1 fruit (2-1/8\" dia)",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Chanh xanh",
+      "label": "1 quả",
+      "usda": "1 fruit (2\" dia)",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Chanh dây (ruột)",
+      "label": "Ruột 1 quả",
+      "usda": "1 fruit without refuse",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Kiwi xanh",
+      "label": "1 quả",
+      "usda": "1 fruit (2\" dia)",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Lựu",
+      "label": "1 quả",
+      "usda": "1 pomegranate (4\" dia)",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Sung tây (tươi)",
+      "label": "1 quả vừa",
+      "usda": "1 medium (2-1/4\" dia)",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Chà là khô",
+      "label": "1 quả (bỏ hạt)",
+      "usda": "1 date, pitted",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Mận tây",
+      "label": "1 quả",
+      "usda": "1 fruit (2-1/8\" dia)",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Mơ",
+      "label": "1 quả",
+      "usda": "1 apricot",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Anh đào (cherry)",
+      "label": "1 quả",
+      "usda": "1 cherry",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Sơn trà (nhót tây)",
+      "label": "1 quả vừa",
+      "usda": "1 medium",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Vải",
+      "label": "1 quả (bỏ vỏ, hạt)",
+      "usda": "1 fruit without refuse",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Nhãn",
+      "label": "1 quả (bỏ vỏ, hạt)",
+      "usda": "1 fruit without refuse",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Dứa (thơm)",
+      "label": "1 lát dày (đường kính 9 cm)",
+      "usda": "1 slice (3-1/2\" dia x 3/4\" thick)",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Khế",
+      "label": "1 quả vừa",
+      "usda": "1 medium (3-5/8\" long)",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Hồng giòn",
+      "label": "1 quả",
+      "usda": "1 fruit (2-1/2\" dia)",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Hồng xiêm (sapoche)",
+      "label": "1 quả",
+      "usda": "1 sapodilla",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Bắp cải tí hon (Brussels)",
+      "label": "1 bắp",
+      "usda": "1 sprout",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Ớt chuông đỏ",
+      "label": "1 quả vừa",
+      "usda": "1 medium (approx 2-3/4\" long, 2-1/2 dia.)",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Ớt chuông đỏ",
+      "label": "1 quả nhỏ",
+      "usda": "1 small",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Ớt chuông xanh",
+      "label": "1 quả vừa",
+      "usda": "1 medium (approx 2-3/4\" long, 2-1/2\" dia)",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Ớt chuông xanh",
+      "label": "1 quả nhỏ",
+      "usda": "1 small",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Bí ngòi",
+      "label": "1 quả vừa",
+      "usda": "1 medium",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Bí ngòi",
+      "label": "1 quả nhỏ",
+      "usda": "1 small",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Cần tây",
+      "label": "1 cọng vừa",
+      "usda": "1 stalk, medium (7-1/2\" - 8\" long)",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Hành tây",
+      "label": "1 củ vừa",
+      "usda": "1 medium (2-1/2\" dia)",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Hành tây",
+      "label": "1 củ nhỏ",
+      "usda": "1 small",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Tỏi",
+      "label": "1 tép",
+      "usda": "1 clove",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Atisô",
+      "label": "1 bông vừa",
+      "usda": "1 artichoke, medium",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Măng tây",
+      "label": "1 ngọn vừa",
+      "usda": "1 spear, medium (5-1/4\" to 7\" long)",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Củ cải trắng",
+      "label": "1 củ (dài khoảng 18 cm)",
+      "usda": "1 radish (7\" long)",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Củ dền",
+      "label": "1 củ (đường kính 5 cm)",
+      "usda": "1 beet (2\" dia)",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Đậu cô ve",
+      "label": "10 quả",
+      "usda": "10 beans (4\" long)",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Đậu đũa",
+      "label": "1 quả",
+      "usda": "1 pod",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Hành lá",
+      "label": "1 cây vừa",
+      "usda": "1 medium (4-1/8\" long)",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Tỏi tây (boa rô)",
+      "label": "1 cây",
+      "usda": "1 leek",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Củ sen",
+      "label": "10 lát",
+      "usda": "10 slices (2-1/2\" dia)",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Mướp đắng (khổ qua)",
+      "label": "1 quả",
+      "usda": "1 balsam-pear",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Gừng tươi",
+      "label": "5 lát",
+      "usda": "5 slices (1\" dia)",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Su su",
+      "label": "1 quả",
+      "usda": "1 chayote (5-3/4\")",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Bắp ngọt (sống)",
+      "label": "1 trái nhỏ",
+      "usda": "1 ear, small (5-1/2\" to 6-1/2\" long)",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Khoai lang (sống)",
+      "label": "1 củ (dài khoảng 13 cm)",
+      "usda": "1 sweetpotato, 5\" long",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Khoai tây (sống, cả vỏ)",
+      "label": "1 củ vừa",
+      "usda": "1 Potato medium (2-1/4\" to 3-1/4\" dia)",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Khoai tây (sống, cả vỏ)",
+      "label": "1 củ nhỏ",
+      "usda": "1 Potato small (1-3/4\" to 2-1/2\" dia)",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Đậu phụ chiên",
+      "label": "1 miếng",
+      "usda": "1 piece",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Nấm hương tươi (đông cô)",
+      "label": "1 cái",
+      "usda": "1 piece whole",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Nấm mỡ trắng",
+      "label": "1 cái vừa",
+      "usda": "1 medium",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Nấm mỡ nâu",
+      "label": "1 cái",
+      "usda": "1 piece whole",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Nấm portobello",
+      "label": "1 cái",
+      "usda": "1 piece whole",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Trứng vịt",
+      "label": "1 quả",
+      "usda": "1 egg",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Trứng cút",
+      "label": "1 quả",
+      "usda": "1 egg",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Thịt ếch (sống)",
+      "label": "1 đùi",
+      "usda": "1 leg",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Gan gà (sống)",
+      "label": "1 lá gan",
+      "usda": "1 liver",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Ba rọi xông khói (sống)",
+      "label": "1 lát (sống)",
+      "usda": "1 slice raw",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Cá mòi đóng hộp ngâm dầu",
+      "label": "2 con",
+      "usda": "2 sardines",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Nghêu (sống)",
+      "label": "1 con vừa",
+      "usda": "1 medium",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Hàu (sống)",
+      "label": "1 con vừa",
+      "usda": "1 medium",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Vẹm xanh (sống)",
+      "label": "1 con vừa",
+      "usda": "1 medium",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Tôm hùm (sống)",
+      "label": "Thịt 1 con",
+      "usda": "1 lobster",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Tim heo (sống)",
+      "label": "1 quả tim",
+      "usda": "1 heart",
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Gà xào chua ngọt (kiểu Hoa)",
+      "label": "1 miếng",
+      "fndds": "1 nugget",
+      "grams": 18,
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Heo xào chua ngọt (kiểu Hoa)",
+      "label": "1 miếng",
+      "fndds": "1 nugget",
+      "grams": 18,
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Tôm xào chua ngọt (kiểu Hoa)",
+      "label": "1 con tôm (kèm sốt)",
+      "fndds": "1 shrimp",
+      "grams": 12,
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Gà chiên sốt cam (orange chicken)",
+      "label": "1 đùi tỏi (kèm sốt)",
+      "fndds": "1 chicken drumstick with sauce",
+      "grams": 71,
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Gà chiên sốt cam (orange chicken)",
+      "label": "1 cánh (kèm sốt)",
+      "fndds": "1 chicken wing with sauce",
+      "grams": 47,
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Gà sốt teriyaki",
+      "label": "1 đùi góc tư (kèm sốt)",
+      "fndds": "1 chicken leg with sauce",
+      "grams": 145,
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Gà sốt teriyaki",
+      "label": "1 đùi tỏi (kèm sốt)",
+      "fndds": "1 chicken drumstick with sauce",
+      "grams": 70,
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Chả giò kiểu Hoa (egg roll, nhân thịt)",
+      "label": "1 cuốn",
+      "fndds": "1 egg roll",
+      "grams": 64,
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Chả giò kiểu Hoa (egg roll, nhân thịt)",
+      "label": "1 cuốn nhỏ",
+      "fndds": "1 miniature roll",
+      "grams": 13,
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Há cảo, sủi cảo hấp",
+      "label": "1 cái",
+      "fndds": "1 item, any size",
+      "grams": 25,
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Há cảo, sủi cảo chiên",
+      "label": "1 cái",
+      "fndds": "1 item, any size",
+      "grams": 25,
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Sushi cuộn cá hồi",
+      "label": "1 miếng",
+      "fndds": "1 piece",
+      "grams": 30,
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Sushi cuộn California",
+      "label": "1 miếng",
+      "fndds": "1 piece",
+      "grams": 30,
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Sushi cá ngừ (nigiri)",
+      "label": "1 miếng",
+      "fndds": "1 piece",
+      "grams": 35,
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Gà rán đùi (cửa hàng, ăn cả da và bột)",
+      "label": "1 miếng đùi",
+      "fndds": "1 thigh",
+      "grams": 110,
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Gà rán ức (cửa hàng, ăn cả da và bột)",
+      "label": "1 miếng ức nguyên",
+      "fndds": "1 breast",
+      "grams": 175,
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Cánh gà chiên bột (cửa hàng)",
+      "label": "1 cánh",
+      "fndds": "1 wing, any size",
+      "grams": 55,
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Cánh gà chiên bột (cửa hàng)",
+      "label": "1 khúc cánh",
+      "fndds": "1 drummette",
+      "grams": 22,
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Gà viên chiên (nuggets, cửa hàng)",
+      "label": "1 viên",
+      "fndds": "1 nugget",
+      "grams": 16,
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Khoai tây chiên que (cửa hàng)",
+      "label": "1 phần nhỏ (cửa hàng)",
+      "fndds": "1 small fast food order",
+      "grams": 110,
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Khoai tây chiên que (cửa hàng)",
+      "label": "1 phần vừa (cửa hàng)",
+      "fndds": "1 medium fast food order",
+      "grams": 145,
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Hamburger bò (cửa hàng, 1 miếng thịt nhỏ)",
+      "label": "1 cái",
+      "fndds": "1 hamburger",
+      "grams": 90,
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Cheeseburger (cửa hàng, 1 miếng thịt nhỏ)",
+      "label": "1 cái",
+      "fndds": "1 cheeseburger",
+      "grams": 115,
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Burger gà chiên (cửa hàng)",
+      "label": "1 cái",
+      "fndds": "1 regular sandwich",
+      "grams": 140,
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Pizza phô mai (cửa hàng, đế vừa)",
+      "label": "1 miếng (pizza cỡ vừa)",
+      "fndds": "1 piece, medium pizza",
+      "grams": 86,
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Pizza phô mai (cửa hàng, đế vừa)",
+      "label": "1 cái cỡ cá nhân",
+      "fndds": "1 personal size pizza (5-7\" diameter)",
+      "grams": 175,
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Pizza pepperoni (cửa hàng, đế vừa)",
+      "label": "1 miếng (pizza cỡ vừa)",
+      "fndds": "1 piece, medium pizza",
+      "grams": 88,
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Pizza pepperoni (cửa hàng, đế vừa)",
+      "label": "1 miếng (pizza cỡ lớn)",
+      "fndds": "1 piece, large pizza",
+      "grams": 124,
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Bánh sừng bò (croissant)",
+      "label": "1 cái vừa",
+      "fndds": "1 medium croissant",
+      "grams": 57,
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Bánh sừng bò (croissant)",
+      "label": "1 cái nhỏ",
+      "fndds": "1 small croissant",
+      "grams": 42,
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
+      "approved": true
+    },
+    {
+      "food": "Bánh donut",
+      "label": "1 cái",
+      "fndds": "1 doughnut",
+      "grams": 60,
+      "note": "Món bổ sung, khẩu phần theo USDA (David duyệt 2026-12-10).",
       "approved": true
     }
   ],

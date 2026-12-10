@@ -163,14 +163,27 @@ const portionMap = JSON.parse(readFileSync(join(here, 'portion-map.json'), 'utf8
 const usdaPortions = readCsv(join(dir, 'food_portion.csv'));
 const foodNames = new Set(FOODS.map((food) => food.name));
 const slug = (text) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// Khẩu phần của món bổ sung (David, 2026-12-10): món nguồn USDA SR lấy gram từ food_portion.csv theo mã
+// của món trong extra-map; món FNDDS ghi sẵn gram chép tự động từ file FNDDS, kiểm lại khi có tham số
+// thứ hai (đường dẫn surveyDownload.json).
+const extraByName = new Map(extraEntries);
+const fnddsFile = process.argv[3];
+const fnddsPortions = fnddsFile ? new Map(JSON.parse(readFileSync(fnddsFile, 'utf8')).SurveyFoods.map((f) => [String(f.fdcId), f.foodPortions])) : null;
 const portions = portionMap.portions.map((entry) => {
-  if (!foodNames.has(entry.food)) problems.push(`Khẩu phần cho món không có trong bảng: ${entry.food}`);
+  const extra = extraByName.get(entry.food);
+  if (!foodNames.has(entry.food) && !extra) problems.push(`Khẩu phần cho món không có trong bảng: ${entry.food}`);
   const base = {
     id: `${slug(entry.food)}--${slug(entry.label)}`, food: entry.food, label: entry.label, note: entry.note || '', approved: entry.approved === true,
     ...(entry.refs ? { refs: entry.refs } : {}), ...(entry.proposal ? { proposal: entry.proposal } : {}),
   };
+  if (entry.fndds) {
+    if (extra?.source !== 'USDA') { problems.push(`Khẩu phần FNDDS cho món không phải nguồn USDA: ${entry.food}`); return null; }
+    const row = fnddsPortions?.get(extra.id)?.find((p) => p.portionDescription === entry.fndds);
+    if (fnddsPortions && (!row || row.gramWeight !== entry.grams)) { problems.push(`Khẩu phần FNDDS "${entry.fndds}" của ${entry.food} không khớp file FNDDS`); return null; }
+    return { ...base, grams: Number(entry.grams), source: { db: 'USDA', dataset: 'FNDDS', fdcId: Number(extra.id), measure: entry.fndds } };
+  }
   if (entry.usda) {
-    const fdcId = map[entry.food]?.fdcId;
+    const fdcId = extra ? (extra.source === 'USDA' ? extra.id : null) : map[entry.food]?.fdcId;
     const row = usdaPortions.find((r) => r.fdc_id === fdcId && `${r.amount} ${r.modifier}`.trim() === entry.usda);
     if (!row) { problems.push(`Không thấy khẩu phần USDA "${entry.usda}" cho ${entry.food}`); return null; }
     return { ...base, grams: Number(row.gram_weight), source: { db: 'USDA', fdcId: Number(fdcId), measure: entry.usda } };
