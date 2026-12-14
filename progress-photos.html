@@ -160,6 +160,7 @@
      a student, so the coach's read-only view is unchanged. -->
 <link rel="stylesheet" href="client-ui.css">
 <link rel="stylesheet" href="client-progress.css">
+<link rel="stylesheet" href="measurement-overview.css">
 <link rel="stylesheet" href="polish.css">
 </head>
 <body>
@@ -365,11 +366,11 @@ import { toDate, weightTrend } from './home-utils.js';
 import { oneLogPerDay, weighInAction } from './body-weight-utils.js';
 import { currentStreak, habitToday } from './habit-utils.js';
 import {
-  beforeAfterPairs, buildMilestones, filterPhotos, measurementOverview, normalizeAngle, strengthProgress, weeklyWeightAverages,
+  DEFAULT_MEASURE_RANGE, MEASURE_RANGES, beforeAfterPairs, buildMilestones, filterPhotos, normalizeAngle, strengthProgress, weeklyWeightAverages,
   weightSinceStart,
 } from './progress-utils.js';
 import {
-  angleBadgeMarkup, angleFilterMarkup, beforeAfterMarkup, measurementsMarkup, milestonesMarkup, strengthMarkup,
+  angleBadgeMarkup, angleFilterMarkup, beforeAfterMarkup, measureSectionMarkup, milestonesMarkup, strengthMarkup,
   weightChartLegendMarkup, weightChartSvg, weightHeadlineMarkup, weightSinceStartMarkup,
 } from './progress-views.js';
 import { kg, weekdayDate } from './client-ui.js';
@@ -878,8 +879,22 @@ async function refreshMeasurements() {
   renderMeasurements();
 }
 
+// Khoảng xem số đo (2026-12-14): nhớ trên máy này; đọc/ghi lỗi thì dùng "Từ đầu".
+const MEASURE_RANGE_KEY = 'dc_measure_range';
+let measureRange = (() => {
+  try { const saved = localStorage.getItem(MEASURE_RANGE_KEY); return MEASURE_RANGES.includes(saved) ? saved : DEFAULT_MEASURE_RANGE; } catch { return DEFAULT_MEASURE_RANGE; }
+})();
+$('measure-view').addEventListener('click', (event) => {
+  const button = event.target.closest('[data-mo-range]');
+  if (!button) return;
+  measureRange = button.dataset.moRange;
+  try { localStorage.setItem(MEASURE_RANGE_KEY, measureRange); } catch { /* chỉ là tiện ích */ }
+  renderMeasurements();
+  $('measure-view').querySelector(`[data-mo-range="${measureRange}"]`)?.focus();
+});
+
 function renderMeasurements() {
-  $('measure-view').innerHTML = measurementsMarkup(measurementOverview(measurements));
+  $('measure-view').innerHTML = measureSectionMarkup(measurements, measureRange, habitToday());
   if (!measurements.length) $('measure-entry').open = true;
   renderMilestones();
 }

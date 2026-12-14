@@ -1,0 +1,40 @@
+/* Số đo vòng: tổng quan cả cơ thể (2026-12-14). Dùng chung cho trang Tiến trình của học viên
+   (progress-photos.html) và trang David xem học viên (overview.html). */
+
+.mo-range { display: inline-flex; gap: 4px; padding: 4px; margin: 4px 0 14px; background: var(--dc-surface-cool); border-radius: var(--dc-radius-pill); max-width: 100%; }
+.mo-range-btn { min-height: var(--dc-tap); padding: 0 16px; border: 0; border-radius: var(--dc-radius-pill); background: transparent; color: var(--dc-navy); font: 600 var(--dc-fs-sm) var(--dc-font); cursor: pointer; }
+.mo-range-btn[aria-pressed="true"] { background: var(--dc-navy); color: var(--dc-on-navy); }
+.mo-range-btn:focus-visible { outline: 3px solid var(--dc-orange); outline-offset: 2px; }
+
+.mo-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 10px; margin: 0; }
+.mo-stats > div { min-width: 0; padding: 10px 12px; border: 1px solid var(--dc-rule); border-radius: var(--dc-radius-sm); background: var(--dc-surface); }
+.mo-stats dt { font-size: var(--dc-fs-xs); font-weight: 600; color: var(--text-500); }
+.mo-stats dd { margin: 2px 0 0; font: 800 var(--dc-fs-xl)/1.15 var(--dc-font-display); color: var(--dc-navy); font-variant-numeric: tabular-nums; }
+.mo-stats dd small { font-size: var(--dc-fs-sm); color: var(--text-500); }
+.mo-stats > div > small { display: block; margin-top: 2px; font-size: var(--dc-fs-xs); color: var(--text-500); overflow-wrap: anywhere; }
+.mo-note { margin: 8px 0 0; }
+.mo-empty { margin: 12px 0 0; }
+
+.mo-chart-title { margin: 18px 0 6px; font-size: var(--dc-fs-md); color: var(--dc-navy); }
+.mo-chart { display: block; width: 100%; max-width: 560px; height: auto; }
+.mo-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 6px 0 0; font-size: var(--dc-fs-sm); }
+.mo-lg { display: inline-flex; align-items: center; gap: 6px; }
+.mo-lg i { display: inline-block; width: 22px; height: 0; }
+
+.mo-sites { margin-top: 10px; }
+.mo-sites .measure-group h4 { margin: 14px 0 8px; }
+.mo-sites .measure-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 12px; align-items: center; padding: 9px 0; border-top: 1px dashed var(--border); font-size: var(--dc-fs-sm); }
+.mo-sites .measure-row:first-of-type { border-top: none; }
+.mo-sites .measure-row .m-main { display: flex; flex-direction: column; min-width: 0; }
+.mo-sites .measure-row .m-label { font-weight: 600; }
+.mo-sites .measure-row small { color: var(--text-500); }
+.mo-sites .measure-row strong { white-space: nowrap; }
+.mo-sites .measure-row .gain { white-space: nowrap; }
+.mo-sites .measure-row .gain small { display: block; font-size: var(--dc-fs-xs); font-weight: 500; }
+@media (max-width: 560px) {
+  .mo-sites .measure-row { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .mo-sites .measure-row svg { display: none; }
+  .mo-stats { grid-template-columns: 1fr 1fr; }
+  .mo-range { display: flex; }
+  .mo-range-btn { flex: 1; padding: 0 8px; }
+}

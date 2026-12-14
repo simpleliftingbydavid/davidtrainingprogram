@@ -1,7 +1,10 @@
-import { ANGLES, angleLabel, filterPhotos, normalizeAngle } from './progress-utils.js';
+import {
+  ANGLES, MEASURE_RANGES, angleLabel, filterPhotos, measurementGroupSeries, measurementOverview, measurementSummary,
+  measurementsInRange, normalizeAngle,
+} from './progress-utils.js';
 import { daysBetween } from './home-utils.js';
 import { loadPerSuffix } from './client-ui.js';
-import { siteLabel, groupLabel } from './measurement-sites.js';
+import { siteLabel, groupLabel, measureGroups } from './measurement-sites.js';
 import { fmtDate, fmtNumber, t } from './i18n.js';
 
 // The markup behind the Tiến trình page. Pure string builders: everything that
@@ -176,4 +179,97 @@ export function measurementsMarkup(overview) {
     return `<div class="measure-group"><h4>${escapeHtml(groupLabel(group))}</h4>${lines}</div>`;
   }).join('');
   return `${groups}<p class="small-note" style="margin-top:10px;">${t('pv.arrowNote')}</p>`;
+}
+
+// ---------- body measurements: the whole body at a glance (2026-12-14) ----------
+
+const signedCm = (value) => (value === 0 ? '±0' : `${value > 0 ? '+' : '−'}${num(Math.abs(value))}`);
+const ratio = (value) => fmtNumber(value, { minFrac: 2, maxFrac: 2 });
+// Mỗi nhóm một kiểu đường: màu từ token của app, thêm nét đứt để không chỉ dựa vào màu.
+const GROUP_LINES = Object.freeze([
+  { color: 'var(--dc-navy)', dash: '' },
+  { color: 'var(--dc-orange)', dash: '' },
+  { color: 'var(--dc-good-border)', dash: '' },
+  { color: 'var(--dc-navy)', dash: '7 5' },
+  { color: 'var(--dc-orange-text)', dash: '7 5' },
+]); // theo thứ tự nhóm của measureGroups(): ngực/lưng, tay, bụng, hông, chân
+const lineStyle = (group) => GROUP_LINES[measureGroups().findIndex((entry) => entry.group === group)] || { color: 'var(--text-500)', dash: '' };
+
+/** The three range buttons. */
+export function measureRangeMarkup(range) {
+  const buttons = MEASURE_RANGES.map((id) => `<button type="button" class="mo-range-btn" data-mo-range="${id}" aria-pressed="${id === range}">${t(`pv.mo.range.${id}`)}</button>`).join('');
+  return `<div class="mo-range" role="group" aria-label="${t('pv.mo.rangeAria')}">${buttons}</div>`;
+}
+
+/** The summary card: total change, the biggest drop and gain, waist-to-hip, measuring days. */
+export function measureSummaryMarkup(summary) {
+  const stat = (label, value, sub = '') => `<div><dt>${label}</dt><dd>${value}</dd>${sub ? `<small>${sub}</small>` : ''}</div>`;
+  const siteChange = (item) => (item ? `${signedCm(item.delta)}<small> cm</small>` : '—');
+  const siteName = (item) => (item ? escapeHtml(siteLabel(item.site)) : t('pv.mo.none'));
+  const wh = summary.waistHip;
+  const whValue = !wh ? '—' : wh.count > 1 ? `${ratio(wh.first.value)} → ${ratio(wh.latest.value)}` : ratio(wh.latest.value);
+  const whSub = !wh ? t('pv.mo.whNeed') : wh.count > 1 ? t('pv.mo.whDays', { d1: shortDay(wh.first.day), d2: shortDay(wh.latest.day) }) : shortDay(wh.latest.day);
+  const totalSub = summary.total === null ? t('pv.mo.need2') : t('pv.mo.totalOf', { n: summary.totalSites.length });
+  const stats = [
+    stat(t('pv.mo.total'), summary.total === null ? '—' : `${signedCm(summary.total)}<small> cm</small>`, totalSub),
+    stat(t('pv.mo.drop'), siteChange(summary.biggestDrop), siteName(summary.biggestDrop)),
+    stat(t('pv.mo.gain'), siteChange(summary.biggestGain), siteName(summary.biggestGain)),
+    stat(t('pv.mo.waistHip'), whValue, whSub),
+    stat(t('pv.mo.days'), String(summary.count), summary.firstDay ? (summary.count > 1 ? `${shortDay(summary.firstDay)} – ${shortDay(summary.lastDay)}` : shortDay(summary.firstDay)) : ''),
+  ].join('');
+  const which = summary.totalSites.length ? `<p class="small-note mo-note">${t('pv.mo.totalNote', { list: summary.totalSites.map((site) => escapeHtml(siteLabel(site))).join(', ') })}</p>` : '';
+  return `<dl class="mo-stats">${stats}</dl>${which}`;
+}
+
+/** One line per group, the change in cm since the group's first measurement in the range. */
+export function measureGroupChartSvg(lines) {
+  if (!lines.length) return '';
+  const w = 420; const h = 210; const padX = 50; const padTop = 14; const padBottom = 30;
+  const days = [...new Set(lines.flatMap((line) => line.points.map((point) => point.day)))].sort();
+  const first = days[0]; const last = days[days.length - 1];
+  const span = Math.max(1, daysBetween(first, last));
+  const x = (iso) => padX + (daysBetween(first, iso) / span) * (w - padX * 2);
+  const values = lines.flatMap((line) => line.points.map((point) => point.value));
+  const max = Math.max(0.5, Math.ceil(Math.max(0, ...values) * 2) / 2);
+  const min = Math.min(-0.5, Math.floor(Math.min(0, ...values) * 2) / 2);
+  const y = (value) => padTop + ((max - value) / (max - min)) * (h - padTop - padBottom);
+  const paths = lines.map((line) => {
+    const style = lineStyle(line.group);
+    const name = escapeHtml(groupLabel(line.group));
+    const pts = line.points.map((point) => `${x(point.day).toFixed(1)},${y(point.value).toFixed(1)}`);
+    const dots = line.points.map((point, i) => { const [cx, cy] = pts[i].split(','); return `<circle cx="${cx}" cy="${cy}" r="4" fill="${style.color}"><title>${name} · ${shortDay(point.day)}: ${signedCm(point.value)} cm</title></circle>`; }).join('');
+    return `<polyline points="${pts.join(' ')}" fill="none" stroke="${style.color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"${style.dash ? ` stroke-dasharray="${style.dash}"` : ''}/>${dots}`;
+  }).join('');
+  const label = (value) => `<text x="${padX - 8}" y="${(y(value) + 5).toFixed(1)}" font-size="15" text-anchor="end" fill="var(--text-500)">${signedCm(value)}</text>`;
+  return `<svg class="mo-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="${t('pv.mo.chartAria')}">
+    <line x1="${padX}" x2="${w - padX}" y1="${y(0).toFixed(1)}" y2="${y(0).toFixed(1)}" stroke="var(--text-500)" stroke-width="1"/>
+    <line x1="${padX}" x2="${w - padX}" y1="${y(max).toFixed(1)}" y2="${y(max).toFixed(1)}" stroke="var(--border)" stroke-dasharray="3 4"/>
+    <line x1="${padX}" x2="${w - padX}" y1="${y(min).toFixed(1)}" y2="${y(min).toFixed(1)}" stroke="var(--border)" stroke-dasharray="3 4"/>
+    ${label(max)}${label(0)}${label(min)}
+    ${paths}
+    <text x="${padX}" y="${h - 8}" font-size="15" fill="var(--text-500)">${shortDay(first)}</text>
+    <text x="${w - padX}" y="${h - 8}" font-size="15" text-anchor="end" fill="var(--text-500)">${shortDay(last)}</text>
+  </svg>`;
+}
+
+function measureLegendMarkup(lines) {
+  return `<p class="mo-legend">${lines.map((line) => {
+    const style = lineStyle(line.group);
+    return `<span class="mo-lg"><i style="border-top:3px ${style.dash ? 'dashed' : 'solid'} ${style.color};"></i>${escapeHtml(groupLabel(line.group))}</span>`;
+  }).join('')}</p>`;
+}
+
+/** The whole measurements section for a range: buttons, summary, shared chart, then each site.
+ *  The student's page and David's page both draw it from here. */
+export function measureSectionMarkup(logs, range, today) {
+  if (!logs.length) return `<p class="small-note">${t('pv.noMeasure')}</p>`;
+  const top = measureRangeMarkup(range);
+  if (!measurementsInRange(logs, range, today).length) return `<div class="mo-block">${top}<p class="small-note mo-empty">${t('pv.mo.noneInRange')}</p></div>`;
+  const summary = measurementSummary(logs, range, today);
+  const lines = measurementGroupSeries(logs, range, today);
+  const chart = summary.count < 2 || !lines.length
+    ? `<p class="small-note mo-empty">${t('pv.mo.needMore')}</p>`
+    : `<h4 class="mo-chart-title">${t('pv.mo.chartTitle')}</h4>${measureGroupChartSvg(lines)}${measureLegendMarkup(lines)}<p class="small-note mo-note">${t('pv.mo.chartNote')}</p>`;
+  const sites = measurementsMarkup(measurementOverview(measurementsInRange(logs, range, today)));
+  return `<div class="mo-block">${top}${measureSummaryMarkup(summary)}${chart}<div class="mo-sites">${sites}</div></div>`;
 }

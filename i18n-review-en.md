@@ -2,7 +2,7 @@
 
 File này được tạo từ `i18n-vi.js` và `i18n-en.js` bằng `node scripts/i18n-review.mjs`. Đừng sửa tay: sửa câu trong `i18n-en.js` rồi chạy lại.
 
-Tổng: 3244 câu. Cần David quyết: 2 chỗ (đánh ⚠).
+Tổng: 3265 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 
 ## ⚠ Cần David quyết
 
@@ -1075,7 +1075,27 @@ Tổng: 3244 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `pv.beforeAfterCopy` | Ảnh đầu tiên và ảnh mới nhất của từng góc. | The first and the latest photo of each angle. |
 | `pv.noMeasure` | Chưa có số đo nào. Đo cùng một chỗ, cùng một giờ mỗi lần. | No measurements yet. Measure the same spot at the same time each time. |
 | `pv.since` | từ {date} | since {date} |
-| `pv.arrowNote` | Mũi tên là thay đổi từ lần đo đầu tiên của từng điểm đến lần đo mới nhất. | The arrow is the change from the first to the latest measurement of each point. |
+| `pv.arrowNote` | Mũi tên là thay đổi từ lần đo đầu tiên trong khoảng đã chọn đến lần đo mới nhất của từng điểm. | The arrow is the change from the first measurement in the chosen period to the latest one, for each point. |
+| `pv.mo.range.4w` | 4 tuần | 4 weeks |
+| `pv.mo.range.12w` | 12 tuần | 12 weeks |
+| `pv.mo.range.all` | Từ đầu | All time |
+| `pv.mo.rangeAria` | Khoảng thời gian so sánh | Period to compare |
+| `pv.mo.total` | Tổng thay đổi | Total change |
+| `pv.mo.totalOf` | cộng {n} vòng | across {n} sites |
+| `pv.mo.need2` | cần 2 lần đo cùng vòng | needs 2 measurements of a site |
+| `pv.mo.drop` | Giảm nhiều nhất | Biggest drop |
+| `pv.mo.gain` | Tăng nhiều nhất | Biggest gain |
+| `pv.mo.none` | không có | none |
+| `pv.mo.waistHip` | Eo / hông | Waist / hip |
+| `pv.mo.whNeed` | cần đo ngang rốn và hông cùng ngày | needs navel and hips on the same day |
+| `pv.mo.whDays` | {d1} → {d2} | {d1} → {d2} |
+| `pv.mo.days` | Lần đo | Measuring days |
+| `pv.mo.totalNote` | Tổng thay đổi cộng các vòng đo ít nhất 2 lần trong khoảng này: {list}. Tay, đùi trái và phải tính riêng. | The total adds up the sites measured at least twice in this period: {list}. Left and right arms and thighs count separately. |
+| `pv.mo.chartTitle` | Biến thiên theo nhóm | Change by group |
+| `pv.mo.chartAria` | Biểu đồ số cm thay đổi của từng nhóm vòng so với lần đo đầu trong khoảng | Chart of how many cm each group of sites has changed since its first measurement in the period |
+| `pv.mo.chartNote` | Mỗi đường là số cm thay đổi so với lần đo đầu trong khoảng, trung bình các vòng của nhóm đo hôm đó. Đường 0 là mốc. | Each line is the change in cm since the first measurement in the period, averaged over the group's sites measured that day. The 0 line is the baseline. |
+| `pv.mo.needMore` | Cần ít nhất 2 ngày đo trong khoảng này để vẽ biểu đồ. Đo lại sau 1–2 tuần, cùng chỗ, cùng giờ. | At least 2 measuring days in this period are needed for the chart. Measure again in 1–2 weeks, same spot, same time. |
+| `pv.mo.noneInRange` | Chưa có lần đo nào trong khoảng này. Chọn "Từ đầu" để xem các lần đo trước. | No measurements in this period yet. Choose "All time" to see earlier ones. |
 
 ## guide
 
@@ -2594,6 +2614,7 @@ Tổng: 3244 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | Key | Tiếng Việt | Tiếng Anh |
 |---|---|---|
 | `ov.tong_quan_hoc_vien_david_coaching` | Tổng quan học viên — David Coaching | Client overview — David Coaching |
+| `ov.measureError` | Chưa đọc được số đo vòng của học viên. Tải lại trang để thử lại. | Could not read this student's measurements. Reload the page to try again. |
 | `ov.tong_quan_hoc_vien` | Tổng quan học viên | Client overview |
 | `ov.khoang_thoi_gian` | Khoảng thời gian | Time range |
 | `ov.che_do_xem` | Chế độ xem | View |

@@ -168,6 +168,73 @@ export function measurementTrend(logs, key = 'waistCm') {
   };
 }
 
+// Khoảng xem số đo (2026-12-14): 4 tuần, 12 tuần hay từ đầu. Mốc là lần đo đầu tiên trong khoảng.
+export const MEASURE_RANGES = Object.freeze(['4w', '12w', 'all']);
+export const DEFAULT_MEASURE_RANGE = 'all';
+const RANGE_DAYS = Object.freeze({ '4w': 28, '12w': 84 });
+const round1 = (value) => Math.round(value * 10) / 10;
+
+/** The measurements whose day falls in the last 4 or 12 weeks (today included), or all of them. */
+export function measurementsInRange(logs, range = DEFAULT_MEASURE_RANGE, today = todayIso()) {
+  const days = RANGE_DAYS[range];
+  if (!days) return logs;
+  const from = addDays(today, -(days - 1));
+  return logs.filter((log) => { const day = dayOf(log.loggedAt); return day && day >= from && day <= today; });
+}
+
+/** The whole body at a glance for one range: the change of each site, their sum, the site that
+ *  went down most and the one that went up most, the waist-to-hip ratio and the measuring days.
+ *  Left and right are separate sites. A site needs 2 measurements in the range to have a change;
+ *  what cannot be worked out is null, never 0. */
+export function measurementSummary(logs, range = DEFAULT_MEASURE_RANGE, today = todayIso()) {
+  const inRange = measurementsInRange(logs, range, today);
+  const rows = measureGroups().flatMap(({ group, sites }) => sites.map((site) => ({ site, group, trend: measurementTrend(inRange, site.key) })))
+    .filter((row) => row.trend.count);
+  const changed = rows.filter((row) => row.trend.delta !== null);
+  const total = changed.length ? round1(changed.reduce((sum, row) => sum + row.trend.delta, 0)) : null;
+  const drops = changed.filter((row) => row.trend.delta < 0).sort((a, b) => a.trend.delta - b.trend.delta);
+  const gains = changed.filter((row) => row.trend.delta > 0).sort((a, b) => b.trend.delta - a.trend.delta);
+  const pick = (row) => (row ? { site: row.site, delta: row.trend.delta } : null);
+  const days = [...new Set(inRange.map((log) => dayOf(log.loggedAt)).filter(Boolean))].sort();
+  return {
+    range, count: days.length, firstDay: days[0] || null, lastDay: days[days.length - 1] || null,
+    sites: rows, total, totalSites: changed.map((row) => row.site),
+    biggestDrop: pick(drops[0]), biggestGain: pick(gains[0]), waistHip: waistHipRatio(inRange),
+  };
+}
+
+/** Waist (at the navel) over hips, from records that hold both, so the two are from the same day. */
+export function waistHipRatio(logs) {
+  const valid = (value) => Number.isFinite(Number(value)) && Number(value) > 0 && value !== '' && value !== null;
+  const points = logs
+    .filter((log) => valid(log.waistCm) && valid(log.hipsCm) && dayOf(log.loggedAt))
+    .map((log) => ({ day: dayOf(log.loggedAt), at: toDate(log.loggedAt).getTime(), value: Math.round((Number(log.waistCm) / Number(log.hipsCm)) * 100) / 100 }))
+    .sort((a, b) => a.at - b.at);
+  if (!points.length) return null;
+  return { first: points[0], latest: points[points.length - 1], count: points.length };
+}
+
+/** One line per group for the shared chart: each measuring day, how many cm the group's sites have
+ *  moved since their first measurement in the range, averaged over the sites measured that day.
+ *  A change, not a size, so chest and arms fit on the same scale. Groups with under 2 days are left out. */
+export function measurementGroupSeries(logs, range = DEFAULT_MEASURE_RANGE, today = todayIso()) {
+  const inRange = measurementsInRange(logs, range, today);
+  return measureGroups().map(({ group, sites }) => {
+    const byDay = new Map();
+    sites.forEach((site) => {
+      const { series } = measurementTrend(inRange, site.key);
+      if (!series.length) return;
+      const base = series[0].value;
+      const last = new Map();
+      series.forEach((point) => last.set(point.day, point.value - base));
+      last.forEach((change, day) => { if (!byDay.has(day)) byDay.set(day, []); byDay.get(day).push(change); });
+    });
+    const points = [...byDay.entries()].sort(([a], [b]) => (a < b ? -1 : 1))
+      .map(([day, changes]) => ({ day, value: round1(changes.reduce((sum, value) => sum + value, 0) / changes.length) }));
+    return { group, points };
+  }).filter((line) => line.points.length >= 2);
+}
+
 /** The trend of every site that has been measured, grouped as the guide groups them. */
 export function measurementOverview(logs) {
   return measureGroups()

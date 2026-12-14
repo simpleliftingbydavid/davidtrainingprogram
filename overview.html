@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="client-ui.css">
 <link rel="stylesheet" href="nutrition-intake.css">
 <link rel="stylesheet" href="overview.css">
+<link rel="stylesheet" href="measurement-overview.css">
 <link rel="stylesheet" href="polish.css">
 </head>
 <body class="client-ui cu-overview">
@@ -52,14 +53,16 @@ import { confirmDialog } from './app-dialog.js';
 import { errorText } from './error-text.js';
 import { onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js';
 import {
-  getMyRole, getNutritionPlan, listBodyWeightLogs, listMyStudents, listNutritionCheckins, listProgressPhotos, setStudentNutritionSettings, setStudentPhotoConsent,
+  getMyRole, getNutritionPlan, listBodyMeasurements, listBodyWeightLogs, listMyStudents, listNutritionCheckins, listProgressPhotos, setStudentNutritionSettings, setStudentPhotoConsent,
   getStudentFoodAccess, setStudentFoodAccess,
 } from './training-data.js';
 import { FOOD_LEVELS, PHOTO_LIMITS, isDefaultFoodAccess, normalizeFoodAccess } from './food-access.js';
 import { MAX_MEALS_PER_DAY, MAX_PROTEIN_NOTE, MAX_STEP_TARGET, mealCountFor, normalizeNutritionSettings, nutritionMode, settingsErrors } from './nutrition-simple.js';
 import { redirectForUnexpectedRole } from './auth-session-utils.js';
 import { foodLogAveragesMarkup, foodLogDayMarkup } from './nutrition-food-log-ui.js';
-import { ANGLES } from './progress-utils.js';
+import { ANGLES, DEFAULT_MEASURE_RANGE, MEASURE_RANGES } from './progress-utils.js';
+import { measureSectionMarkup } from './progress-views.js';
+import { todayIso } from './nutrition-log-utils.js';
 const angleText = (id) => t(`ov.angle.${id}`);
 import {
   ATTENTION, DEFAULT_PERIOD, PERIODS, anglePhotos, attentionReasons, compareInfo, defaultPair, hasPhotoConsent,
@@ -131,7 +134,9 @@ async function load(list) {
       ]);
       // Quyền thêm món (2026-12-04): chỉ trang một học viên; đọc lỗi thì không hiện phần này.
       const foodAccess = view === 'student' ? await getStudentFoodAccess(student.id).catch((error) => { console.error('food access load failed', error); return null; }) : null;
-      data.set(student.id, { plan, checkins: checkins || [], weights: weights || [], photos: photos || [], foodAccess });
+      // Số đo vòng (2026-12-14): chỉ trang một học viên; đọc lỗi thì báo trong mục, không hỏng cả trang.
+      const measurements = view === 'student' ? await listBodyMeasurements(student.id, { max: 100 }).catch((error) => { console.error('measurements load failed', error); return null; }) : [];
+      data.set(student.id, { plan, checkins: checkins || [], weights: weights || [], photos: photos || [], foodAccess, measurements });
     } catch (error) {
       console.error('overview load failed', student.id, error);
       data.set(student.id, { error: true });
@@ -256,6 +261,7 @@ function renderStudent() {
     ${settingsDetail(row)}
     ${weightDetail(row)}
     ${journeyDetail(row)}
+    ${measureDetail(row)}
     ${photoDetail(row)}
     ${portfolioDetail(row)}`;
   bindStudent(row);
@@ -435,6 +441,33 @@ function weightDetail(row) {
   </section>`;
 }
 
+// Số đo vòng (2026-12-14): cùng phần tổng quan với trang Tiến trình của học viên. Chỉ đọc.
+const MEASURE_RANGE_KEY = 'dc_measure_range';
+let measureRange = (() => {
+  try { const saved = localStorage.getItem(MEASURE_RANGE_KEY); return MEASURE_RANGES.includes(saved) ? saved : DEFAULT_MEASURE_RANGE; } catch { return DEFAULT_MEASURE_RANGE; }
+})();
+function measureBody(row) {
+  const logs = data.get(row.student.id)?.measurements;
+  if (logs === null) return `<p class="small-note">${t('ov.measureError')}</p>`;
+  return measureSectionMarkup(logs || [], measureRange, todayIso());
+}
+function measureDetail(row) {
+  return `<section class="cu-card ov-section">
+    <div class="cu-card-head"><h3>${t('progress.so_do_vong')}</h3></div>
+    <div id="ov-measure-view">${measureBody(row)}</div>
+  </section>`;
+}
+function bindMeasure(row) {
+  $('ov-measure-view')?.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-mo-range]');
+    if (!button) return;
+    measureRange = button.dataset.moRange;
+    try { localStorage.setItem(MEASURE_RANGE_KEY, measureRange); } catch { /* chỉ là tiện ích */ }
+    $('ov-measure-view').innerHTML = measureBody(row);
+    $('ov-measure-view').querySelector(`[data-mo-range="${measureRange}"]`)?.focus();
+  });
+}
+
 // Hành trình từ lúc bắt đầu (2026-11-12): mỗi tuần một dòng, mới trước; 12 tuần gần nhất mở sẵn.
 const JOURNEY_OPEN_WEEKS = 12;
 function journeyRow(week) {
@@ -553,6 +586,7 @@ function compareMarkup(row) {
 }
 
 function bindStudent(row) {
+  bindMeasure(row);
   $('ov-settings-card')?.addEventListener('toggle', (event) => { settingsOpen = event.target.open; });
   $('ov-settings')?.addEventListener('submit', async (event) => {
     event.preventDefault();

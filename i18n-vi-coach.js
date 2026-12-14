@@ -862,6 +862,7 @@ export default {
   'cx.danh_dau_da_xem': 'Đánh dấu đã xem {n} cảnh báo “{type}” của {name}?\n\nBạn vẫn mở lại được từng cảnh báo sau đó.',
 
   'ov.tong_quan_hoc_vien_david_coaching': 'Tổng quan học viên — David Coaching',
+  'ov.measureError': "Chưa đọc được số đo vòng của học viên. Tải lại trang để thử lại.",
   'ov.tong_quan_hoc_vien': 'Tổng quan học viên',
   'ov.khoang_thoi_gian': 'Khoảng thời gian',
   'ov.che_do_xem': 'Chế độ xem',
@@ -1830,5 +1831,4 @@ export default {
   'sload.reload': 'Tải lại',
   'sload.skippedRows': { one: 'Bỏ qua {n} buổi có dữ liệu không đọc được.', other: 'Bỏ qua {n} buổi có dữ liệu không đọc được.' },
   'coach.cach_tinh': 'Cách tính',
-
 };

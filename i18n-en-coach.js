@@ -859,6 +859,7 @@ export default {  'exrev.duyet_bai_tap_moi_david_coaching': 'Review new exercise
   'cx.hv_dieu_chinh_set': 'Client cut it to {n} sets in the session',
   'cx.danh_dau_da_xem': 'Mark {n} “{type}” alerts for {name} as reviewed?\n\nYou can still reopen each alert afterwards.',
   'ov.angle.front': 'Front',
+  'ov.measureError': "Could not read this student's measurements. Reload the page to try again.",
   'ov.angle.side': 'Side',
   'ov.angle.back': 'Back',
   'ov.x.steps': '· steps {a}/{b}',
@@ -1820,7 +1821,6 @@ export default {  'exrev.duyet_bai_tap_moi_david_coaching': 'Review new exercise
   'sload.reload': 'Reload',
   'sload.skippedRows': { one: 'Skipped {n} session with unreadable data.', other: 'Skipped {n} sessions with unreadable data.' },
   'coach.cach_tinh': 'How it is measured',
-
 };
 
 export const NOTES = {
