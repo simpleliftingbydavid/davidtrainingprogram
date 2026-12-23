@@ -1,3 +1,4 @@
+import { NUTRITION_ENABLED } from './features.js';
 import { t } from './i18n.js';
 export const REVIEW_STATUS = Object.freeze({ open: t('cj.can_xem'), acknowledged: t('coach.da_xem'), in_progress: t('cj.dang_xu_ly'), resolved: t('coach.da_xu_ly') });
 export const REVIEW_PRIORITY = Object.freeze({ urgent: t('cj.uu_tien_ngay'), high: t('cj.quan_trong'), normal: t('habits.theo_doi') });
@@ -41,9 +42,11 @@ export function normalizeReviewAlert(item = {}) {
     status: REVIEW_STATUS[item.status] ? item.status : 'open', type: REVIEW_TYPE[item.type] ? item.type : 'data-quality' };
   return { ...normalized, displayPriority: displayPriority(normalized) };
 }
-export function filterReviewAlerts(items, filters = {}) {
+/** Cảnh báo "lâu chưa ghi dinh dưỡng" chỉ ẩn khi tính năng tạm ngưng; bản ghi vẫn còn. */
+export function filterReviewAlerts(items, filters = {}, { nutrition = NUTRITION_ENABLED } = {}) {
   const term = String(filters.search || '').trim().toLocaleLowerCase('vi');
   return items.map(normalizeReviewAlert).filter((item) =>
+    (nutrition || item.type !== 'nutrition-gap') &&
     (!filters.category || item.clientCategory === filters.category)
     && (!filters.type || item.type === filters.type)
     && (!filters.status || item.status === filters.status)

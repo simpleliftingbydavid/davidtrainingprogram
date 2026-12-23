@@ -3,6 +3,7 @@ const { onSchedule } = require('firebase-functions/v2/scheduler');
 const { onCall, HttpsError } = require('firebase-functions/v2/https');
 const { defineSecret } = require('firebase-functions/params');
 const Anthropic = require('@anthropic-ai/sdk');
+const { NUTRITION_ENABLED } = require('./features');
 const foodLabel = require('./food-label-reader');
 const { initializeApp } = require('firebase-admin/app');
 const { getFirestore, FieldPath, FieldValue, Timestamp } = require('firebase-admin/firestore');
@@ -461,6 +462,7 @@ exports.refreshTrainingGapAlerts = onSchedule({
 exports.refreshNutritionGapAlerts = onSchedule({
   schedule: 'every day 08:00', timeZone: 'Asia/Ho_Chi_Minh', region: 'asia-southeast1',
 }, async () => {
+  if (!NUTRITION_ENABLED) return; // tạm ngưng: xem features.js
   const today = vietnamDay(Date.now());
   const students = await db.collection('students').get();
   const created = new Map(); // coachUid -> student names
@@ -503,6 +505,7 @@ exports.refreshNutritionGapAlerts = onSchedule({
 exports.remindNutritionLogging = onSchedule({
   schedule: 'every day 20:00', timeZone: 'Asia/Ho_Chi_Minh', region: 'asia-southeast1',
 }, async () => {
+  if (!NUTRITION_ENABLED) return; // tạm ngưng: xem features.js
   const today = vietnamDay(Date.now());
   const students = await db.collection('students').get();
   for (const studentDoc of students.docs) {
@@ -574,6 +577,8 @@ const ANTHROPIC_API_KEY = defineSecret('ANTHROPIC_API_KEY');
 exports.readFoodLabel = onCall({
   region: 'asia-southeast1', timeoutSeconds: 90, memory: '512MiB', secrets: [ANTHROPIC_API_KEY],
 }, async (request) => {
+  // Tạm ngưng (features.js): từ chối trước khi đọc dữ liệu, trừ lượt hay gọi Claude API.
+  if (!NUTRITION_ENABLED) throw new HttpsError('failed-precondition', 'paused', { reason: 'paused' });
   try {
     return await readFoodLabelFor(request);
   } catch (error) {

@@ -219,10 +219,10 @@
       <div class="weight-list" id="weight-list"></div>
       <details class="weight-more" id="weight-more" hidden><summary id="weight-more-summary" data-i18n-init="progress.xem_tat_ca_lan_can">Xem tất cả lần cân</summary><div class="weight-list" id="weight-list-more"></div></details>
     </div>
-    <div class="dc-empty" id="weight-empty-note"><strong data-i18n="progress.chua_co_so_can_nao">Chưa có số cân nào</strong><span data-i18n="progress.weighEmptyCopy">Cân mỗi sáng ở trang Dinh dưỡng; từ 4 lần mỗi tuần là thấy được xu hướng.</span><div class="dc-empty-actions"><a class="dc-btn dc-btn-primary" href="nutrition.html" data-i18n="progress.ghi_can_o_dinh_duong">Ghi cân ở Dinh dưỡng</a></div></div>
+    <div class="dc-empty" id="weight-empty-note"><strong data-i18n="progress.chua_co_so_can_nao">Chưa có số cân nào</strong><span data-i18n="progress.weighEmptyCopy" data-paused-key="progress.weighEmptyCopyHome">Cân mỗi sáng ở trang Dinh dưỡng; từ 4 lần mỗi tuần là thấy được xu hướng.</span><div class="dc-empty-actions"><a class="dc-btn dc-btn-primary" href="nutrition.html" data-i18n="progress.ghi_can_o_dinh_duong" data-paused-key="progress.weighAtHome" data-paused-href="home.html">Ghi cân ở Dinh dưỡng</a></div></div>
     <details class="entry-toggle" id="weight-entry">
       <summary data-i18n="progress.ghi_bu_ngay_truoc">+ Ghi bù ngày trước</summary>
-      <p class="small-note" id="weight-entry-note" data-i18n="progress.can_hang_ngay_ghi_o_trang">Cân hằng ngày ghi ở trang Dinh dưỡng. Ở đây ghi bù ngày quên; ngày đã có số thì số mới thay số cũ.</p>
+      <p class="small-note" id="weight-entry-note" data-i18n="progress.can_hang_ngay_ghi_o_trang" data-paused-key="progress.weighEntryNoteHome">Cân hằng ngày ghi ở trang Dinh dưỡng. Ở đây ghi bù ngày quên; ngày đã có số thì số mới thay số cũ.</p>
       <div class="weight-row" id="weight-input-row">
         <div class="field">
           <label data-i18n="progress.can_nang_kg">Cân nặng (kg)</label>
@@ -347,6 +347,7 @@
 import { auth } from './firebase-init.js';
 import { storage } from './firebase-storage-init.js';
 import { mountAppShell } from './app-shell.js';
+import { NUTRITION_ENABLED, applyPausedParts } from './features.js';
 import { confirmDialog, toast } from './app-dialog.js';
 import { onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js';
 import { ref, uploadBytes, getDownloadURL, deleteObject } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-storage.js';
@@ -406,6 +407,7 @@ function selectProgressTab(tabId) {
 }
 document.querySelectorAll('[data-progress-tab]').forEach((button) => button.addEventListener('click', () => selectProgressTab(button.dataset.progressTab)));
 
+applyPausedParts(document, t);
 onAuthStateChanged(auth, async (user) => {
   if (!user) { location.href = 'login.html'; return; }
   myUid = user.uid;
@@ -496,7 +498,7 @@ function renderClientHero() {
   const trend = weightTrend(weightLogs, today);
   let top;
   if (!trend.latest) {
-    top = `<h2 class="cu-p-title">${t('progress.startTracking')}</h2><p class="cu-p-trend">${t('progress.startTrackingCopy')}</p>`;
+    top = `<h2 class="cu-p-title">${t('progress.startTracking')}</h2><p class="cu-p-trend">${t(NUTRITION_ENABLED ? 'progress.startTrackingCopy' : 'progress.startTrackingCopyHome')}</p>`;
   } else {
     const when = trend.latest.day === today ? t('home.thisMorning') : fmtDate(trend.latest.day);
     let line = t('progress.weigh4');

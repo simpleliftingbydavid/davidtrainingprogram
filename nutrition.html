@@ -188,6 +188,8 @@
 <script type="module">
 import { auth } from './firebase-init.js';
 import { mountAppShell } from './app-shell.js';
+import { NUTRITION_ENABLED } from './features.js';
+import { showNutritionPaused } from './nutrition-paused.js';
 import { confirmDialog } from './app-dialog.js';
 import { fmtDate, fmtNumber, getLang, locale, t } from './i18n.js';
 import { errorText } from './error-text.js';
@@ -276,6 +278,7 @@ onAuthStateChanged(auth, async (user) => {
     const redirect = redirectForUnexpectedRole(role, ['coach', 'student']);
     if (redirect) { location.replace(redirect); return; }
     if (role !== 'coach' && role !== 'student') { showError(t('nu.noAccount')); return; }
+    if (!NUTRITION_ENABLED) { showNutritionPaused(role); return; }
     studentUid = role === 'student' ? user.uid : params.get('student');
     if (!studentUid) { showError(t('nu.pickClient')); return; }
     student = await getStudent(studentUid);

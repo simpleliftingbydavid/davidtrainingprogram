@@ -64,9 +64,13 @@ check('a weighed-twice day counts once in the week (trend and weekly chart)', ()
   assert.deepEqual(weeks.map((week) => [week.count, week.avg]), [[2, 71]]);
 });
 
-check('home shows the state and a link; it no longer writes weight', () => {
+// Dinh dưỡng tạm ngưng (David, 2026-12-23): cân hằng ngày ghi ở Trang chủ. Khi bật lại, Trang chủ
+// chỉ còn đường dẫn như David chốt 2026-11-10.
+check('home: the weigh-in form while nutrition is paused, the link when it is on', () => {
   const page = read('home.html');
-  assert.doesNotMatch(page, /addBodyWeightLog|updateBodyWeightLog|cu-weighin-value/);
+  assert.match(page, /NUTRITION_ENABLED \? weighInLinkMarkup\(todayWeight\) : weighInFormMarkup\(todayWeight\)/);
+  assert.match(page, /const action = weighInAction\(logs, todayIso\(\)\);/, 'mỗi ngày một số cân');
+  assert.match(page, /weight >= 20 && weight <= 300/);
   assert.match(page, /<a class="cu-weighin-link" href="nutrition\.html">/);
   assert.match(page, /t\('home\.logWeight'\)/);
   assert.match(readFileSync(new URL('../i18n-vi-home.js', import.meta.url), 'utf8'), /'home\.logWeight': 'Ghi cân ở Dinh dưỡng'/);

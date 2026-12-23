@@ -86,17 +86,21 @@ check('empty states say what is missing and offer the next step (stage 4)', () =
   const components = read('components.css');
   assert.match(components, /\.dc-empty \{ padding:/);
   assert.match(components, /\.dc-empty-actions \{ display: flex;/);
-  const plan = /<div class="dc-empty"><strong>Chưa có giáo án<\/strong>[^']*href="habits\.html">Mở thói quen<\/a>[^']*href="nutrition\.html">Mở dinh dưỡng<\/a>/;
-  assert.match(read('client.html'), plan, 'Tập luyện');
-  // C5: Giáo án đã ghi "Chưa có giáo án" ở dải navy, nên thẻ chỉ giữ lời giải thích và hai nút.
-  assert.match(read('program.html'), /<div class="dc-empty">David chưa thiết lập giáo án[^']*href="habits\.html">Mở thói quen<\/a>[^']*href="nutrition\.html">Mở dinh dưỡng<\/a>/, 'Giáo án');
+  // Nút Dinh dưỡng và câu có "bữa ăn" chỉ hiện khi tính năng bật (tạm ngưng từ 2026-12-23).
+  const next = /href="habits\.html">Mở thói quen<\/a>\$\{NUTRITION_ENABLED \? `<a class="dc-btn dc-btn-secondary" href="nutrition\.html">Mở dinh dưỡng<\/a>` : ''\}<\/div>/;
+  const copy = /t\(NUTRITION_ENABLED \? 'workout\.noProgramCopy' : 'workout\.noProgramCopyPaused'\)/;
+  for (const file of ['client.html', 'program.html']) {
+    assert.match(read(file), next, file);
+    assert.match(readFileSync(new URL(`../${file}`, import.meta.url), 'utf8'), copy, file);
+  }
+  assert.match(read('client.html'), /<div class="dc-empty"><strong>Chưa có giáo án<\/strong>/, 'Tập luyện');
   const history = read('history.html');
   // C5: Lịch sử trống chỉ còn nút; dải navy đã nói "Chưa có buổi nào".
   assert.match(history, /<div class="dc-empty-actions history-start"><a class="dc-btn dc-btn-primary" href="client\.html">Vào Buổi tập<\/a><\/div>/);
   assert.match(history, /<strong>Không có buổi nào khớp<\/strong>[^']*id="history-clear-filters">Xoá tìm kiếm và bộ lọc<\/button>/);
   assert.match(history, /\$\('history-search'\)\.value = '';\n\s+\$\('history-filter'\)\.value = \$\('history-filter'\)\.options\[0\]\.value;/);
   const progress = read('progress-photos.html');
-  assert.match(progress, /id="weight-empty-note"><strong>Chưa có số cân nào<\/strong>(?:<span>)?[^<]*(?:<\/span>)?<div class="dc-empty-actions"><a class="dc-btn dc-btn-primary" href="nutrition\.html">Ghi cân ở Dinh dưỡng<\/a>/);
+  assert.match(progress, /id="weight-empty-note"><strong>Chưa có số cân nào<\/strong>(?:<span[^>]*>)?[^<]*(?:<\/span>)?<div class="dc-empty-actions"><a class="dc-btn dc-btn-primary" href="nutrition\.html"[^>]*data-paused-href="home\.html">Ghi cân ở Dinh dưỡng<\/a>/);
   assert.match(progress, /body:not\(\.cu-progress\) \.dc-empty-actions \{ display:none; \}/, 'coach chỉ xem: không có nút của học viên');
   assert.doesNotMatch(progress, /Cân nặng &amp; số đo/, 'không nhắc tới tab đã bỏ');
   assert.match(read('progress-views.js'), /<strong>Chưa đủ dữ liệu sức mạnh<\/strong>Cần ít nhất 2 buổi tập có tạ/);

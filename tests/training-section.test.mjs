@@ -16,15 +16,21 @@ function check(name, fn) {
 }
 const read = (file) => withVi(asVi(readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')));
 
-check('the student has five navigation items, history is no longer one of them', () => {
-  const items = appShellItems('student');
+// Dinh dưỡng tạm ngưng (David, 2026-12-23): 4 mục; bật lại thì 5 như trước.
+check('the student has four navigation items while nutrition is paused', () => {
+  assert.deepEqual(appShellItems('student').map((item) => item.href), ['home.html', 'client.html', 'habits.html', 'progress-photos.html']);
+  assert.deepEqual(appShellItems('coach').map((item) => item.label), ['Giáo án', 'Học viên']);
+});
+
+check('with nutrition on the student has five navigation items, history is not one of them', () => {
+  const items = appShellItems('student', { nutrition: true });
   assert.deepEqual(items.map((item) => item.id), ['home', 'training', 'nutrition', 'habits', 'progress']);
   assert.deepEqual(items.map((item) => item.href), ['home.html', 'client.html', 'nutrition.html', 'habits.html', 'progress-photos.html']);
 });
 
 // "Cần xem lại" đã bỏ khỏi menu (David, 2026-11-26).
 check('the coach navigation has three sections', () => {
-  assert.deepEqual(appShellItems('coach').map((item) => item.label), ['Giáo án', 'Dinh dưỡng', 'Học viên']);
+  assert.deepEqual(appShellItems('coach', { nutrition: true }).map((item) => item.label), ['Giáo án', 'Dinh dưỡng', 'Học viên']);
 });
 
 check('a student signs in to the home page, a coach to the dashboard', () => {

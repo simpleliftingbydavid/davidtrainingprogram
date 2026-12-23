@@ -114,6 +114,8 @@ import { t, fmtNumber, locale, getLang } from './i18n.js';
 const decimal = (value) => (getLang() === 'en' ? String(value) : String(value).replace('.', ','));
 import { planItemText } from './food-text.js';
 import { mountAppShell } from './app-shell.js';
+import { NUTRITION_ENABLED } from './features.js';
+import { showNutritionPaused } from './nutrition-paused.js';
 import { confirmDialog } from './app-dialog.js';
 import { createAsyncActionGate } from './async-action-utils.js';
 import { onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js';
@@ -238,6 +240,7 @@ onAuthStateChanged(auth, async (user) => {
     const redirect = redirectForUnexpectedRole(role, ['coach']);
     if (redirect) { location.replace(redirect); return; }
     if (role !== 'coach') { $('boot-status').textContent = t('exrev.tai_khoan_chua_duoc_thiet_lap'); return; }
+    if (!NUTRITION_ENABLED) { showNutritionPaused(role); return; }
     mountAppShell({ role: 'coach', active: 'nutrition', nutritionHref: location.href });
     if (!studentUid) { $('boot-status').textContent = t('nb.hay_chon_hoc_vien_tu_bang'); return; }
     coachUid = user.uid;

@@ -1,4 +1,5 @@
 import { appVersionLabel } from './app-version.js';
+import { NUTRITION_ENABLED } from './features.js';
 import { I18N_PUBLIC, bindLangSwitch, langSwitchMarkup, t } from './i18n.js';
 import { installFieldLabels } from './field-labels.js';
 
@@ -42,10 +43,11 @@ const NAV_ITEMS = Object.freeze({
   ]),
 });
 
-/** Các mục của thanh điều hướng, chữ theo ngôn ngữ đang dùng. Mỗi lần gọi trả về bản sao. */
-export function appShellItems(role) {
+/** Các mục của thanh điều hướng, chữ theo ngôn ngữ đang dùng. Mỗi lần gọi trả về bản sao.
+ *  Mục Dinh dưỡng chỉ có khi tính năng đang bật (features.js). */
+export function appShellItems(role, { nutrition = NUTRITION_ENABLED } = {}) {
   const withLabel = (entry) => ({ ...entry, label: t(entry.key) });
-  return (NAV_ITEMS[role] || []).map((item) => ({ ...withLabel(item), ...(item.tools ? { tools: item.tools.map(withLabel) } : {}) }));
+  return (NAV_ITEMS[role] || []).filter((item) => nutrition || item.id !== 'nutrition').map((item) => ({ ...withLabel(item), ...(item.tools ? { tools: item.tools.map(withLabel) } : {}) }));
 }
 
 /** Tên file của trang đang mở, để đánh dấu công cụ đang chọn. */

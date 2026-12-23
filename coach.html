@@ -412,7 +412,7 @@
     <div class="student-actions">
       <a id="student-overview-link" href="#" class="btn btn-outline btn-compact" data-i18n-init="coach.tong_quan">Tổng quan</a>
       <a id="view-progress-photos-link" href="#" class="btn btn-outline btn-compact" data-i18n-init="coach.xem_anh_tien_trinh">Xem ảnh tiến trình</a>
-      <a id="nutrition-plan-link" href="#" class="btn btn-primary btn-compact" data-i18n-init="coach.lap_ke_hoach_dinh_duong">Lập kế hoạch dinh dưỡng</a>
+      <a id="nutrition-plan-link" href="#" class="btn btn-primary btn-compact" data-feature="nutrition" data-i18n-init="coach.lap_ke_hoach_dinh_duong">Lập kế hoạch dinh dưỡng</a>
       <details class="student-more" id="student-more">
         <summary class="btn btn-outline btn-compact" aria-label="Thêm lựa chọn cho học viên này" data-i18n-aria-label="coach.them_lua_chon_cho_hoc_vien" data-i18n-html="coach.span_aria_hidden_true_span_them"><span aria-hidden="true">⋯</span> Thêm</summary>
         <div class="student-more-body">
@@ -421,7 +421,7 @@
             <div class="field"><label for="detail-category" data-i18n="coach.nhom_hoc_vien">Nhóm học viên</label><select id="detail-category"><option value="gym" data-i18n="coach.phong_tap">Phòng tập</option><option value="freelance">Freelance</option><option value="online">Online</option></select></div>
             <button id="save-detail-category-btn" class="btn btn-outline" style="padding:10px 16px" data-i18n-init="coach.luu_nhom">Lưu nhóm</button>
           </div>
-          <a href="nutrition-update.html" class="btn btn-outline btn-compact" data-i18n="coach.cap_nhat_ke_hoach_theo_chuan">Cập nhật kế hoạch theo chuẩn mới</a>
+          <a href="nutrition-update.html" class="btn btn-outline btn-compact" data-feature="nutrition" data-i18n="coach.cap_nhat_ke_hoach_theo_chuan">Cập nhật kế hoạch theo chuẩn mới</a>
           <div class="student-more-danger">
             <button id="delete-student-btn" class="btn btn-outline danger-button btn-compact" data-i18n-init="coach.xoa_du_lieu_hoc_vien">Xoá dữ liệu học viên</button>
           </div>
@@ -707,6 +707,7 @@ import { errorText } from './error-text.js';
 import { muscleLabel } from './muscle-labels.js';
 import { auth } from './firebase-init.js';
 import { mountAppShell } from './app-shell.js';
+import { NUTRITION_ENABLED, applyPausedParts } from './features.js';
 import { confirmDialog, promptDialog } from './app-dialog.js';
 import { configureTechnicalReporter, installTechnicalErrorCapture, reportTechnicalIssue } from './technical-inbox.js';
 import { isPermissionError, settleAll, withRetry } from './load-retry.js';
@@ -854,6 +855,7 @@ function notificationTime(value) {
 // Món học viên cần thêm (2026-12-02): đếm vào chuông, một dòng dẫn tới Món theo nhãn.
 let openFoodRequestGroups = [];
 async function loadFoodRequestsForBell() {
+  if (!NUTRITION_ENABLED) return; // dinh dưỡng tạm ngưng: không đọc, không báo
   try { openFoodRequestGroups = groupFoodRequests(await listCoachFoodRequests(coachUid)).filter((group) => group.status === 'open'); }
   catch (error) { console.warn('Chưa tải được món học viên cần thêm:', error); openFoodRequestGroups = []; }
   renderCoachNotifications();
@@ -1008,6 +1010,7 @@ function withoutSmoothScroll(action) {
   root.style.scrollBehavior = previous;
 }
 
+applyPausedParts(document, t);
 onAuthStateChanged(auth, async (user) => {
   if (!user) { location.href = 'login.html'; return; }
   configureTechnicalReporter({ ownerUid: user.uid, reporterRole: 'coach' });
@@ -1022,7 +1025,7 @@ onAuthStateChanged(auth, async (user) => {
     const pageParams = new URLSearchParams(location.search);
     const requestedFocus = pageParams.get('focus');
     // "Cần xem lại" đã bỏ (David, 2026-11-26): trang coach mở vào Học viên.
-    const shellFocus = requestedFocus === 'nutrition' ? 'nutrition' : 'students';
+    const shellFocus = NUTRITION_ENABLED && requestedFocus === 'nutrition' ? 'nutrition' : 'students';
     document.body.dataset.coachFocus = shellFocus;
     // Đầu trang ghi đúng phần đang mở, cùng tên với menu (David duyệt CB2, 2026-11-26).
     const headerKey = shellFocus === 'nutrition' ? 'shell.nav.nutrition' : 'shell.nav.students';
@@ -1358,7 +1361,7 @@ async function selectStudent(studentId) {
   $('detail-category').value = normalizeClientCategory(s?.clientCategory) || 'gym';
   $('student-overview-link').href = 'overview.html?student=' + encodeURIComponent(studentId);
   $('view-progress-photos-link').href = 'progress-photos.html?student=' + encodeURIComponent(studentId);
-  $('nutrition-plan-link').href = 'nutrition.html?student=' + encodeURIComponent(studentId);
+  if (NUTRITION_ENABLED) $('nutrition-plan-link').href = 'nutrition.html?student=' + encodeURIComponent(studentId);
   $('phase-form-wrap').style.display = 'none';
   $('phase-history-wrap').style.display = 'none';
   sessionHistoryCache = []; sessionHistoryDisplayCache = []; sessionHistoryCursor = null; sessionHistoryHasMore = false;

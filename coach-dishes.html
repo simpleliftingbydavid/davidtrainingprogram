@@ -138,6 +138,8 @@ import { t, fmtNumber } from './i18n.js';
 import { errorText } from './error-text.js';
 import { dishName, foodName } from './food-text.js';
 import { mountAppShell } from './app-shell.js';
+import { NUTRITION_ENABLED } from './features.js';
+import { showNutritionPaused } from './nutrition-paused.js';
 import { toast } from './app-dialog.js';
 import { onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js';
 import {
@@ -171,6 +173,7 @@ onAuthStateChanged(auth, async (user) => {
     const redirect = redirectForUnexpectedRole(role, ['coach']);
     if (redirect) { location.replace(redirect); return; }
     if (role !== 'coach') { $('boot-status').textContent = t('exrev.tai_khoan_chua_duoc_thiet_lap'); return; }
+    if (!NUTRITION_ENABLED) { showNutritionPaused(role); return; }
     mountAppShell({ role: 'coach', active: 'nutrition' });
     coachUid = user.uid;
     await refresh();

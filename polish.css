@@ -14,6 +14,8 @@
 .dc-skel-card { height: 104px; }
 /* Khi trang báo lỗi tải bằng chữ: chừa chỗ cho nút tài khoản ở góc phải. */
 .dc-skeleton:not(:has(.dc-skel)) { padding: 72px 16px 16px; color: var(--dc-navy); font-size: var(--dc-fs-md); }
+/* Trang dinh dưỡng cũ khi tính năng tạm ngưng: thông báo nằm giữa, không dính mép. */
+#boot-status.dc-paused { max-width: 560px; margin: 0 auto; padding: 40px 16px; box-sizing: border-box; }
 @keyframes dc-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
 
 /* ---------- 2. Chuyển cảnh ngắn ---------- */

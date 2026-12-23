@@ -44,7 +44,7 @@
     <h2 class="cu-section" data-i18n="home.viec_hom_nay">Việc hôm nay</h2>
     <div class="cu-grid">
       <section class="cu-card" id="card-habits" aria-label="Thói quen" data-i18n-aria-label="home.thoi_quen"></section>
-      <section class="cu-card" id="card-nutrition" aria-label="Dinh dưỡng" data-i18n-aria-label="home.dinh_duong"></section>
+      <section class="cu-card" id="card-nutrition" data-feature="nutrition" aria-label="Dinh dưỡng" data-i18n-aria-label="home.dinh_duong"></section>
     </div>
 
     <h2 class="cu-section" data-i18n="home.tuan_nay_va_tien_trinh">Tuần này và tiến trình</h2>
@@ -60,19 +60,21 @@
 <script type="module">
 import { auth } from './firebase-init.js';
 import { mountAppShell } from './app-shell.js';
+import { NUTRITION_ENABLED, applyPausedParts } from './features.js';
 import { onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js';
 import {
   getMyRole, getStudent, getActivePhase, getActivePhaseAssignments, listSessionHistory,
   getHabitPlan, listHabitLogs, saveHabitStatus, getNutritionPlan, getNutritionCheckin, listNutritionCheckins,
-  listBodyWeightLogs, listProgressPhotos,
+  addBodyWeightLog, listBodyWeightLogs, listProgressPhotos, updateBodyWeightLog,
 } from './training-data.js';
 import { weightSinceStart } from './progress-utils.js';
+import { logOnDay, weighInAction } from './body-weight-utils.js';
+import { normalizeSetNumber } from './session-entry-utils.js';
 import { redirectForUnexpectedRole } from './auth-session-utils.js';
 import { getExerciseById } from './exercise-seed-data.js';
 import { getInitialPrescription } from './progression-engine.js';
 import { todayIso } from './nutrition-log-utils.js';
 import { mealCountFor, normalizeSimpleDay, nutritionMode } from './nutrition-simple.js';
-import { dayTotals, normalizeFoodEntries } from './nutrition-food-log.js';
 import { STREAK_READ_DAYS, hasNutritionLog, loggingStreak, streakMarkup } from './nutrition-streak.js';
 import { buildProgramOverview } from './program-overview-utils.js';
 import {
@@ -83,6 +85,10 @@ import { kg, liftLoadText as loadText, liftSetsReps as setsReps, loadPerLabel, l
 import { fmtDate, fmtNumber, registerLangRerender, t } from './i18n.js';
 import { HABIT_STATUS, MISSED_TWICE, currentStreak, habitDayStatus, habitToday, missedInARow } from './habit-utils.js';
 
+// Bảng món khá nặng: chỉ tải khi phần dinh dưỡng đang bật.
+const { dayTotals, normalizeFoodEntries } = NUTRITION_ENABLED ? await import('./nutrition-food-log.js') : {};
+applyPausedParts(document, t);
+
 const $ = (id) => document.getElementById(id);
 const escapeHtml = (value) => String(value ?? '').replace(/[&<>'"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[char]);
 const shortDay = (iso) => fmtDate(iso);
@@ -91,7 +97,8 @@ const num = (value) => fmtNumber(value, { grouping: true });
 const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>';
 const CAMERA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>';
 
-const KEYS = ['profile', 'phase', 'assignments', 'sessions', 'habitPlan', 'habitLogs', 'nutritionPlan', 'nutritionCheckin', 'nutritionDays', 'weights', 'firstWeights', 'photos'];
+const KEYS = ['profile', 'phase', 'assignments', 'sessions', 'habitPlan', 'habitLogs', 'nutritionPlan', 'nutritionCheckin', 'nutritionDays', 'weights', 'firstWeights', 'photos']
+  .filter((key) => NUTRITION_ENABLED || !key.startsWith('nutrition'));
 const data = {};   // each key is { ok: true, value } or { ok: false }
 let uid = null;
 let today = habitToday();
@@ -237,6 +244,7 @@ $('card-habits').addEventListener('click', (event) => {
 // mode: calories logged today against the target.
 function renderNutrition() {
   const card = $('card-nutrition');
+  if (!card) return; // tính năng tạm ngưng
   if (!ok('nutritionPlan', 'nutritionCheckin')) { card.innerHTML = failed(t('home.nutrition')); return; }
   const plan = val('nutritionPlan', null);
   const student = ok('profile') ? val('profile', null) : null;
@@ -321,8 +329,11 @@ function renderProgress() {
       if (series.length >= 2) { parts.push(sparkline(series)); chartNote = `<span class="cu-meta">${t('home.days14')}</span>`; }
       parts.push(weightStatsMarkup(recent, trend));
     }
-    // Cân hằng ngày chỉ ghi ở Dinh dưỡng (David chốt 2026-11-10); ở đây chỉ báo đã cân chưa.
-    parts.push(weighInLinkMarkup(trend.latest?.day === todayIso() ? trend.latest.weight : null));
+    // Dinh dưỡng tạm ngưng (2026-12-23): cân hằng ngày ghi ngay tại đây. Khi bật lại thì cân ghi
+    // ở Dinh dưỡng như trước (David chốt 2026-11-10), thẻ này chỉ báo đã cân chưa.
+    const todayLog = logOnDay(recent, todayIso());
+    const todayWeight = todayLog ? Number(todayLog.weight) : null;
+    parts.push(NUTRITION_ENABLED ? weighInLinkMarkup(todayWeight) : weighInFormMarkup(todayWeight));
   }
   if (ok('sessions')) {
     const record = latestRecord(val('sessions', []), (id) => getExerciseById(id)?.nameVi || id, todayIso());
@@ -358,6 +369,60 @@ function weighInLinkMarkup(todayWeight) {
   const state = todayWeight === null ? t('home.notWeighed') : t('home.todayWeight', { kg: kg(todayWeight) });
   return `<a class="cu-weighin-link" href="nutrition.html"><span>${state}</span><b>${t('home.logWeight')}</b></a>`;
 }
+
+/** Ô ghi cân hôm nay: đã cân thì hiện số đó để sửa. */
+function weighInFormMarkup(todayWeight) {
+  const state = todayWeight === null ? t('home.notWeighed') : t('home.todayWeight', { kg: kg(todayWeight) });
+  return `<form class="cu-weighin" id="weighin-form" novalidate>
+    <label for="weighin-input">${state}</label>
+    <div class="cu-weighin-row">
+      <input id="weighin-input" type="text" inputmode="decimal" autocomplete="off" placeholder="kg" value="${todayWeight === null ? '' : kg(todayWeight)}" aria-label="${t('nu.weightAria')}" aria-describedby="weighin-error">
+      <button type="submit" id="weighin-save">${todayWeight === null ? t('nu.save') : t('nu.edit')}</button>
+    </div>
+    <p class="cu-weighin-error" id="weighin-error" role="alert"></p>
+  </form>`;
+}
+
+/** Mỗi ngày một số cân: sửa lần cân của hôm nay, hoặc thêm mới. Lưu lỗi thì giữ số đã nhập. */
+async function saveWeighIn() {
+  const input = $('weighin-input');
+  const button = $('weighin-save');
+  const error = $('weighin-error');
+  if (button.disabled) return;
+  error.textContent = '';
+  // Bàn phím tiếng Việt gõ dấu phẩy: ô là chữ thường và được đọc như ô số set.
+  const weight = Number(normalizeSetNumber(input.value));
+  if (!(Number.isFinite(weight) && weight >= 20 && weight <= 300)) {
+    error.textContent = t('nu.weightRange');
+    input.focus();
+    return;
+  }
+  button.disabled = true;
+  const logs = val('weights', []);
+  try {
+    const action = weighInAction(logs, todayIso());
+    if (action.mode === 'update') {
+      await updateBodyWeightLog(uid, action.id, { weight });
+      data.weights = { ok: true, value: logs.map((log) => (log.id === action.id ? { ...log, weight } : log)) };
+      if (ok('firstWeights')) data.firstWeights = { ok: true, value: val('firstWeights', []).map((log) => (log.id === action.id ? { ...log, weight } : log)) };
+    } else {
+      const loggedAt = new Date();
+      const saved = await addBodyWeightLog(uid, { weight, loggedAt, note: 'Cân buổi sáng' }); // i18n-data
+      data.weights = { ok: true, value: [{ id: saved.id, weight, loggedAt: { toDate: () => loggedAt }, note: 'Cân buổi sáng' }, ...logs] }; // i18n-data
+    }
+    renderProgress();
+    showToast(t('nu.weightSaved'));
+  } catch (failure) {
+    console.error('home: weigh-in failed', failure);
+    error.textContent = t('nu.weightFailed');
+    button.disabled = false;
+  }
+}
+$('card-progress').addEventListener('submit', (event) => {
+  if (event.target.id !== 'weighin-form') return;
+  event.preventDefault();
+  void saveWeighIn();
+});
 
 function renderPhoto() {
   const host = $('card-photo');

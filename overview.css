@@ -38,6 +38,8 @@ body.cu-overview .cu-hero { padding-top: 20px; }
   padding: 10px 16px; border-top: 1px solid var(--cu-rule); border-left: 4px solid transparent; color: var(--cu-navy); text-decoration: none;
 }
 .ov-thead { border-top: 0; padding-top: 12px; padding-bottom: 8px; font: 700 var(--dc-fs-xs) var(--font-display); letter-spacing: .12em; text-transform: uppercase; color: var(--cu-orange-text); }
+/* Không có cột dinh dưỡng (tạm ngưng): chỉ còn cân nặng và ảnh. */
+.ov-no-nutrition .ov-trow { grid-template-columns: minmax(150px, 1.3fr) repeat(2, minmax(0, 1fr)) minmax(0, 1.4fr); }
 a.ov-trow:hover { background: var(--bg); }
 a.ov-trow:focus-visible { outline: 3px solid var(--cu-orange); outline-offset: -3px; }
 .ov-trow.is-flagged { border-left-color: var(--cu-orange); }
@@ -143,6 +145,7 @@ a.ov-trow:focus-visible { outline: 3px solid var(--cu-orange); outline-offset: -
   /* On a phone: name and reason on their own lines, the three numbers side by side. */
   .ov-thead { display: none; }
   .ov-trow { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 10px; padding: 12px 14px; }
+  .ov-no-nutrition .ov-trow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ov-tname, .ov-treason, .ov-tfull { grid-column: 1 / -1; }
   .ov-tname { flex-direction: row; align-items: baseline; justify-content: space-between; }
   .ov-tcell::before { content: attr(data-label); font: 700 var(--dc-fs-xs) var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: var(--cu-orange-text); }

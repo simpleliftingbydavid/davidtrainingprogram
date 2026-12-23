@@ -2,7 +2,7 @@
 
 File này được tạo từ `i18n-vi.js` và `i18n-en.js` bằng `node scripts/i18n-review.mjs`. Đừng sửa tay: sửa câu trong `i18n-en.js` rồi chạy lại.
 
-Tổng: 3265 câu. Cần David quyết: 2 chỗ (đánh ⚠).
+Tổng: 3277 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 
 ## ⚠ Cần David quyết
 
@@ -81,6 +81,10 @@ Tổng: 3265 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `shell.tool.labelFoods` | Món theo nhãn | Label foods |
 | `shell.tool.mealPlanIntake` | Câu hỏi Meal Plan | Meal Plan questions |
 | `shell.tool.nutritionReview` | Duyệt dữ liệu dinh dưỡng | Review nutrition data |
+| `shell.paused.title` | Tính năng dinh dưỡng đang tạm ngưng. | Nutrition is paused for now. |
+| `shell.paused.copy` | Dữ liệu cũ vẫn được giữ. | Your earlier data is still kept. |
+| `shell.paused.backHome` | Về Trang chủ | Back to Home |
+| `shell.paused.backCoach` | Về danh sách học viên | Back to clients |
 | `shell.tool.overview` | Tổng quan học viên | Client overview |
 | `shell.tools.label` | Công cụ | Tools |
 | `shell.collapse` | Thu gọn | Collapse |
@@ -105,7 +109,7 @@ Tổng: 3265 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 |---|---|---|
 | `login.pageTitle` | Đăng nhập — David Coaching | Log in — David Coaching |
 | `login.title` | Quay lại tập tiếp. | Back to training. |
-| `login.lede` | Theo dõi buổi tập, dinh dưỡng và những điều chỉnh David dành riêng cho bạn. | Track your sessions, your nutrition and the adjustments David makes just for you. |
+| `login.lede` | Theo dõi buổi tập, cân nặng và những điều chỉnh David dành riêng cho bạn. | Track your sessions, your weight and the adjustments David makes just for you. |
 | `login.email` | Email | Email |
 | `login.password` | Mật khẩu | Password |
 | `login.submit` | Đăng nhập | Log in |
@@ -343,6 +347,7 @@ Tổng: 3265 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `workout.streak.of4` | /4 tuần | /4 weeks |
 | `workout.noProgram` | Chưa có giáo án | No program yet |
 | `workout.noProgramCopy` | David chưa thiết lập giáo án cho bạn. Trong lúc chờ, bạn vẫn ghi được thói quen và bữa ăn mỗi ngày. | David hasn't set up your program yet. Meanwhile you can still log your habits and meals every day. |
+| `workout.noProgramCopyPaused` | David chưa thiết lập giáo án cho bạn. Trong lúc chờ, bạn vẫn ghi được thói quen và cân nặng mỗi ngày. | David hasn't set up your program yet. Meanwhile you can still log your habits and weight every day. |
 | `workout.openHabits` | Mở thói quen | Open habits |
 | `workout.openNutrition` | Mở dinh dưỡng | Open nutrition |
 | `workout.dayName` | Buổi {day} | Workout {day} |
@@ -967,6 +972,10 @@ Tổng: 3265 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `progress.photosOf` | Ảnh tiến trình của {name} | {name}'s progress photos |
 | `progress.startTracking` | Bắt đầu theo dõi | Start tracking |
 | `progress.startTrackingCopy` | Ghi cân mỗi sáng ở trang Dinh dưỡng. Cân đều từ 4 lần mỗi tuần để thấy xu hướng. | Log your weight each morning in Nutrition. Weigh in at least 4 times a week to see the trend. |
+| `progress.startTrackingCopyHome` | Ghi cân mỗi sáng ở Trang chủ. Cân đều từ 4 lần mỗi tuần để thấy xu hướng. | Log your weight each morning on Home. Weigh in at least 4 times a week to see the trend. |
+| `progress.weighEmptyCopyHome` | Cân mỗi sáng ở Trang chủ; từ 4 lần mỗi tuần là thấy được xu hướng. | Weigh yourself each morning on Home; 4 times a week is enough to see the trend. |
+| `progress.weighAtHome` | Ghi cân ở Trang chủ | Log weight on Home |
+| `progress.weighEntryNoteHome` | Cân hằng ngày ghi ở Trang chủ. Ở đây ghi bù ngày quên; ngày đã có số thì số mới thay số cũ. | Daily weigh-ins are logged on Home. Here you can fill in a day you missed; a day that already has a number gets the new one instead. |
 | `progress.weigh4` | Cân đều từ 4 lần mỗi tuần để thấy xu hướng. | Weigh in at least 4 times a week to see the trend. |
 | `progress.weekAvg` | Trung bình tuần <strong>{avg} kg</strong> · <strong>{d} kg</strong> so với tuần trước. | Weekly average <strong>{avg} kg</strong> · <strong>{d} kg</strong> vs last week. |
 | `progress.milestones` | Mốc | Milestones |
@@ -2730,6 +2739,9 @@ Tổng: 3265 câu. Cần David quyết: 2 chỗ (đánh ⚠).
 | `ov.hanh_trinh_tu_luc_bat_dau` | Hành trình từ lúc bắt đầu | Journey since the start |
 | `ov.tuan_2` | {p0} tuần | {p0} weeks |
 | `ov.bat_dau_lan_can_hoac_ghi` | Bắt đầu {p0} (lần cân hoặc ghi bữa đầu tiên){p1}. Cân TB là trung bình những ngày có cân trong tuần. | Started {p0} (first weigh-in or meal log){p1}. Avg weight is the average of the days weighed that week. |
+| `ov.journeyHintPaused` | Bắt đầu {p0} (lần cân đầu tiên){p1}. Cân TB là trung bình những ngày có cân trong tuần. | Started {p0} (first weigh-in){p1}. Avg weight is the average of the days weighed that week. |
+| `ov.journeyHeadPaused` | <thead><tr><th>Tuần</th><th>Ngày cân</th><th>Cân TB</th><th>So tuần trước</th><th>So tuần đầu</th></tr></thead> | <thead><tr><th>Week</th><th>Weigh-in days</th><th>Avg weight</th><th>vs last week</th><th>vs first week</th></tr></thead> |
+| `ov.attentionLegendPaused` | Cần chú ý khi: không ghi cân từ {p0} ngày liền, hoặc quá {p2} ngày chưa chụp ảnh. | Needs attention when: no weigh-in for {p0} days in a row, or more than {p2} days without photos. |
 | `ov.can_tuan_dau` | Cân tuần đầu | First-week weight |
 | `ov.can_tuan_gan_nhat` | Cân tuần gần nhất | Latest-week weight |
 | `ov.tong_thay_doi` | Tổng thay đổi | Total change |

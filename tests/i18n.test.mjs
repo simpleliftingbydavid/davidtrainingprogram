@@ -160,7 +160,7 @@ check('no Vietnamese written straight into the converted code (comments aside)',
 });
 
 check('the shell: labels from the dictionary; the VI/EN switch for the coach now, for clients when public', () => {
-  assert.deepEqual(appShellItems('student').map((item) => t(item.key, {}, 'en')), ['Home', 'Training', 'Nutrition', 'Habits', 'Progress']);
+  assert.deepEqual(appShellItems('student', { nutrition: true }).map((item) => t(item.key, {}, 'en')), ['Home', 'Training', 'Nutrition', 'Habits', 'Progress']);
   const shell = read('app-shell.js');
   assert.match(shell, /const showLang = role === 'coach' \|\| I18N_PUBLIC;/);
   assert.match(shell, /if \(showLang\) bindLangSwitch\(menu\);/);

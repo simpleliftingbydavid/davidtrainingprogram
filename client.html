@@ -351,6 +351,7 @@
 <script type="module">
 import { auth } from './firebase-init.js';
 import { mountAppShell } from './app-shell.js';
+import { NUTRITION_ENABLED } from './features.js';
 import { mountTrainingTabs } from './training-tabs.js';
 import { mountWorkoutView } from './workout-view.js';
 import { LOAD_JUMP_DEFAULTS, HISTORY_CAP, classifyLoadJump, isNewbieFor, normalizeLoadJump, normalizeLoadJumpSettings } from './load-jump.js';
@@ -598,7 +599,7 @@ async function loadAssignments() {
   const list = $('day-list');
   list.innerHTML = '';
   if (!days.length) {
-    list.innerHTML = `<div class="dc-empty"><strong>${t('workout.noProgram')}</strong>${t('workout.noProgramCopy')}<div class="dc-empty-actions"><a class="dc-btn dc-btn-secondary" href="habits.html">${t('workout.openHabits')}</a><a class="dc-btn dc-btn-secondary" href="nutrition.html">${t('workout.openNutrition')}</a></div></div>`;
+    list.innerHTML = `<div class="dc-empty"><strong>${t('workout.noProgram')}</strong>${t(NUTRITION_ENABLED ? 'workout.noProgramCopy' : 'workout.noProgramCopyPaused')}<div class="dc-empty-actions"><a class="dc-btn dc-btn-secondary" href="habits.html">${t('workout.openHabits')}</a>${NUTRITION_ENABLED ? `<a class="dc-btn dc-btn-secondary" href="nutrition.html">${t('workout.openNutrition')}</a>` : ''}</div></div>`;
     return;
   }
   // A paused day stays on screen, dimmed and labelled, rather than disappearing.

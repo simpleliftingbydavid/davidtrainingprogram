@@ -49,6 +49,7 @@
 import { auth } from './firebase-init.js';
 import { t, fmtNumber, fmtDate } from './i18n.js';
 import { mountAppShell } from './app-shell.js';
+import { NUTRITION_ENABLED } from './features.js';
 import { confirmDialog } from './app-dialog.js';
 import { errorText } from './error-text.js';
 import { onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js';
@@ -127,13 +128,14 @@ async function load(list) {
   await Promise.all(list.map(async (student) => {
     try {
       const [plan, checkins, weights, photos] = await Promise.all([
-        getNutritionPlan(student.id),
-        listNutritionCheckins(student.id, { max: view === 'student' ? JOURNEY_MAX : 45 }),
+        // Dinh dưỡng tạm ngưng (2026-12-23): không đọc kế hoạch, ngày ghi bữa và quyền thêm món.
+        NUTRITION_ENABLED ? getNutritionPlan(student.id) : null,
+        !NUTRITION_ENABLED ? [] : listNutritionCheckins(student.id, { max: view === 'student' ? JOURNEY_MAX : 45 }),
         listBodyWeightLogs(student.id, { max: view === 'student' ? JOURNEY_MAX : 120 }),
         listProgressPhotos(student.id),
       ]);
       // Quyền thêm món (2026-12-04): chỉ trang một học viên; đọc lỗi thì không hiện phần này.
-      const foodAccess = view === 'student' ? await getStudentFoodAccess(student.id).catch((error) => { console.error('food access load failed', error); return null; }) : null;
+      const foodAccess = NUTRITION_ENABLED && view === 'student' ? await getStudentFoodAccess(student.id).catch((error) => { console.error('food access load failed', error); return null; }) : null;
       // Số đo vòng (2026-12-14): chỉ trang một học viên; đọc lỗi thì báo trong mục, không hỏng cả trang.
       const measurements = view === 'student' ? await listBodyMeasurements(student.id, { max: 100 }).catch((error) => { console.error('measurements load failed', error); return null; }) : [];
       data.set(student.id, { plan, checkins: checkins || [], weights: weights || [], photos: photos || [], foodAccess, measurements });
@@ -147,7 +149,7 @@ async function load(list) {
 function summarize(student) {
   const raw = data.get(student.id);
   if (!raw || raw.error) return { student, name: nameOf(student), error: true, reasons: [] };
-  const nutrition = studentNutrition(student, raw.plan, raw.checkins, period);
+  const nutrition = NUTRITION_ENABLED ? studentNutrition(student, raw.plan, raw.checkins, period) : null;
   const weight = weightSummary(raw.weights, period);
   const photos = photoSummary(raw.photos);
   return { student, name: nameOf(student), raw, nutrition, weight, photos, reasons: attentionReasons({ nutrition, weight, photos }) };
@@ -169,13 +171,14 @@ function renderChrome() {
   };
   const id = encodeURIComponent(studentParam);
   $('ov-tabs').innerHTML = view === 'student'
-    ? `<a class="ov-tab" href="overview.html">${t('ov.tat_ca_hoc_vien')}</a><a class="ov-tab ov-tab-out" href="coach.html?student=${id}">${t('tabs.program')}</a><a class="ov-tab ov-tab-out" href="nutrition.html?student=${id}">${t('home.dinh_duong')}</a>`
+    ? `<a class="ov-tab" href="overview.html">${t('ov.tat_ca_hoc_vien')}</a><a class="ov-tab ov-tab-out" href="coach.html?student=${id}">${t('tabs.program')}</a>${NUTRITION_ENABLED ? `<a class="ov-tab ov-tab-out" href="nutrition.html?student=${id}">${t('home.dinh_duong')}</a>` : ''}`
     : `<a class="ov-tab${view === 'all' ? ' active' : ''}" href="overview.html">${t('ov.tat_ca_hoc_vien_2')}</a><a class="ov-tab${view === 'portfolio' ? ' active' : ''}" href="overview.html?view=portfolio">Portfolio</a>`;
 }
 
 function render() {
   // The list is a wide table; a student's page keeps the narrow column.
   document.body.classList.toggle('ov-wide', view === 'all');
+  document.body.classList.toggle('ov-no-nutrition', !NUTRITION_ENABLED);
   if (view === 'student') renderStudent();
   else if (view === 'portfolio') renderPortfolio();
   else renderAll();
@@ -190,14 +193,14 @@ function renderAll() {
   $('ov-sub').innerHTML = `<strong>${rows.length}</strong> ${t('ov.hoc_vien')} <strong>${flagged}</strong> ${t('ov.can_chu_y_ngay_gan_nhat', { p0: period })}`;
   if (!rows.length) { $('ov-body').innerHTML = t('ov.div_class_cu_card_ov_empty'); return; }
   $('ov-body').innerHTML = `
-    <p class="ov-legend">${t('ov.can_chu_y_khi_khong_ghi', { p0: ATTENTION.weightGapDays, p1: Math.round(ATTENTION.mealRate * 100), p2: ATTENTION.photoDays })}</p>
+    <p class="ov-legend">${t(NUTRITION_ENABLED ? 'ov.can_chu_y_khi_khong_ghi' : 'ov.attentionLegendPaused', { p0: ATTENTION.weightGapDays, p1: Math.round(ATTENTION.mealRate * 100), p2: ATTENTION.photoDays })}</p>
     <div class="ov-table" role="table" aria-label="${t('workout.clientFallback')}">
-      <div class="ov-trow ov-thead" role="row"><span role="columnheader">${t('workout.clientFallback')}</span><span role="columnheader">${t('home.dinh_duong')}</span><span role="columnheader">${t('home.weight')}</span><span role="columnheader">${t('progress.anh')}</span><span role="columnheader">${t('ov.can_chu_y')}</span></div>
+      <div class="ov-trow ov-thead" role="row"><span role="columnheader">${t('workout.clientFallback')}</span>${NUTRITION_ENABLED ? `<span role="columnheader">${t('home.dinh_duong')}</span>` : ''}<span role="columnheader">${t('home.weight')}</span><span role="columnheader">${t('progress.anh')}</span><span role="columnheader">${t('ov.can_chu_y')}</span></div>
       ${rows.map(rowMarkup).join('')}
     </div>`;
 }
 
-const modeChip = (student) => (nutritionMode(student) === 'simple'
+const modeChip = (student) => (!NUTRITION_ENABLED ? '' : nutritionMode(student) === 'simple'
   ? t('ov.span_class_ov_chip_ov_chip')
   : t('ov.span_class_ov_chip_ov_chip_2'));
 
@@ -229,7 +232,7 @@ function rowMarkup(row) {
     : cell(`${p.sinceDays}<i> ${t('ov.ngay_2')}</i>`, `${t('ov.bo', { p0: p.count, p1: p.missingAngles.length ? ` ${t('ov.x.missing', { list: p.missingAngles.map((id) => angleText(id).toLowerCase()).join(', ') })}` : '' })}`);
   return `<a class="ov-trow${row.reasons.length ? ' is-flagged' : ''}" role="row" href="${link}">
       ${name}
-      <span class="ov-tcell" role="cell" data-label="${t('home.dinh_duong')}">${nutritionCell}</span>
+      ${NUTRITION_ENABLED ? `<span class="ov-tcell" role="cell" data-label="${t('home.dinh_duong')}">${nutritionCell}</span>` : ''}
       <span class="ov-tcell" role="cell" data-label="${t('home.weight')}">${weightCell}</span>
       <span class="ov-tcell" role="cell" data-label="${t('progress.anh')}">${photoCell}</span>
       <span class="ov-treason" role="cell">${row.reasons.length ? escapeHtml(row.reasons.join(' · ')) : t('ov.span_class_ov_ok_on_span')}</span>
@@ -257,8 +260,8 @@ function renderStudent() {
   if (row.error) { $('ov-body').innerHTML = t('ov.div_class_cu_card_ov_error'); return; }
   // Results first; the settings are folded under the nutrition they change (2026-11-03).
   $('ov-body').innerHTML = `
-    ${nutritionDetail(row)}
-    ${settingsDetail(row)}
+    ${NUTRITION_ENABLED ? `${nutritionDetail(row)}
+    ${settingsDetail(row)}` : ''}
     ${weightDetail(row)}
     ${journeyDetail(row)}
     ${measureDetail(row)}
@@ -478,7 +481,7 @@ function journeyRow(week) {
     <td class="num">${week.avg === null ? '—' : num(week.avg, 2)}</td>
     <td class="num ${tone(week.changePrev)}">${signed(week.changePrev, '')}</td>
     <td class="num ${tone(week.changeStart)}">${week.baseline ? t('ov.small_moc_small') : signed(week.changeStart, '')}</td>
-    <td class="num">${week.mealDays}<small>/${week.days}</small></td>
+    ${NUTRITION_ENABLED ? `<td class="num">${week.mealDays}<small>/${week.days}</small></td>` : ''}
   </tr>`;
 }
 
@@ -489,12 +492,12 @@ function journeyDetail(row) {
   if (!j) return '';
   const s = j.summary;
   const pct = (count) => `${Math.round(count / j.totalDays * 100)}<small>%</small>`;
-  const head = t('ov.thead_tr_th_tuan_th_th');
+  const head = t(NUTRITION_ENABLED ? 'ov.thead_tr_th_tuan_th_th' : 'ov.journeyHeadPaused');
   const recent = j.weeks.slice(0, JOURNEY_OPEN_WEEKS);
   const older = j.weeks.slice(JOURNEY_OPEN_WEEKS);
   return `<section class="cu-card ov-section ov-wj">
     <div class="cu-card-head"><h3>${t('ov.hanh_trinh_tu_luc_bat_dau')}</h3><span class="ov-head-num">${t('ov.tuan_2', { p0: s.weekCount })}</span></div>
-    <p class="ov-hint">${t('ov.bat_dau_lan_can_hoac_ghi', { p0: dmy(j.start), p1: j.capped ? ` ${t('ov.x.capped', { n: JOURNEY_MAX })}` : '' })}</p>
+    <p class="ov-hint">${t(NUTRITION_ENABLED ? 'ov.bat_dau_lan_can_hoac_ghi' : 'ov.journeyHintPaused', { p0: dmy(j.start), p1: j.capped ? ` ${t('ov.x.capped', { n: JOURNEY_MAX })}` : '' })}</p>
     <dl class="ov-stats">
       <div><dt>${t('ov.can_tuan_dau')}</dt><dd>${num(s.firstAvg, 2)}<small> kg</small></dd></div>
       <div><dt>${t('ov.can_tuan_gan_nhat')}</dt><dd>${num(s.currentAvg, 2)}<small> kg</small></dd></div>
@@ -502,7 +505,7 @@ function journeyDetail(row) {
       <div><dt>${t('ov.tb_moi_tuan')}</dt><dd>${signed(s.perWeek, '<small> kg</small>', 2)}</dd></div>
       <div><dt>${t('ov.so_tuan')}</dt><dd>${s.weekCount}</dd></div>
       <div><dt>${t('ov.ngay_co_can')}</dt><dd>${pct(s.weighDays)}</dd></div>
-      <div><dt>${t('ov.ngay_ghi_bua')}</dt><dd>${pct(s.mealDays)}</dd></div>
+      ${NUTRITION_ENABLED ? `<div><dt>${t('ov.ngay_ghi_bua')}</dt><dd>${pct(s.mealDays)}</dd></div>` : ''}
       <div><dt>${t('ov.tong_so_ngay')}</dt><dd>${j.totalDays}</dd></div>
     </dl>
     <div class="ov-wj-scroll"><table class="ov-table ov-wj-table">${head}<tbody>${recent.map(journeyRow).join('')}</tbody></table></div>
